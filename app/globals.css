@@ -12,9 +12,9 @@
   --line: #b9cbc8;
   --font-sans: var(--font-hanken), "Hanken Grotesk", system-ui, sans-serif;
 
-  --accent: var(--teal);
-  --on-accent: #ffffff;
-  --accent-hover: var(--teal-deep);
+  --accent: var(--amber);
+  --on-accent: var(--ink);
+  --accent-hover: #ffd469;
   --page: var(--surface);
   --background: var(--surface);
   --text: var(--ink);
@@ -55,7 +55,7 @@ img { max-width: 100%; }
 .ss-hero h1 { font-size: clamp(1.9rem, 3.4vw, 3rem); }
 .ss-hero-lead { color: #cfe1de; max-width: 52rem; font-size: 1.1rem; line-height: 1.45; }
 .ss-tool { background: #fff; border-radius: 16px; border: 1px solid var(--line); padding: var(--space-m); color: var(--ink);
-  --text: var(--ink); --text-soft: var(--ink-soft); --text-muted: var(--ink-soft); --accent: var(--teal); --on-accent: #fff; --accent-hover: var(--teal-deep); }
+  --text: var(--ink); --text-soft: var(--ink-soft); --text-muted: var(--ink-soft); --accent: var(--amber); --on-accent: var(--ink); --accent-hover: #ffd469; }
 .ss-tool :where(p, span, small, li, label, summary) { color: inherit; }
 .ss-tool .ss-hint { color: var(--ink-soft); }
 .ss-tool .ss-drop { color: var(--ink); border-color: var(--teal); }
@@ -71,10 +71,9 @@ img { max-width: 100%; }
 .at-sample:hover { color: var(--teal-deep); }
 .at-hint { font-size: 0.9rem; color: var(--ink-soft); max-width: 34rem; }
 
-.ss-primary { min-height: 52px; padding-inline: 32px; font-size: 1.05rem; transition: background-color 120ms ease, transform 80ms ease; }
-.ss-primary:hover { background: var(--accent-hover); color: #fff; }
-.ss-primary:active { transform: translateY(2px); background: var(--teal-deep); }
-.ss-primary:where(:disabled, [aria-disabled="true"]) { background: var(--teal); color: #fff; opacity: 0.6; }
+.ss-primary { border-radius: var(--radius-control); min-height: 52px; padding-inline: 32px; font-size: 1.05rem; transition: background-color 120ms ease, transform 80ms ease; }
+.ss-primary:hover { background: var(--accent-hover); color: var(--ink); }
+.ss-primary:active { transform: translateY(2px); background: #e9ad2c; }
 
 .at-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 8px; border: 2px solid var(--teal); background: #fff; color: var(--teal); font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
 .at-secondary:hover { background: var(--surface-alt); }
@@ -134,8 +133,6 @@ img { max-width: 100%; }
 .ss-closing { background: var(--teal); color: #fff; }
 .ss-closing h2 { color: #fff; }
 .ss-closing .ss-lead { color: #dfeae8; }
-.ss-closing .ss-primary { background: var(--amber); color: var(--ink); }
-.ss-closing .ss-primary:hover { background: #ffd469; color: var(--ink); }
 
 /* Forms (contact, report) */
 .at-form { display: grid; gap: 18px; max-width: 40rem; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: var(--space-m); }
@@ -155,8 +152,6 @@ img { max-width: 100%; }
 .at-tier[data-featured] li::before { background: var(--amber); }
 .at-price { font-size: 2.4rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .at-tier .ss-primary { width: 100%; }
-.at-tier[data-featured] .ss-primary { background: var(--amber); color: var(--ink); }
-.at-tier[data-featured] .ss-primary:hover { background: #ffd469; color: var(--ink); }
 .at-tier .at-secondary { width: 100%; }
 table.at-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; background: #fff; }
 .at-table th, .at-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; }
@@ -189,3 +184,14 @@ a.ss-primary, .at-card a.ss-primary { display: inline-flex; text-decoration: non
 
 .at-brand .brand-logo { display: block; width: 28px; height: 28px; }
 .at-footer-legal { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+
+/* Reading measure and rhythm: the steps list is prose, so it gets a measure and room per point. */
+.at-steps { list-style: none; margin: var(--space-s) 0 0; padding: 0; counter-reset: at-step; display: grid; gap: var(--space-s); max-width: 80ch; }
+.at-steps > li { counter-increment: at-step; display: block; position: relative; padding-left: 1.75em; line-height: 1.6; }
+.at-steps > li::before { content: counter(at-step) "."; position: absolute; left: 0; font-weight: 700; color: var(--teal); }
+/* Four short points read in two columns on a desk screen: each column keeps its measure. */
+@media (min-width: 1024px) {
+  .at-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; gap: var(--space-m) var(--space-l); }
+}
+@media (min-width: 1024px) { .at-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-l); align-items: start; } }
+:is(main, .ss-tool) .ss-primary { border-radius: var(--radius-control); }

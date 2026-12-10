@@ -362,8 +362,11 @@ const routes = {
     const message = String(body.message ?? "").trim().slice(0, 5000);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || message.length < 2) return json(400, { error: "validation_error" });
     if (!env.DB) return json(503, { error: "database_not_configured" });
-    await env.DB.prepare("INSERT INTO shipsite_contact_messages (name, email, message, created_at) VALUES (?, ?, ?, ?)").bind(name, email, message, new Date().toISOString()).run();
-    return json(200, { ok: true });
+    const id = "msg_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+    await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, name, email, message, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+      .bind(id, url.pathname.slice(0, 200), JSON.stringify({ name, email, message }), name, email, message, new Date().toISOString())
+      .run();
+    return json(200, { ok: true, id });
   },
 };
 

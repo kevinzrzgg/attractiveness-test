@@ -50,10 +50,10 @@ export const PLANS: Plan[] = [
     id: "reports-3-pack",
     name: "3 Reports",
     priceLabel: "$12.99",
-    gain: "Compare photos or test with friends at about $4.33 a report.",
+    gain: "Compare photos or test with friends with three Deep Reports in one purchase.",
     benefits: [
       "3 Deep Reports that never expire",
-      "About $4.33 each: 46% less than buying one at a time",
+      "Costs less than buying three Deep Reports one at a time",
       "2 friend codes so friends get a report free",
       "7-day full refund",
     ],

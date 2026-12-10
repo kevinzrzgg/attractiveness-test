@@ -2,7 +2,7 @@
   "title": "Attractiveness Test: Free Face Rating From One Photo, No Upload",
   "description": "Attractiveness Test rates your face free from one photo. Get a 0–100 face rating with symmetry, proportion and golden-ratio subscores drawn on your photo. No sign-up.",
   "h1": "Attractiveness Test: How Attractive Is My Face?",
-  "heroText": "Attractiveness Test gives your face a 0–100 rating from one front-facing photo, free and with no sign-up. You also get three subscores, for symmetry, proportion and the golden ratio, each explained and drawn on your photo. The analysis runs on your own phone or computer, so you can upload a picture or take one with your camera and see the result in seconds.",
+  "heroText": "Attractiveness Test gives your face a 0–100 rating from one front-facing photo, free and with no sign-up. The analysis runs in your browser, so your photo never leaves your device.",
   "ctas": [
     {
       "label": "Test my photo",
@@ -87,7 +87,7 @@
     {
       "id": "photo-privacy",
       "title": "Your photo stays with you",
-      "body": "Photo privacy is the reason this test runs on your device rather than on a server. Here is what that means in practice.",
+      "body": "Photo privacy is the reason this test runs in your browser, on your own device: your photo never leaves your device. Here is what that means in practice.",
       "items": [
         {
           "title": "Nothing is uploaded",
@@ -95,11 +95,11 @@
         },
         {
           "title": "Nothing is saved",
-          "body": "No copy of the photo or the result is kept on a server. Close the page and it is gone; if you want the result, save the card before you leave."
+          "body": "No copy of the photo or the result is kept anywhere else. Close the page and it is gone; if you want the result, save the card before you leave."
         },
         {
           "title": "No account needed",
-          "body": "There is no profile to create and no email to enter before you get a score. The only sign-in on this site is for people who buy a report."
+          "body": "There is no profile to create and no email to enter before you get a score. The paid Deep Report is optional; the test itself asks for nothing."
         },
         {
           "title": "Sharing is your choice",
@@ -224,11 +224,6 @@
       "id": "faq",
       "title": "Frequently asked questions",
       "body": "Short answers to the questions people ask before testing a photo."
-    },
-    {
-      "id": "start-now",
-      "title": "Ready to see your score?",
-      "body": "Add one clear, front-facing photo and the rating appears in seconds."
     }
   ],
   "faq": [
