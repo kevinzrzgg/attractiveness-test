@@ -8,7 +8,8 @@ import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 
 export type FaceMode = "attractiveness" | "symmetry" | "golden";
 
-type Phase = "idle" | "working" | "success" | "error";
+/** "guidance" is the PRD's photo_guidance_shown: the photo cannot be measured, so the tool says why and what to change. */
+type Phase = "idle" | "working" | "success" | "guidance" | "error";
 
 function scoreColor(s: number) {
   return s >= 65 ? "#f4b840" : s >= 50 ? "#7fc4bb" : "#e8a2a2";
@@ -86,6 +87,8 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
   const [over, setOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const idlePreload = useRef(false);
+  // The file being read, so a start pressed at once waits for it instead of opening the picker again.
+  const reading = useRef<Promise<void> | null>(null);
 
   const run = useCallback(
     async (url: string) => {
@@ -102,8 +105,7 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
           setStage(st === "detecting" ? ui.detecting : ui.measuring);
         });
         if (!pts || !measured) {
-          setPhase("error");
-          setError(ui.errors.noFace);
+          setPhase("guidance");
           return;
         }
         setProgress(90);
@@ -139,22 +141,25 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
       setError(ui.t("errors.tooLarge", { mb: ui.maxPhotoMb }));
       return;
     }
-    const url = await new Promise<string>((ok, no) => {
-      const fr = new FileReader();
-      fr.onload = () => ok(String(fr.result));
-      fr.onerror = () => no(new Error("unreadable"));
-      fr.readAsDataURL(file);
-    }).catch(() => null);
-    if (!url) {
-      setPhase("error");
-      setError(ui.errors.unreadable);
-      return;
-    }
-    setSrc(url);
-    setPhase("idle");
-    setM(null);
-    setPoints(null);
-    setError(null);
+    reading.current = (async () => {
+      const url = await new Promise<string>((ok, no) => {
+        const fr = new FileReader();
+        fr.onload = () => ok(String(fr.result));
+        fr.onerror = () => no(new Error("unreadable"));
+        fr.readAsDataURL(file);
+      }).catch(() => null);
+      if (!url) {
+        setPhase("error");
+        setError(ui.errors.unreadable);
+        return;
+      }
+      setSrc(url);
+      setPhase("idle");
+      setM(null);
+      setPoints(null);
+      setError(null);
+    })();
+    await reading.current;
   }
 
   function reset() {
@@ -165,7 +170,15 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
     setM(null);
     setPoints(null);
     setError(null);
-    inputRef.current?.click();
+  }
+
+  /** The start button: runs a photo that is ready, waits for one still being read, or asks for one. */
+  async function start() {
+    if (phase === "success") return reset();
+    if (reading.current) await reading.current;
+    const ready = !!src && (phase === "idle" || phase === "guidance");
+    if (!ready) return inputRef.current?.click();
+    await run(src as string);
   }
 
   async function useSample() {
@@ -182,7 +195,6 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
     void takeFile(e.dataTransfer.files?.[0]);
   }
 
-  const ready = phase === "idle" && !!src;
   const main = m ? (mode === "symmetry" ? m.symmetry : mode === "golden" ? m.golden : m.score) : 0;
   const sub = (label: string, v: number, note: string) => (
     <div>
@@ -196,7 +208,7 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
   );
 
   return (
-    <section id={toolId} className="ss-tool at-tool" data-tool={toolId} data-capability={toolId} data-operation="analyze" data-state={phase} data-error={phase === "error" ? error : undefined} aria-label={ui.toolLabel}>
+    <section id={toolId} className="ss-tool at-tool" data-tool={toolId} data-capability={toolId} data-operation="analyze" data-state={phase} data-error={phase === "error" ? error : undefined} data-guidance={phase === "guidance" ? "no_face" : undefined} aria-label={ui.toolLabel}>
       <div className="ss-tool-body" data-split="">
         <div className="ss-tool-part">
           {src ? (
@@ -226,18 +238,18 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
           <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", marginTop: 14 }}>
             <PrimaryAction
               data-jtbd-action="start"
-              aria-disabled={!ready}
-              onClick={() => { if (phase === "success") reset(); else if (ready) void run(src); else inputRef.current?.click(); }}
-              hint={phase === "success" ? undefined : !ready ? ui.startHint : undefined}
+              aria-disabled={phase === "idle" && !src}
+              onClick={() => void start()}
+              hint={phase !== "success" && !src ? ui.startHint : undefined}
             >
-              {phase === "success" ? ui.tryAnother : ready ? ui.start : ui.startNotReady}
+              {phase === "success" ? ui.tryAnother : phase === "guidance" ? ui.chooseAnother : src ? ui.start : ui.startNotReady}
             </PrimaryAction>
             <button type="button" className="at-sample" data-sample-photo onClick={() => void useSample()} disabled={phase === "working"}>
               {phase === "working" && !src ? ui.sampleLoading : ui.sample}
             </button>
           </div>
         </div>
-        <div className="ss-tool-part" data-tool-output={phase === "success" ? "" : undefined} aria-live="polite">
+        <div className="ss-tool-part" data-tool-output={phase === "success" || phase === "guidance" ? "" : undefined} aria-live="polite">
           {phase === "working" ? (
             <div className="at-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={ui.working}>
               <span>{stage}</span>
@@ -245,6 +257,16 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
             </div>
           ) : null}
           {phase === "error" && error ? <p className="at-error" role="alert">{error}</p> : null}
+          {phase === "guidance" ? (
+            <div className="at-guidance">
+              <p className="at-guidance-title">{ui.noFaceTitle}</p>
+              <p>{ui.noFaceBody}</p>
+              <ul className="at-checklist">
+                {ui.noFaceChecks.map((c) => <li key={c}>{c}</li>)}
+              </ul>
+              <p className="at-fine" style={{ marginTop: 10 }}>{ui.noFaceNext}</p>
+            </div>
+          ) : null}
           {phase === "success" && m ? (
             <div className="at-result">
               <p className="at-band">{ui.verdictBand(main)}</p>

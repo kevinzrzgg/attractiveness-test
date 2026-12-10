@@ -20,6 +20,11 @@ export type UiStrings = {
   detecting: string;
   measuring: string;
   tryAnother: string;
+  chooseAnother: string;
+  noFaceTitle: string;
+  noFaceBody: string;
+  noFaceChecks: string[];
+  noFaceNext: string;
   outOf: string;
   /** Display names for the measurements the engine reports, keyed by its own labels. */
   names: Record<string, string>;
@@ -62,6 +67,11 @@ const en: Omit<UiStrings, "language" | "t"> = {
   detecting: "Finding the face and its 478 points",
   measuring: "Measuring symmetry and proportion",
   tryAnother: "Test another photo",
+  chooseAnother: "Choose another photo",
+  noFaceTitle: "No face found in this photo",
+  noFaceBody: "The test can only measure a face it can see, so there is no score for this picture yet. A photo it can read has:",
+  noFaceChecks: ["One face, large enough to fill a good part of the frame", "Eyes looking straight at the camera", "Even light on both sides of the face, nothing covering it"],
+  noFaceNext: "Pick a different photo, or see how the result looks with the sample photo.",
   outOf: "out of 100",
   names: { "Face length : width": "Face length : width", "Mouth : nose": "Mouth width : nose width", "Eye gap : eye width": "Gap between the eyes : eye width", "Lip to chin : nose to lip": "Lip to chin : nose to lip", brows: "Brows", "eye corners": "Eye corners", eyelids: "Eyelids", cheeks: "Cheeks", jawline: "Jawline", "mouth corners": "Mouth corners", nostrils: "Nostrils" },
   symmetry: "Symmetry",

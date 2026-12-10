@@ -29,7 +29,7 @@ export const PLANS: Plan[] = [
     benefits: FREE_BENEFITS,
     cta: "Take the free test",
     hrefFree: "/",
-    terms: "Runs in your browser. Unlimited tests.",
+    terms: "Runs in your browser. No account and no cap.",
   },
   {
     id: "deep-report",
