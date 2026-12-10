@@ -27,14 +27,17 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
     .filter((t) => t.id !== "attractiveness-test")
     .map((t) => ({ label: (t as { navLabel?: string; title: string }).navLabel ?? (t as { title: string }).title, href: (t as { route?: string }).route ?? "" }))
     .filter((l) => l.href);
-  const brandLogo = (config as { brandLogo?: string | null }).brandLogo;
   return (
     <Header
       className="at-header"
       menuLabel={ui.menuLabel}
       brand={
         <Link href="/" className="at-brand" aria-label="Attractiveness Test">
-          <img className="brand-logo" src={brandLogo || "/brand/logo.svg"} alt="" width="28" height="28" />
+          {config.brandLogo ? (
+            <img className="brand-logo" src={config.brandLogo} alt="" width="28" height="28" />
+          ) : (
+            <img className="brand-logo" src="/brand/logo.svg" alt="" width="28" height="28" />
+          )}
           <span>Attractiveness Test</span>
         </Link>
       }
