@@ -104,7 +104,7 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
 export function SkipLink() {
   const ui = uiStringsFor("en");
   return (
-    <a href="#main" className="at-skip" style={{ position: "absolute", left: -9999, top: 8, background: "#fff", color: "#0b2b30", padding: "10px 16px", borderRadius: 8, zIndex: 100 }}>
+    <a href="#main" className="at-skip">
       {ui.skipToContent}
     </a>
   );
