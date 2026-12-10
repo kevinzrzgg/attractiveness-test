@@ -26,6 +26,7 @@ export function apiRoute(method, pathname) {
   if (pathname === "/api/pay/plan" && method === "GET") return "pay/plan";
   if (pathname === "/api/pay/portal" && method === "GET") return "pay/portal";
   if (pathname === "/api/_site/contact" && method === "POST") return "contact";
+  if (pathname === "/api/_site/events" && method === "POST") return "events";
   if (pathname === "/api/pay/status" && method === "GET") return "pay/status";
   let m = /^\/api\/report\/([A-Za-z0-9-]{1,24})$/.exec(pathname);
   if (m && method === "GET") return "report/code";
@@ -323,6 +324,33 @@ const routes = {
     await env.DB.prepare("INSERT INTO report_credits (id, user_id, plan, total, used, created_at) VALUES (?, ?, 'friend-code', 1, 0, ?)").bind(`rc_${randomToken(8)}`, user.id, new Date().toISOString()).run();
     const credits = await env.DB.prepare("SELECT COALESCE(SUM(total - used), 0) AS remaining FROM report_credits WHERE user_id = ?").bind(user.id).first();
     return json(200, { ok: true, reports_added: 1, reports_remaining: Number(credits?.remaining ?? 1) });
+  },
+
+  // The measurement kit's report ({name, path, props, sid}), kept in shipsite_events. A payment event is only
+  // ever written by the payment webhook with an "evs_" id, so a browser sending one of those names is refused.
+  events: async (request, env) => {
+    const visitor = request.headers.get("x-shipsite-qa-visit") || clientIp(request);
+    if (await overLimit(env, `events:${visitor}`, 600, 60)) return json(429, { error: "rate_limited" });
+    const body = await request.json().catch(() => null);
+    const name = typeof body?.name === "string" ? body.name : "";
+    if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return json(400, { error: "bad_event" });
+    if (["purchase", "refund", "checkout_started", "checkout_completed"].includes(name)) return json(400, { error: "worker_only_event" });
+    const path = typeof body?.path === "string" ? body.path.slice(0, 200) : "/";
+    const props = body?.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+    const kept = {};
+    for (const [key, value] of Object.entries(props).slice(0, 20)) {
+      if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") kept[key.slice(0, 40)] = String(value).slice(0, 200);
+    }
+    const sid = typeof body?.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : "";
+    const id = "evt_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+    // Best effort, like the rate limiter above: a database without the table yet (a fresh local one)
+    // still gets the acknowledgment, so the page and its API never disagree on the request.
+    try {
+      await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+        .bind(id, name, path, JSON.stringify(kept), new Date().toISOString(), sid).run();
+      await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(new Date(Date.now() - 90 * 86400_000).toISOString()).run();
+    } catch {}
+    return json(202, { ok: true });
   },
 
   contact: async (request, env, url) => {

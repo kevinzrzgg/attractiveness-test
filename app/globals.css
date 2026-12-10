@@ -16,6 +16,7 @@
   --on-accent: #ffffff;
   --accent-hover: var(--teal-deep);
   --page: var(--surface);
+  --background: var(--surface);
   --text: var(--ink);
   --text-soft: var(--ink-soft);
   --radius: 12px;
@@ -140,8 +141,8 @@ img { max-width: 100%; }
 .at-status { font-weight: 600; min-height: 1.5em; }
 
 /* Pricing */
-.at-tier { display: flex; flex-direction: column; gap: 12px; }
-.at-tier[data-featured] { background: var(--teal); color: #fff; border-color: var(--teal); }
+.at-tier { display: flex; flex-direction: column; gap: 12px; background: #fff; color: var(--ink); border-radius: 12px; padding: 20px; }
+.at-tier[data-featured] { background: var(--teal); color: #fff; border-color: var(--amber); }
 .at-tier[data-featured] h3, .at-tier[data-featured] .ss-point-title { color: #fff; }
 .at-tier ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .at-tier li { padding-left: 18px; position: relative; }
@@ -174,7 +175,10 @@ a.ss-primary, .at-card a.ss-primary { display: inline-flex; text-decoration: non
 .at-card { padding: 24px; }
 
 /* fine print on a dark card keeps a readable tone */
-.ss-card-dark .at-fine, [data-shipsite-tier-state] { color: var(--ink-inverse, #e8f1f0); }
+.ss-card-dark .at-fine { color: var(--ink-inverse, #e8f1f0); }
+[data-shipsite-tier-state="paused"] { font-weight: 600; }
+.at-tier[data-featured] .at-fine { color: #dfeae8; }
+.at-tier[data-featured] [data-shipsite-tier-state] { color: #fff; }
 [data-shipsite-tier-state="paused"] { font-weight: 600; }
 .at-faq-lead { max-width: 62ch; margin: 0 0 12px; }
 

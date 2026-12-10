@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState, type DragEvent } from "react";
 import { PrimaryAction } from "@/components/Layout";
-import { detectFace } from "@/lib/face/landmarker";
-import { measureFace, worstPairs, RATIO_DECIMALS, type FaceMeasure, type Landmarks } from "@/lib/face/measure";
+import { analysePhoto } from "@/lib/face/analyse";
+import { worstPairs, RATIO_DECIMALS, type FaceMeasure, type Landmarks } from "@/lib/face/measure";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 
 export type FaceMode = "attractiveness" | "symmetry" | "golden";
@@ -97,24 +97,17 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
       setStage(ui.loadingModel);
       setProgress(12);
       try {
-        const img = new Image();
-        await new Promise<void>((ok, no) => {
-          img.onload = () => ok();
-          img.onerror = () => no(new Error("unreadable"));
-          img.src = url;
+        const { points: pts, measure: measured } = await analysePhoto(url, (st) => {
+          setProgress(55);
+          setStage(st === "detecting" ? ui.detecting : ui.measuring);
         });
-        setProgress(55);
-        setStage(ui.detecting);
-        const pts = await detectFace(img);
-        if (!pts) {
+        if (!pts || !measured) {
           setPhase("error");
           setError(ui.errors.noFace);
           return;
         }
         setProgress(90);
-        setStage(ui.measuring);
         await new Promise((r) => setTimeout(r, 250));
-        const measured = measureFace(pts);
         setPoints(pts);
         setM(measured);
         setProgress(100);
@@ -203,7 +196,7 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
   );
 
   return (
-    <section id={toolId} className="ss-tool at-tool" data-tool={toolId} data-state={phase} data-error={phase === "error" ? error : undefined} aria-label={ui.toolLabel}>
+    <section id={toolId} className="ss-tool at-tool" data-tool={toolId} data-capability={toolId} data-operation="analyze" data-state={phase} data-error={phase === "error" ? error : undefined} aria-label={ui.toolLabel}>
       <div className="ss-tool-body" data-split="">
         <div className="ss-tool-part">
           {src ? (
