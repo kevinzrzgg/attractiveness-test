@@ -22,6 +22,9 @@
   --radius-control: 8px;
 }
 
+.at-skip { position: absolute; left: 12px; top: -200px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: var(--amber); color: var(--ink); font-weight: 600; }
+.at-skip:focus { top: 12px; }
+.ss-header, .ss-hero, .ss-footer { --text: var(--text-on-ground); }
 html { background: var(--surface) !important; color: var(--ink); font-family: var(--font-sans); font-size: 17px; line-height: 1.55; }
 body { margin: 0; text-wrap: pretty; }
 h1, h2, h3 { text-wrap: balance; font-weight: 700; letter-spacing: -0.015em; line-height: 1.15; }

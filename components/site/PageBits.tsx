@@ -32,7 +32,7 @@ export function CopySection({ section, level = 2, band, aside, className }: { se
   return (
     <Section id={section.id} title={section.title} level={level} band={band} aside={aside} className={className}>
       {paragraphs(section.body)}
-      {steps.length ? <ol className="at-steps">{steps.map((s, i) => <li key={i}>{s.title ? <><strong>{rich(String(s.title))} </strong></> : null}{s.text ? <>{rich(String(s.text))}</> : null}</li>)}</ol> : null}
+      {steps.length && steps.every((s) => s.title || s.text) ? <ol className="at-steps">{steps.map((s, i) => <li key={i}>{s.title ? <><strong>{rich(String(s.title))} </strong></> : null}{s.text ? <>{s.text}</> : null}</li>)}</ol> : null}
       <PointList items={section.items} />
       {section.image ? (
         <figure className="at-fig">
@@ -72,6 +72,7 @@ export function BackToTool({ title, line, actionLabel, toolId = "tool", href }: 
 }
 
 export function Faq({ items = [], title = "Questions people ask", lead }: { items?: Array<{ question: string; answer: string }>; title?: string; lead?: string }) {
+  if (items.length === 0) return null;
   return (
     <Section id="faq" title={title}>
       {lead ? <p className="at-faq-lead">{rich(lead)}</p> : null}

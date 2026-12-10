@@ -34,7 +34,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
       menuLabel={ui.menuLabel}
       brand={
         <Link href="/" className="at-brand" aria-label="Attractiveness Test">
-          <img className="brand-logo" src={brandLogo ?? "/brand/logo.svg"} alt="" width="28" height="28" />
+          <img className="brand-logo" src={brandLogo || "/brand/logo.svg"} alt="" width="28" height="28" />
           <span>Attractiveness Test</span>
         </Link>
       }
