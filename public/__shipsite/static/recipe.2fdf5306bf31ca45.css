@@ -1,0 +1,20 @@
+:root{--background:#0d4f57;--surface:#f2f5f4;--surface-alt:#e3eae9;--text:#0b2b30;--text-on-ground:#e9f1f0;--accent:#f2f5f4;--on-accent:#0b2b30;--secondary:#f4b840;--on-secondary:#0b2b30;--line:#b9cfcd;--radius:16px;--radius-sm:10px}
+html{background:var(--background)}
+body{font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--text);line-height:1.55}
+h1,h2,h3,.ss-display{font-family:'Anybody','Hanken Grotesk',sans-serif;font-weight:600;letter-spacing:-0.01em;font-variant-numeric:tabular-nums}
+.ss-header{background:var(--background);color:var(--text-on-ground)}
+.ss-hero{background:var(--background);color:var(--text-on-ground)}
+.ss-tool{background:var(--surface);border-radius:var(--radius)}
+button.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-sm);min-height:48px}
+button.ss-primary[aria-disabled="true"]{opacity:.55}
+button.ss-primary:hover{background:#dfe8e6}
+button.ss-primary:active{background:#cfddda}
+button.ss-primary:focus-visible{outline:2px solid var(--secondary);outline-offset:2px}
+.ss-drop{border:2px dashed var(--line);border-radius:999px / 118px}
+.ss-drop:hover{border-color:var(--text)}
+.ss-drop.dragover{border-color:var(--secondary);background:#fff8e6}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--secondary);outline-offset:2px}
+[data-state=success] [data-tool-output]{animation:arrive .5s cubic-bezier(.3,0,.2,1)}
+@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){[data-state=success] [data-tool-output]{animation:none}}

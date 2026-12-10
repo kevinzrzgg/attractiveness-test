@@ -11,19 +11,13 @@
     },
     {
       "label": "Get the Deep Report",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "deep-report",
-      "provider": "stripe"
+      "href": "#plans",
+      "primary": false
     },
     {
       "label": "Get 3 Reports",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "3-reports",
-      "provider": "stripe"
+      "href": "#plans",
+      "primary": false
     }
   ],
   "sections": [

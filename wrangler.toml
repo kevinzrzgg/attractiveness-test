@@ -61,3 +61,14 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-6f60a179-dc5-attractiveness.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+
+# Binding names are fixed by the backend contract (D1 binding "DB"); ids are per environment.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "attractiveness-test-db-preview"
+database_id = "f0fca084-875c-4d45-83b4-ea0d44c53f82"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "cdd2a3b8-2c31-4c61-94af-cf77718b6713"
+database_id = "cdd2a3b8-2c31-4c61-94af-cf77718b6713"

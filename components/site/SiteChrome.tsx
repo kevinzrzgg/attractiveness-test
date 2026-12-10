@@ -1,0 +1,122 @@
+"use client";
+
+import { uiStringsFor } from "@/lib/ui-strings";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
+import { Footer, Header } from "@/components/Layout";
+import type { SiteConfig } from "@/lib/site-config";
+
+type LinkLike = { label: string; href: string };
+
+function navLinks(links: LinkLike[], pathname: string) {
+  const norm = (h: string) => (h === "/" ? "/" : h.replace(/\/$/, ""));
+  return links.map((l) => (
+    <Link key={l.href} href={l.href} aria-current={norm(l.href) === norm(pathname) ? "page" : undefined}>
+      {l.label}
+    </Link>
+  ));
+}
+
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const ui = uiStringsFor("en");
+  const pathFromHook = usePathname();
+  const pathname = currentPath ?? pathFromHook ?? "";
+  const nav = (config.nav ?? []) as LinkLike[];
+  const siblings = (config.toolSpecs ?? [])
+    .filter((t) => t.id !== "attractiveness-test")
+    .map((t) => ({ label: (t as { navLabel?: string; title: string }).navLabel ?? (t as { title: string }).title, href: (t as { route?: string }).route ?? "" }))
+    .filter((l) => l.href);
+  const brandLogo = (config as { brandLogo?: string | null }).brandLogo;
+  return (
+    <Header
+      className="at-header"
+      menuLabel={ui.menuLabel}
+      brand={
+        <Link href="/" className="at-brand" aria-label="Attractiveness Test">
+          <img className="brand-logo" src={brandLogo ?? "/brand/logo.svg"} alt="" width="28" height="28" />
+          <span>Attractiveness Test</span>
+        </Link>
+      }
+      links={navLinks(nav.filter((l) => l.href !== "/pricing/"), pathname)}
+      group={{ label: ui.chrome.faceTests, links: navLinks(siblings, pathname) }}
+      actions={
+        <Link href="/pricing/" className="at-header-cta" data-shipsite-nav-pricing>
+          {ui.chrome.pricing}
+        </Link>
+      }
+    />
+  );
+}
+
+const LEGAL: LinkLike[] = [
+  { label: "Privacy Policy", href: "/privacy/" },
+  { label: "Terms of Service", href: "/terms/" },
+  { label: "Cookie Policy", href: "/cookies/" },
+  { label: "Refund Policy", href: "/refund/" },
+];
+
+export function SiteFooter({ config }: { config: SiteConfig }) {
+  const ui = uiStringsFor("en");
+  const contactEmail = (config as { contactEmail?: string }).contactEmail ?? (config as { supportEmail?: string }).supportEmail;
+  const groups = (config.footerGroups ?? []) as unknown as { title: string; links: LinkLike[] }[];
+  return (
+    <Footer
+      className="at-footer"
+      smallprint={
+        <>
+          <p>{ui.entertainmentOnly}</p>
+          <p>
+            {ui.footerNote ? `${ui.footerNote} ` : ""}
+            {contactEmail ? (
+              <>
+                <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+              </>
+            ) : null}
+          </p>
+          <ul className="at-footer-legal">
+            {LEGAL.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+          <p>© {new Date().getFullYear()} {ui.chrome.copyright}</p>
+        </>
+      }
+    >
+      {groups.map((g) => (
+        <div key={g.title} className="at-footer-col">
+          <h2>{g.title}</h2>
+          <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 8 }}>
+            {g.links.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href}>{l.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </Footer>
+  );
+}
+
+export function SkipLink() {
+  const ui = uiStringsFor("en");
+  return (
+    <a href="#main" className="at-skip" style={{ position: "absolute", left: -9999, top: 8, background: "#fff", color: "#0b2b30", padding: "10px 16px", borderRadius: 8, zIndex: 100 }}>
+      {ui.skipToContent}
+    </a>
+  );
+}
+
+export function PageShell({ config, children }: { config: SiteConfig; children: ReactNode }) {
+  return (
+    <>
+      <SkipLink />
+      <SiteHeader config={config} />
+      <main id="main">{children}</main>
+      <SiteFooter config={config} />
+    </>
+  );
+}
