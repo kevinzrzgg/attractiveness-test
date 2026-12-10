@@ -1,0 +1,82 @@
+{
+  "title": "Attractiveness Test: Your Report",
+  "description": "Open the face analysis report you bought on Attractiveness Test, or redeem a friend code. See what the report covers and how to read its scores.",
+  "h1": "Your Face Analysis Report",
+  "heroText": "This page opens the report that comes with a paid order, and it is where a friend code is redeemed. Have your order confirmation or your code ready.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "open-your-report",
+      "title": "Open your report",
+      "body": "A report belongs to one order and opens here, on any device with a browser. Nothing has to be installed.",
+      "steps": [
+        {
+          "title": "Find your order confirmation",
+          "body": "After checkout you receive a confirmation that points back to this page. Keep it, because it is the way back to your report."
+        },
+        {
+          "title": "Open the report",
+          "body": "Follow the link in the confirmation. Your report loads on this page with the scores built from your photo."
+        },
+        {
+          "title": "Save what you want to keep",
+          "body": "Read it at your own pace and come back whenever you like. If the report does not open, [write to the site](/contact/) with your order number."
+        }
+      ]
+    },
+    {
+      "id": "friend-code",
+      "title": "Redeem a friend code",
+      "body": "Someone who has a spare report can share a code with you. Enter it on this page and the report it carries unlocks.",
+      "items": [
+        {
+          "title": "One code, one report",
+          "body": "Each code unlocks one report. A code that has already been used will not open a second one."
+        },
+        {
+          "title": "If a code fails",
+          "body": "[Contact the site](/contact/) with the code itself and when you received it."
+        }
+      ]
+    },
+    {
+      "id": "what-it-covers",
+      "title": "What the report covers",
+      "body": "The free tools give scores in seconds. The report stops to explain them.",
+      "items": [
+        {
+          "title": "Your overall score",
+          "body": "The 0-100 attractiveness score with the reasoning behind it in plain words."
+        },
+        {
+          "title": "Symmetry",
+          "body": "How closely your left and right sides mirror each other, with the points that differ most marked on the photo."
+        },
+        {
+          "title": "Proportions and the golden ratio",
+          "body": "How your facial thirds, eyes, nose and mouth relate in size, each measured against its classical reference."
+        },
+        {
+          "title": "How to read your result",
+          "body": "Most results fall in the middle of the 0-100 scale, and very high or very low scores are uncommon. The report shows where yours sits so a single number is not over-read."
+        }
+      ]
+    },
+    {
+      "id": "get-a-report",
+      "title": "Get your report",
+      "body": "The report is a one-time purchase with no subscription. [See the report options](/pricing/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Your Face Analysis Report",
+    "url": "https://site.example/report/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Attractiveness Test",
+      "url": "https://site.example/"
+    }
+  }
+}

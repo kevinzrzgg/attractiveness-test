@@ -1,0 +1,92 @@
+{
+  "title": "Attractiveness Test Refund Policy",
+  "description": "How refunds work for the paid face analysis reports on Attractiveness Test: what is refundable, what is not, and what to send when you ask.",
+  "h1": "Refund Policy",
+  "heroText": "The free tool costs nothing and needs no refund. This page covers the paid reports you can order after a test, when you want a fuller report of the analysis than the free overlay gives. Every report is a one-time purchase: nothing renews and nothing is charged again.",
+  "ctas": [
+    {
+      "label": "See report prices",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-can-buy",
+      "title": "What you can buy",
+      "body": "Two one-time options exist, and neither is a subscription. Prices and what each includes are listed on the [pricing page](/pricing/).",
+      "items": [
+        {
+          "title": "Deep Report",
+          "body": "$7.99 once. One report."
+        },
+        {
+          "title": "3 Reports",
+          "body": "$12.99 once. Three reports."
+        }
+      ]
+    },
+    {
+      "id": "when-we-refund",
+      "title": "When we refund",
+      "body": "A report is a digital file, so the question is whether you received what you paid for. We refund in full when you did not.",
+      "items": [
+        {
+          "title": "Nothing arrived",
+          "body": "You were charged and no report reached you, or the link you received opens nothing."
+        },
+        {
+          "title": "Report would not open",
+          "body": "The file is damaged or cannot be opened on a normal computer or phone."
+        },
+        {
+          "title": "Charged twice",
+          "body": "One order produced two charges. The second charge is refunded."
+        }
+      ]
+    },
+    {
+      "id": "when-we-do-not",
+      "title": "When we do not refund",
+      "body": "A report that arrived and opens is delivered. Its scores are an opinion from an automated analysis, for entertainment, and a result you disagree with is not a fault in the file.",
+      "items": [
+        {
+          "title": "You changed your mind",
+          "body": "A delivered report is not returned because you no longer want it, whether it covered one selfie or a set of dating profile photos."
+        },
+        {
+          "title": "The score was lower than hoped",
+          "body": "The attractiveness scale result is what it is; a low score is not a defect."
+        },
+        {
+          "title": "The photo was poor",
+          "body": "A tilted or blurred front-facing photo gives a weaker analysis. Retake the photo rather than ask for a refund, since the free score comes from the same picture."
+        }
+      ]
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask for a refund",
+      "body": "Write to us through the form on the [contact page](/contact/). A clear message lets us act on it without a second round of questions.",
+      "items": [
+        {
+          "title": "What to include",
+          "body": "The email address you paid with, the date of the charge, the amount, and whether you ordered one report or three."
+        },
+        {
+          "title": "Wrong result",
+          "body": "If the report analysed something other than the photo you uploaded, say so and describe what you expected instead."
+        },
+        {
+          "title": "How it is paid back",
+          "body": "Refunds go back to the same card or payment method you used. Your bank sets how long that takes."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund Policy"
+  }
+}

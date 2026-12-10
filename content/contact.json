@@ -1,0 +1,77 @@
+{
+  "title": "Attractiveness Test: Contact",
+  "description": "Write to Attractiveness Test about a result that looks wrong, a report or friend code, a payment, or your data. Say what to include so the message can be answered.",
+  "h1": "Contact Attractiveness Test",
+  "heroText": "Use the message form on this page to reach the person who runs Attractiveness Test. Every message is read, and the more you include, the faster it can be answered. Write in English if you can.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Four kinds of messages arrive here. Pick yours and include the details listed with it.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say which test you ran, the score you were given and what you expected instead. Describe the photo you used (pose, light, whether you took it with the camera or uploaded it) and the browser. Please do not send your photo unless you are asked for it."
+        },
+        {
+          "title": "A report or a friend code",
+          "body": "Give the code you are trying to use or the order your report belongs to, and the email address you paid with. If a report did not open, say what you saw on the screen."
+        },
+        {
+          "title": "A payment",
+          "body": "Name the plan you bought and paste the order number from your receipt, with the date of the charge. Questions about a charge you do not recognise and about refunds go here too."
+        },
+        {
+          "title": "Your data",
+          "body": "To have an order record or a message you sent removed, write from the email address it is stored under and say what should be deleted."
+        }
+      ]
+    },
+    {
+      "id": "what-happens-next",
+      "title": "What happens next",
+      "body": "Messages are answered by reply to the address you give in the form, so check it for typos.",
+      "items": [
+        {
+          "title": "A refund",
+          "body": "The [refund policy](/refund/) says when a paid report can be returned and when it cannot."
+        },
+        {
+          "title": "What is kept",
+          "body": "The [privacy policy](/privacy/) says which records the site keeps and for how long."
+        }
+      ]
+    },
+    {
+      "id": "not-helped-here",
+      "title": "What cannot be helped with",
+      "body": "Some things are outside what this site does.",
+      "items": [
+        {
+          "title": "Advice about your looks",
+          "body": "No one here can tell you how to change your face, what a score means for dating, or whether a treatment, hairstyle or procedure suits you. The tools describe proportions and nothing more."
+        },
+        {
+          "title": "Photos of other people",
+          "body": "Questions about testing someone who has not agreed to it cannot be answered. Only run a photo you have the right to use."
+        },
+        {
+          "title": "Other sites and apps",
+          "body": "Accounts, charges and scores on other face-rating sites belong to those sites and cannot be looked into from here."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Attractiveness Test",
+    "url": "https://site.example/contact/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Attractiveness Test",
+      "url": "https://site.example/"
+    }
+  }
+}

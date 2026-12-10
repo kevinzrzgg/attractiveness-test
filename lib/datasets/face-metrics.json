@@ -1,0 +1,23 @@
+{
+ "collection": "face-metrics",
+ "observedAt": "2026-12-10T17:32:57.883Z",
+ "recordCount": 1,
+ "records": [
+  {
+   "name": "Facial Golden Ratio",
+   "fields": {
+    "reference-value": "1.618 (phi)",
+    "proportions-measured": "face length to cheek width; mouth width to nose width; chin-to-lip spacing relative to nose-to-lip distance",
+    "optimal-range": "1.21 – 1.37",
+    "reference-range": "1.14 – 1.98",
+    "reference-sample-size": "over 1500 analyzed faces (1564)",
+    "displayed-individually": "each ratio shown alongside combined mean proportion",
+    "model-type": "2D landmark model",
+    "limitations": "not a clinical or cosmetic assessment; does not capture expression, skin quality, lighting, or personal style",
+    "origin-use": "classic mathematical proportion studied in art, architecture, and facial anthropometry",
+    "purpose": "benchmark for comparing vertical and horizontal feature relationships to describe facial harmony and balance"
+   },
+   "sourceUrl": "https://attractivenesstest.com/golden-ratio-test"
+  }
+ ]
+}

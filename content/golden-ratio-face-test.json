@@ -1,0 +1,170 @@
+{
+  "title": "Attractiveness Test: Golden Ratio Face Test, Free on Your Device",
+  "description": "Measure your face against the golden ratio from one front-facing photo. Get a 0-100 score with facial thirds, eye, nose and mouth ratios labelled on the picture. Free, on your device, no upload.",
+  "h1": "Golden Ratio Face Test, Free on Your Device",
+  "heroText": "Take one front-facing photo and get a 0-100 golden ratio score, with your facial thirds, eye-to-nose and nose-to-mouth ratios labelled right on the picture. This golden ratio face test is free, runs on your device, and the photo is never uploaded.",
+  "ctas": [
+    {
+      "label": "Measure my face now",
+      "href": "/golden-ratio-face-test/",
+      "primary": true
+    },
+    {
+      "label": "See my full face score",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "The whole measurement runs in your browser, from a single photo to a labelled result. Here is what happens in order.",
+      "steps": [
+        {
+          "title": "Take a straight-on photo",
+          "body": "Look directly into the camera at arm's length, with your hair off your forehead, even light and no filter. A tilted head makes the two sides of your face measure differently, which lowers the score for reasons that have nothing to do with your proportions."
+        },
+        {
+          "title": "Your face is mapped",
+          "body": "The tool finds the face landmarks on your photo: the corners of your eyes, the bridge and base of your nose, the corners of your mouth, your hairline and the edge of your jaw. Every distance is measured between these points, on your own phone or computer."
+        },
+        {
+          "title": "Each ratio is measured",
+          "body": "Those distances become ratios: the three vertical thirds of your face, the width of your eye against the width of your nose, and the width of your nose against the width of your mouth. Each one is compared with its classical reference value."
+        },
+        {
+          "title": "You get a score and the labels",
+          "body": "Each ratio scores from 0 to 100 by how close it sits to its reference, and together they give one overall score. On the photo, every ratio sits beside the lines it was measured from, so you can see which feature helped and which pulled the result down."
+        }
+      ]
+    },
+    {
+      "id": "ratios",
+      "title": "The ratios it measures",
+      "body": "The golden ratio is about 1.618, a number that classical artists and face analysts have long used as a reference for balanced proportions. This facial analysis compares three of your proportions with it.",
+      "items": [
+        {
+          "title": "Facial thirds",
+          "body": "Hairline to brow, brow to the base of the nose, and base of the nose to chin. The classical face has three roughly equal bands."
+        },
+        {
+          "title": "Eye width to nose width",
+          "body": "One eye, from inner to outer corner, against the width of the nose where the nostrils flare. Classically they match."
+        },
+        {
+          "title": "Nose to mouth",
+          "body": "The width of the nose against the width of the mouth. The reference makes the mouth about 1.618 times as wide."
+        }
+      ]
+    },
+    {
+      "id": "reading-your-score",
+      "title": "Reading your score",
+      "body": "A score of 100 would mean every measured ratio lands exactly on its classical value, and almost no real face does.",
+      "items": [
+        {
+          "title": "Most results sit in the middle",
+          "body": "A face that matches one ratio closely usually departs from another, so most faces land in the middle of the 0-100 range and very high or very low results are uncommon."
+        },
+        {
+          "title": "It describes proportions",
+          "body": "The score says how closely your features follow one classical model. It does not rank you against other people, and it is for entertainment only."
+        },
+        {
+          "title": "Balance is measured separately",
+          "body": "How evenly your left and right sides mirror each other is a different question, answered by the [facial symmetry test](/facial-symmetry-test/)."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Questions",
+      "body": "Short answers to the questions people bring to this test."
+    },
+    {
+      "id": "start-now",
+      "title": "Test your face now",
+      "body": "One photo is all it takes. [Measure your golden ratio](/golden-ratio-face-test/) and read the result in seconds."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What is the golden ratio?",
+      "answer": "The golden ratio is about 1.618, a number that appears often in geometry and classical art. In face analysis it is used as a reference for pleasing proportions, such as the width of the mouth against the width of the nose. It is a reference point, not a rule."
+    },
+    {
+      "question": "Does a higher score mean I am more attractive?",
+      "answer": "No. How attractive someone looks also depends on expression, styling, lighting, how balanced the two sides of the face are, and personal taste. The score only describes how closely your proportions follow one classical model, so take it as a description for entertainment, not a verdict."
+    },
+    {
+      "question": "Is my photo uploaded anywhere?",
+      "answer": "No. The analysis runs in your browser on your own phone or computer. The photo is read in memory to find your face landmarks and is never sent to a server, stored or shared. Close the page and it is gone."
+    },
+    {
+      "question": "Does the test work on a phone?",
+      "answer": "Yes. It runs in a recent browser such as Chrome, Safari or Edge, on a phone, tablet or computer. You can upload a photo or take one with your camera. Older browsers that cannot run the analysis in the page will not return a result."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/golden-ratio-face-test/#tool",
+        "name": "Golden Ratio Face Test",
+        "applicationCategory": "EntertainmentApplication",
+        "operatingSystem": "Web browser",
+        "description": "Measures a face against the golden ratio from one front-facing photo and returns a 0-100 score with each ratio labelled on the photo. Runs on the visitor's device.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Attractiveness Test",
+          "url": "https://site.example/"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/golden-ratio-face-test/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the golden ratio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The golden ratio is about 1.618, a number that appears often in geometry and classical art. In face analysis it is used as a reference for pleasing proportions, such as the width of the mouth against the width of the nose. It is a reference point, not a rule."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a higher score mean I am more attractive?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. How attractive someone looks also depends on expression, styling, lighting, how balanced the two sides of the face are, and personal taste. The score only describes how closely your proportions follow one classical model, so take it as a description for entertainment, not a verdict."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my photo uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The analysis runs in your browser on your own phone or computer. The photo is read in memory to find your face landmarks and is never sent to a server, stored or shared. Close the page and it is gone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the test work on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. It runs in a recent browser such as Chrome, Safari or Edge, on a phone, tablet or computer. You can upload a photo or take one with your camera. Older browsers that cannot run the analysis in the page will not return a result."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

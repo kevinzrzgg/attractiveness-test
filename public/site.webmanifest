@@ -1,0 +1,16 @@
+{
+  "name": "Attractiveness Test",
+  "short_name": "Attractiveness Test",
+  "description": "Free attractiveness test: upload a photo and get a 0-100 score with symmetry, proportion and golden ratio breakdown. No sign-up, your photo never leaves your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0d4f57",
+  "theme_color": "#0d4f57",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "title": "Attractiveness Test: Privacy Policy",
+  "description": "What Attractiveness Test keeps: your photo never leaves your device, while order records, contact messages and friend codes are stored. Read what is kept and how to ask for removal.",
+  "h1": "Privacy Policy",
+  "heroText": "Attractiveness Test is an independent site run by its owner. This policy says what the site keeps, what it never keeps, and how to ask for something to be removed. It was last updated on 10 December 2026.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "your-photo",
+      "title": "Your photo",
+      "body": "The face tests run entirely on your own phone or computer.",
+      "items": [
+        {
+          "title": "Nothing is uploaded",
+          "body": "Your photo is read in memory by your browser to locate your face and draw the result. It is not sent to a server, not stored and not shared."
+        },
+        {
+          "title": "Nothing is learned from it",
+          "body": "Photos are not used to train any model, and the site keeps no copy to compare against later tests."
+        }
+      ]
+    },
+    {
+      "id": "what-is-stored",
+      "title": "What is stored",
+      "body": "A few records are needed to deliver a paid report and to answer messages. They are kept only as long as they are needed for that.",
+      "items": [
+        {
+          "title": "Order records",
+          "body": "Payments are handled by Stripe. The site keeps the email address you paid with, the report option, the date and the order number, so your report can be opened again and a charge answered."
+        },
+        {
+          "title": "Friend codes",
+          "body": "A code and the order it came from are stored so the code can be redeemed once."
+        },
+        {
+          "title": "Messages",
+          "body": "What you write through the [contact page](/contact/), with the email address you give, is kept so the conversation can continue."
+        },
+        {
+          "title": "Payment details",
+          "body": "Card numbers are entered on Stripe's checkout and never reach this site."
+        }
+      ]
+    },
+    {
+      "id": "cookies-and-rights",
+      "title": "Cookies and your rights",
+      "body": "To have a record removed, or to ask what is held under your email address, write through the contact page.",
+      "items": [
+        {
+          "title": "Cookies",
+          "body": "Cookies and similar browser storage are described in the [cookie policy](/cookies/)."
+        },
+        {
+          "title": "Limits on removal",
+          "body": "A record is kept only where it must be to settle a payment or a dispute."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "url": "https://site.example/privacy/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Attractiveness Test",
+      "url": "https://site.example/"
+    }
+  }
+}

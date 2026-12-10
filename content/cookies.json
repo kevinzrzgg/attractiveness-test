@@ -1,0 +1,59 @@
+{
+  "title": "Attractiveness Test Cookie Policy",
+  "description": "Which cookies Attractiveness Test sets, what the payment processor sets at checkout, and why your front-facing photo is never part of either.",
+  "h1": "Cookie Policy",
+  "heroText": "This page explains which cookies Attractiveness Test uses and what each one is for. In short: the site sets only what a working visit needs, the payment processor sets its own when you buy a report, and your front-facing photo is never sent to a server, so no cookie ever carries it.",
+  "ctas": [
+    {
+      "label": "Read the Privacy Policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-cookies-are",
+      "title": "What a cookie is",
+      "body": "A cookie is a small text file a website asks your browser to store. It lets the site recognise your browser on a later visit or during a single session. You can block or delete cookies in your browser settings at any time.",
+      "items": [
+        {
+          "title": "First-party cookies",
+          "body": "Set by the site you are visiting. Ours are limited to the ones listed below."
+        },
+        {
+          "title": "Third-party cookies",
+          "body": "Set by another company's service the site uses. Here that is only the payment processor at checkout."
+        }
+      ]
+    },
+    {
+      "id": "cookies-we-use",
+      "title": "Cookies this site uses",
+      "body": "The face analysis runs in your browser, on your device. Nothing about a photo or a score is stored in a cookie.",
+      "items": [
+        {
+          "title": "Essential session cookies",
+          "body": "If you sign in to reach a report you bought, one keeps that session open. Without it you would have to sign in again on every page."
+        },
+        {
+          "title": "Payment processor cookies",
+          "body": "When you buy a report, the payment processor sets its own cookies to keep the checkout safe and remember your fraud checks. These follow the processor's own cookie policy, not ours."
+        },
+        {
+          "title": "What we do not set",
+          "body": "The site sells reports, not attention: it sets no advertising cookies and no cross-site tracking cookies."
+        }
+      ]
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "Every browser lets you refuse or delete cookies. If you block the session cookie, reaching a bought report and checkout may stop working, while the free tool keeps running. The details of what we store are in the [Privacy Policy](/privacy/), and the rules for using the site are in the [Terms of Service](/terms/). If a cookie here does something this page does not describe, tell us through the form on the [contact page](/contact/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy"
+  }
+}

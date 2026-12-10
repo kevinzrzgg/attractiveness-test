@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10T17:32:44.778Z",
+  "assets": {
+    "/images/photo-tips-daylight.jpg": {
+      "path": "/images/photo-tips-daylight.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#b6b5af",
+        "#c4cbcc",
+        "#f5f6f7",
+        "#e5d9d7",
+        "#d7dbd9"
+      ],
+      "contentDescription": "A person takes a selfie with a phone in the foreground, standing by a large window with an urban view and a brick wall, daylight illuminating their face.",
+      "subjectTags": [
+        "selfie",
+        "phone",
+        "window",
+        "daylight",
+        "portrait",
+        "brick-wall"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "decorative-texture"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-10T17:32:44.778Z",
+      "sourceEtag": "6ffdb9e7190461fd9ff64573a8d4d413"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-10T17:32:44.778Z"
+  }
+}
