@@ -296,6 +296,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-10"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "role": "about",
+      "title": "About the Attractiveness Test",
+      "description": "What the Attractiveness Test measures, how to read the face rating, and what it does not claim. Free, on your device, for entertainment only.",
+      "index": true,
+      "navLabel": "About",
+      "lastModified": "2026-12-11",
+      "canonical": "/about/"
     }
   ],
   "nav": [
@@ -306,6 +317,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "navGroups": [
@@ -1390,6 +1405,10 @@
       "title": "Support",
       "links": [
         {
+          "label": "About",
+          "href": "/about/"
+        },
+        {
           "label": "Contact",
           "href": "/contact/"
         },
@@ -1424,5 +1443,8 @@
       "own_domain",
       "google_sign_in"
     ]
+  },
+  "analyticsTags": {
+    "ga4": "G-6YY8227H17"
   }
 }

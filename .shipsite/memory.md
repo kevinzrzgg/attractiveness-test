@@ -20,4 +20,4 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
-_(none yet)_
+- 2026-12-10 · Contact form posts to POST /api/_site/contact (not /api/contact); rows go to shipsite_contact_messages as id "msg_"+16 hex, path and payload JSON. — why: QA's 18s check reads that table for a msg_ row; a curl to the wrong path reads as not_found. (from run_1adf007f-4c1)

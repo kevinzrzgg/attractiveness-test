@@ -4,9 +4,10 @@ import { useState, type FormEvent } from "react";
 import type { PageContent } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
+import { Section } from "@/components/Layout";
 import { PageShell } from "@/components/site/SiteChrome";
 import { PageSections, Faq } from "@/components/site/PageBits";
-import { Section } from "@/components/Layout";
+
 
 export default function Page({ content, config }: { content: PageContent; config: SiteConfig }) {
   const ui = uiStringsFor("en");

@@ -2,7 +2,7 @@ import type { PageContent } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { PageShell } from "@/components/site/SiteChrome";
-import { Faq, BackToTool, paragraphs, rich } from "@/components/site/PageBits";
+import { Faq, BackToTool, paragraphs } from "@/components/site/PageBits";
 import { Section, Closing } from "@/components/Layout";
 import { PLANS } from "@/lib/pricing";
 
@@ -71,8 +71,8 @@ export default function Page({ content, config }: { content: PageContent; config
           </div>
         </Section>
       ) : null}
-            {billing ? <Faq items={content.faq} title={billing.title} lead={billing.body} /> : null}
-<Closing id="back-to-tool" title="Start with the free test" line="The score on your photo costs nothing. Pay only if you want the full written report." action={<a className="ss-primary" href="/#tool">{content.ctas?.[0]?.label ?? "Score my face free"}</a>} />
+      {billing ? <Faq items={content.faq} title={billing.title} lead={billing.body} /> : null}
+      <Closing id="back-to-tool" title="Start with the free test" line="The score on your photo costs nothing. Pay only if you want the full written report." action={<a className="ss-primary" href="/#tool">{content.ctas?.[0]?.label ?? "Score my face free"}</a>} />
     </PageShell>
   );
 }

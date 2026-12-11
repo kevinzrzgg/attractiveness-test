@@ -1,0 +1,58 @@
+{
+  "title": "About the Attractiveness Test",
+  "description": "What the Attractiveness Test measures, how to read the face rating, and what it does not claim. Free, on your device, for entertainment only.",
+  "h1": "About the Attractiveness Test",
+  "heroText": "Attractiveness Test is a free, no-account browser test for one front-facing photo. The photo is read on your device and is not sent to or stored by the site. Questions go to the [contact page](/contact/).",
+  "ctas": [
+    {
+      "label": "Run the test",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Ask a question",
+      "href": "/contact/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-measures",
+      "title": "What it measures",
+      "body": "The measurements are taken from face landmarks on that photo. The [facial symmetry test](/facial-symmetry-test/) and the [golden ratio face test](/golden-ratio-face-test/) are the two live focused versions of the same test.",
+      "items": [
+        {
+          "title": "Facial symmetry",
+          "body": "How closely the left and right sides of the face match."
+        },
+        {
+          "title": "Facial proportions",
+          "body": "The proportions of the face, including the facial thirds."
+        },
+        {
+          "title": "Golden ratio",
+          "body": "The golden ratio, taken from those same landmarks."
+        }
+      ]
+    },
+    {
+      "id": "how-to-read-the-result",
+      "title": "How to read the result",
+      "body": "You get one overall face rating, plus a separate reason and marks on the photo for symmetry, for proportions, and for the golden ratio."
+    },
+    {
+      "id": "optional-report",
+      "title": "The optional report",
+      "body": "A deeper personal report is an optional one-time paid add-on for the same visitor after the free test. That offer is on the [pricing page](/pricing/)."
+    },
+    {
+      "id": "what-it-does-not-claim",
+      "title": "What it does not claim",
+      "body": "The test is for entertainment only. It is not a medical, psychological, or cosmetic assessment, and it does not give surgery or looks-coaching advice. It does not call itself the best test, and it cites no user counts or clinical proof."
+    },
+    {
+      "id": "what-it-is-for",
+      "title": "What it is for",
+      "body": "It is for that entertainment use of a face rating. Run the live test on the [home page](/). How your photo is handled is on the [privacy page](/privacy/)."
+    }
+  ]
+}
