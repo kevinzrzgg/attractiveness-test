@@ -307,6 +307,17 @@
       "navLabel": "About",
       "lastModified": "2026-12-11",
       "canonical": "/about/"
+    },
+    {
+      "path": "/attractiveness-scale/",
+      "contentKey": "attractiveness-scale",
+      "role": "guide",
+      "title": "Attractiveness Scale: What the 0–100 Score Means",
+      "description": "What the attractiveness scale measures, how symmetry, proportions and the golden ratio become one 0–100 score, and what a low or high score does not mean.",
+      "index": true,
+      "navLabel": "Score scale",
+      "lastModified": "2026-12-11",
+      "canonical": "/attractiveness-scale/"
     }
   ],
   "nav": [
@@ -1385,6 +1396,10 @@
         {
           "label": "Golden Ratio Face Test",
           "href": "/golden-ratio-face-test/"
+        },
+        {
+          "label": "Score scale",
+          "href": "/attractiveness-scale/"
         }
       ]
     },
