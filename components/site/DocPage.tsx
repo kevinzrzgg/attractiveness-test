@@ -7,7 +7,7 @@ import { Faq, PageSections, rich } from "@/components/site/PageBits";
 export function DocPage({ content, children }: { content: PageContent; children?: ReactNode }) {
   return (
     <>
-      <Section id="top" title={content.h1} level={1} lead={rich(content.heroText)} className="at-doc-head" />
+      <Section id="top" title={content.h1} level={1} lead={rich(content.heroText ?? "")} className="at-doc-head" />
       {children}
       <PageSections sections={content.sections} />
       {content.faq?.length ? <Faq items={content.faq} /> : null}

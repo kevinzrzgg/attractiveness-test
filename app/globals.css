@@ -178,7 +178,10 @@ table.at-table { width: 100%; border-collapse: collapse; font-variant-numeric: t
 .at-measure small { display: block; margin-top: 4px; color: var(--muted, #5c6b6a); }
 @media (max-width: 640px) { .at-measure { grid-template-columns: 1fr; } }
 .at-quiet { font-size: 0.95rem; text-decoration: underline; width: fit-content; }
-@media (max-width: 640px) { .at-table th, .at-table td { padding: 10px 10px; } }
+@media (max-width: 640px) {
+  .at-table th, .at-table td { padding: 10px 10px; }
+  .at-table th { min-width: 7.5rem; white-space: nowrap; }
+}
 
 a.ss-primary, .at-card a.ss-primary { display: inline-flex; text-decoration: none; color: var(--on-accent, #fff); }
 .at-card { padding: 24px; }

@@ -15,7 +15,7 @@ export default function Page({ content, config }: { content: PageContent; config
       </HeroTool>
       <PageSections sections={content.sections} />
       <Faq items={content.faq} />
-      <BackToTool title="Test your own face" line="One photo, a few seconds, nothing leaves your device." actionLabel="Rate my face" toolId="tool" />
+      <BackToTool id="start-now" title="Test your own face" line="One photo, a few seconds, nothing leaves your device." actionLabel="Rate my face" toolId="tool" />
     </PageShell>
   );
 }
