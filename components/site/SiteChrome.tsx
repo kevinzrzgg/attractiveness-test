@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Footer, Header } from "@/components/Layout";
 import type { SiteConfig } from "@/lib/site-config";
+import AnalyticsTags from "@/components/AnalyticsTags";
 
 type LinkLike = { label: string; href: string };
 
@@ -116,6 +117,7 @@ export function SkipLink() {
 export function PageShell({ config, children }: { config: SiteConfig; children: ReactNode }) {
   return (
     <>
+      <AnalyticsTags />
       <SkipLink />
       <SiteHeader config={config} />
       <main id="main">{children}</main>

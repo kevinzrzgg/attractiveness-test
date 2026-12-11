@@ -39,12 +39,12 @@ const MEASUREMENT_SCRIPT_HOSTS = [
   "https://www.google-analytics.com", "https://*.google-analytics.com",
   "https://www.clarity.ms", "https://*.clarity.ms",
   "https://static.cloudflareinsights.com",
+  "https://cloudflareinsights.com",
   "https://plausible.io",
 ];
 const MEASUREMENT_CONNECT_HOSTS = [
   ...MEASUREMENT_SCRIPT_HOSTS,
   "https://*.analytics.google.com", "https://www.google.com",
-  "https://cloudflareinsights.com",
 ];
 
 /** `policy` with the measurement hosts (plus `extraHosts`: the site's own Plausible and ad hosts from csp.json) in its connect-src and script-src. */
@@ -55,8 +55,9 @@ export function withMeasurementHosts(policy, extraHosts = []) {
   for (const [directive, hosts] of [["connect-src", MEASUREMENT_CONNECT_HOSTS], ["script-src", MEASUREMENT_SCRIPT_HOSTS]]) {
     let at = named(directive);
     if (at < 0) {
-      if (fallback < 0) continue;
-      parts.push(`${directive} ${parts[fallback].split(/\s+/).slice(1).join(" ")}`.trim());
+      // No default-src either: spell the directive out so the measurement hosts
+      // are allowed even when the rest of the header only names base-uri.
+      parts.push(fallback < 0 ? directive : `${directive} ${parts[fallback].split(/\s+/).slice(1).join(" ")}`.trim());
       at = parts.length - 1;
     }
     const [name, ...sources] = parts[at].split(/\s+/);
@@ -206,8 +207,13 @@ export default {
         console.warn(`csp-route-unmapped:${routeKey} — withholding script-src (fail-open)`);
       }
     }
-    const policy = headers.get("Content-Security-Policy") ?? "";
-    if (/(^|;)\s*(connect-src|script-src|default-src)\s/i.test(policy) && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
+    // Always spell out script-src and connect-src with the measurement hosts on
+    // HTML, even when the header named no restrictive directive: a production
+    // page that only set base-uri left GA4's gtag.js blocked (or, once a later
+    // directive appeared, unlisted). Preview and production both allow the
+    // hosts; the tags themselves load only on the production build.
+    if ((headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
+      const policy = headers.get("Content-Security-Policy") ?? "";
       const manifest = await loadCspManifest(env, request.url);
       headers.set("Content-Security-Policy", withMeasurementHosts(policy, Array.isArray(manifest?.hosts) ? manifest.hosts : []));
     }
