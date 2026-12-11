@@ -67,8 +67,8 @@ export function PointList({ items }: { items?: CopyItem[] | string[] }) {
   return pts.length ? <Points items={pts} /> : null;
 }
 
-export function BackToTool({ title, line, actionLabel, toolId = "tool", href }: { title: string; line: string; actionLabel: string; toolId?: string; href?: string }) {
-  return <Closing id="back-to-tool" title={title} line={line} action={<a className="ss-primary" href={href ?? "#" + toolId}>{actionLabel}</a>} />;
+export function BackToTool({ title, line, actionLabel, toolId = "tool", href, id = "back-to-tool" }: { title: string; line: string; actionLabel: string; toolId?: string; href?: string; id?: string }) {
+  return <Closing id={id} title={title} line={line} action={<a className="ss-primary" href={href ?? "#" + toolId}>{actionLabel}</a>} />;
 }
 
 export function Faq({ items = [], title = "Questions people ask", lead }: { items?: Array<{ question: string; answer: string }>; title?: string; lead?: string }) {
