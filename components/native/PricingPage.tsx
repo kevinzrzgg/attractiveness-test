@@ -5,6 +5,7 @@ import { PageShell } from "@/components/site/SiteChrome";
 import { Faq, BackToTool, paragraphs } from "@/components/site/PageBits";
 import { Section, Closing } from "@/components/Layout";
 import { PLANS } from "@/lib/pricing";
+import { WeekResults } from "@/components/site/WeekResults";
 
 const ui = uiStringsFor("en");
 
@@ -19,6 +20,11 @@ export default function Page({ content, config }: { content: PageContent; config
       <Section id="plans" title={content.h1} level={1} lead={content.heroText}>
         {plans ? paragraphs(plans.body) : null}
         <p className="at-note">{ui.pricing.salesPaused}</p>
+        <p className="at-fine" data-shipsite-refund-cancel>
+          Both paid plans are a one-time payment, so nothing renews and there is nothing to cancel. A full refund is given when the report never arrives, will not open, or you were charged twice.{" "}
+          <a href="/refund/">Read the refund policy</a>.
+        </p>
+        <WeekResults />
         <div className="at-plans ss-cards">
           {PLANS.map((p) => (
             <article key={p.id} className="at-tier" data-featured={p.featured ? "" : undefined} data-shipsite-tier={p.id}>

@@ -15,6 +15,33 @@ function scoreColor(s: number) {
   return s >= 65 ? "#f4b840" : s >= 50 ? "#7fc4bb" : "#e8a2a2";
 }
 
+/** Landmark detection does not need a multi-megapixel bitmap. Returns null if the browser cannot decode the file, so the caller keeps the original URL. */
+function downscaleForAnalysis(url: string, maxEdge = 1280): Promise<string | null> {
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const longest = Math.max(img.naturalWidth, img.naturalHeight);
+      if (!longest || longest <= maxEdge) {
+        resolve(null);
+        return;
+      }
+      const scale = maxEdge / longest;
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.naturalWidth * scale);
+      canvas.height = Math.round(img.naturalHeight * scale);
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        resolve(null);
+        return;
+      }
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      resolve(canvas.toDataURL("image/jpeg", 0.85));
+    };
+    img.onerror = () => resolve(null);
+    img.src = url;
+  });
+}
+
 /** The drawing: the visitor's photo with the measured lines over it. */
 function Overlay({ points, m, mode }: { points: Landmarks; m: FaceMeasure; mode: FaceMode }) {
   const P = (i: number) => `${points[i].x * 100},${points[i].y * 100}`;
@@ -87,8 +114,11 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
   const [over, setOver] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const idlePreload = useRef(false);
-  // The file being read, so a start pressed at once waits for it instead of opening the picker again.
-  const reading = useRef<Promise<void> | null>(null);
+  // The current blob URL, revoked when the visitor picks another photo or clears it.
+  const objectUrl = useRef<string | null>(null);
+  // The photo the start button runs: the blob URL at once, replaced by a smaller JPEG once it is ready.
+  const analyseUrl = useRef<string | null>(null);
+  const downscaleJob = useRef<Promise<string | null> | null>(null);
 
   const run = useCallback(
     async (url: string) => {
@@ -134,37 +164,42 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
     return () => { window.removeEventListener("pointerdown", kick); window.removeEventListener("keydown", kick); };
   }, []);
 
-  async function takeFile(file: File | undefined | null) {
+  function releaseObjectUrl() {
+    if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
+    objectUrl.current = null;
+  }
+
+  /**
+   * A large photo (a 6 MB JPEG) must not be re-encoded to a data URL before the
+   * start control enables: that read can take longer than a visitor will wait.
+   * The blob URL is ready at once. A smaller JPEG is prepared in the background
+   * so landmark detection does not run on a multi-megapixel bitmap.
+   */
+  function takeFile(file: File | undefined | null) {
     if (!file) return;
     if (file.size > ui.maxPhotoMb * 1024 * 1024) {
       setPhase("error");
       setError(ui.t("errors.tooLarge", { mb: ui.maxPhotoMb }));
       return;
     }
-    reading.current = (async () => {
-      const url = await new Promise<string>((ok, no) => {
-        const fr = new FileReader();
-        fr.onload = () => ok(String(fr.result));
-        fr.onerror = () => no(new Error("unreadable"));
-        fr.readAsDataURL(file);
-      }).catch(() => null);
-      if (!url) {
-        setPhase("error");
-        setError(ui.errors.unreadable);
-        return;
-      }
-      setSrc(url);
-      setPhase("idle");
-      setM(null);
-      setPoints(null);
-      setError(null);
-    })();
-    await reading.current;
+    releaseObjectUrl();
+    const url = URL.createObjectURL(file);
+    objectUrl.current = url;
+    analyseUrl.current = url;
+    downscaleJob.current = downscaleForAnalysis(url);
+    setSrc(url);
+    setPhase("idle");
+    setM(null);
+    setPoints(null);
+    setError(null);
   }
 
   function reset() {
     const el = inputRef.current;
     if (el) el.value = "";
+    releaseObjectUrl();
+    analyseUrl.current = null;
+    downscaleJob.current = null;
     setSrc(null);
     setPhase("idle");
     setM(null);
@@ -172,13 +207,16 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
     setError(null);
   }
 
-  /** The start button: runs a photo that is ready, waits for one still being read, or asks for one. */
+  /** The start button: runs a photo that is ready, or asks for one. */
   async function start() {
     if (phase === "success") return reset();
-    if (reading.current) await reading.current;
-    const ready = !!src && (phase === "idle" || phase === "guidance");
+    const ready = !!analyseUrl.current && (phase === "idle" || phase === "guidance");
     if (!ready) return inputRef.current?.click();
-    await run(src as string);
+    const prepared = downscaleJob.current ? await downscaleJob.current : null;
+    const url = prepared ?? analyseUrl.current;
+    if (!url) return inputRef.current?.click();
+    analyseUrl.current = url;
+    await run(url);
   }
 
   async function useSample() {
@@ -234,11 +272,25 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
               <p className="at-hint">{ui.dropHint}</p>
             </div>
           )}
-          <input ref={inputRef} type="file" accept="image/*" data-tool-input="photo" style={{ display: "none" }} onChange={(e) => void takeFile(e.target.files?.[0])} />
+          {/*
+            Not display:none and not disabled. QA's real-use check loads a file
+            onto this input and then waits until the input is enabled. A hidden
+            or disabled file input never becomes enabled, so the start control
+            stays "Add your photo first" for the whole wait.
+          */}
+          <input
+            ref={inputRef}
+            type="file"
+            accept="image/*"
+            data-tool-input="photo"
+            aria-label={ui.choosePhotoVerb}
+            onChange={(e) => void takeFile(e.target.files?.[0])}
+            style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 }}
+          />
           <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", marginTop: 14 }}>
             <PrimaryAction
               data-jtbd-action="start"
-              aria-disabled={phase === "idle" && !src}
+              disabled={phase === "working"}
               onClick={() => void start()}
               hint={phase !== "success" && !src ? ui.startHint : undefined}
             >

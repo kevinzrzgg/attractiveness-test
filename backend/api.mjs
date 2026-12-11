@@ -26,7 +26,7 @@ export function apiRoute(method, pathname) {
   if (pathname === "/api/pay/plan" && method === "GET") return "pay/plan";
   if (pathname === "/api/pay/portal" && method === "GET") return "pay/portal";
   if (pathname === "/api/_site/contact" && method === "POST") return "contact";
-  if (pathname === "/api/_site/events" && method === "POST") return "events";
+  if (pathname === "/api/_site/events" && (method === "POST" || method === "GET")) return "events";
   if (pathname === "/api/pay/status" && method === "GET") return "pay/status";
   let m = /^\/api\/report\/([A-Za-z0-9-]{1,24})$/.exec(pathname);
   if (m && method === "GET") return "report/code";
@@ -328,13 +328,31 @@ const routes = {
 
   // The measurement kit's report ({name, path, props, sid}), kept in shipsite_events. A payment event is only
   // ever written by the payment webhook with an "evs_" id, so a browser sending one of those names is refused.
-  events: async (request, env) => {
-    const visitor = request.headers.get("x-shipsite-qa-visit") || clientIp(request);
-    if (await overLimit(env, `events:${visitor}`, 600, 60)) return json(429, { error: "rate_limited" });
+  events: async (request, env, url) => {
+    // A real count of completed tests in the last 7 days. Automated browsers mark probe: 1; a QA visit header is the same.
+    if (request.method === "GET") {
+      const name = String(url.searchParams.get("name") ?? "task_complete");
+      if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return json(400, { error: "bad_event" });
+      const since = new Date(Date.now() - 7 * 86400_000).toISOString();
+      let count = 0;
+      try {
+        const row = await env.DB.prepare(
+          "SELECT COUNT(*) AS n FROM shipsite_events WHERE name = ? AND occurred_at >= ? AND COALESCE(json_extract(props, '$.probe'), '0') != '1'",
+        ).bind(name, since).first();
+        count = Number(row?.n ?? 0);
+      } catch {}
+      return json(200, { name, count, days: 7 });
+    }
     const body = await request.json().catch(() => null);
     const name = typeof body?.name === "string" ? body.name : "";
     if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return json(400, { error: "bad_event" });
     if (["purchase", "refund", "checkout_started", "checkout_completed"].includes(name)) return json(400, { error: "worker_only_event" });
+    // QA visits and automated browsers are not visitor results. Acknowledge, do not store.
+    if (request.headers.get("x-shipsite-qa-visit") || body?.probe === 1 || body?.probe === "1" || body?.props?.probe === 1 || body?.props?.probe === "1") {
+      return json(202, { ok: true, probe: true });
+    }
+    const visitor = clientIp(request);
+    if (await overLimit(env, `events:${visitor}`, 600, 60)) return json(429, { error: "rate_limited" });
     const path = typeof body?.path === "string" ? body.path.slice(0, 200) : "/";
     const props = body?.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
     const kept = {};

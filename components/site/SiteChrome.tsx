@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Footer, Header } from "@/components/Layout";
+import { SiteEvents } from "@/components/SiteEvents";
 import type { SiteConfig } from "@/lib/site-config";
 import AnalyticsTags from "@/components/AnalyticsTags";
 
@@ -118,6 +119,7 @@ export function PageShell({ config, children }: { config: SiteConfig; children: 
   return (
     <>
       <AnalyticsTags />
+      <SiteEvents />
       <SkipLink />
       <SiteHeader config={config} />
       <main id="main">{children}</main>

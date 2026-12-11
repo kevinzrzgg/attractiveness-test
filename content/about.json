@@ -2,7 +2,7 @@
   "title": "About the Attractiveness Test",
   "description": "What the Attractiveness Test measures, how to read the face rating, and what it does not claim. Free, on your device, for entertainment only.",
   "h1": "About the Attractiveness Test",
-  "heroText": "Attractiveness Test is a free, no-account browser test for one front-facing photo. The photo is read on your device and is not sent to or stored by the site. Questions go to the [contact page](/contact/).",
+  "heroText": "Attractiveness Test is a free, no-account browser test for one front-facing photo. It reads face landmarks on your device and returns a 0–100 face rating with symmetry, proportion and golden-ratio subscores. The photo is not sent to or stored by the site. Questions go to the [contact page](/contact/).",
   "ctas": [
     {
       "label": "Run the test",
@@ -18,7 +18,7 @@
     {
       "id": "what-it-measures",
       "title": "What it measures",
-      "body": "The measurements are taken from face landmarks on that photo. The [facial symmetry test](/facial-symmetry-test/) and the [golden ratio face test](/golden-ratio-face-test/) are the two live focused versions of the same test.",
+      "body": "The attractiveness test takes one front-facing photo and measures three things from face landmarks on that photo, then combines them into one face rating. The [facial symmetry test](/facial-symmetry-test/) and the [golden ratio face test](/golden-ratio-face-test/) are the two live focused versions of the same test.",
       "items": [
         {
           "title": "Facial symmetry",
@@ -37,7 +37,7 @@
     {
       "id": "how-to-read-the-result",
       "title": "How to read the result",
-      "body": "You get one overall face rating, plus a separate reason and marks on the photo for symmetry, for proportions, and for the golden ratio."
+      "body": "You get one overall face rating from 0 to 100, plus a separate reason and marks on the photo for symmetry, for proportions, and for the golden ratio. The marks sit on the photo you added, so you can see which points the rating used."
     },
     {
       "id": "optional-report",
@@ -52,7 +52,7 @@
     {
       "id": "what-it-is-for",
       "title": "What it is for",
-      "body": "It is for that entertainment use of a face rating. Run the live test on the [home page](/). How your photo is handled is on the [privacy page](/privacy/)."
+      "body": "It is for that entertainment use of a face rating: one photo, a score, and the three reasons behind it. Run the live test on the [home page](/). How your photo is handled is on the [privacy page](/privacy/)."
     }
   ]
 }
