@@ -29,6 +29,10 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
     .filter((t) => t.id !== "attractiveness-test")
     .map((t) => ({ label: (t as { navLabel?: string; title: string }).navLabel ?? (t as { title: string }).title, href: (t as { route?: string }).route ?? "" }))
     .filter((l) => l.href);
+  const scale = (config.routes ?? []).find((r) => r.path === "/attractiveness-scale/");
+  const faceTests = scale
+    ? [...siblings, { label: scale.navLabel ?? "Score scale", href: scale.path }]
+    : siblings;
   return (
     <Header
       className="at-header"
@@ -44,7 +48,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         </Link>
       }
       links={navLinks(nav.filter((l) => l.href !== "/pricing/"), pathname)}
-      group={{ label: ui.chrome.faceTests, links: navLinks(siblings, pathname) }}
+      group={{ label: ui.chrome.faceTests, links: navLinks(faceTests, pathname) }}
       actions={
         <Link href="/pricing/" className="at-header-cta" data-shipsite-nav-pricing>
           {ui.chrome.pricing}

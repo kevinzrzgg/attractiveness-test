@@ -1,0 +1,128 @@
+{
+  "title": "Attractiveness Scale: What the 0–100 Score Means",
+  "description": "What the attractiveness scale measures, how symmetry, proportions and the golden ratio become one 0–100 score, and what a low or high score does not mean.",
+  "h1": "What the Attractiveness Scale Means",
+  "heroText": "The attractiveness scale is a 0–100 reading of facial geometry, taken from one front-facing photo and nothing else. It brings together facial symmetry, facial proportions, including the facial thirds, and the golden ratio. That is the whole of what the number refers to. It is for entertainment only. It is not a medical assessment, and it is not a psychological assessment.",
+  "ctas": [
+    {
+      "label": "See where my photo sits",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Test the golden ratio",
+      "href": "/golden-ratio-face-test/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-scale-measures",
+      "title": "What the three checks are",
+      "body": "Walk the three checks in the order a result presents them. Each is a geometric comparison you can inspect on the photo.",
+      "items": [
+        {
+          "title": "Facial symmetry",
+          "body": "Start with the left-right check. A centre line runs through the middle of the face, between the eyes and down over the nose and lips. Points on one side are paired with points on the other: the corners of the eyes, the brows and the corners of the mouth. Where a pair does not sit level, or one point sits further from the centre line than its partner, that pair is marked. Read the marks before you trust a glance. A face that looks even in the mirror can still show a marked pair, and a face that looks uneven to you can show pairs that match closely. To take this comparison on its own, with each pair explained, use the [facial symmetry test](/facial-symmetry-test/)."
+        },
+        {
+          "title": "Facial proportions, including the thirds",
+          "body": "Next, read the face in zones rather than in pairs. The facial thirds are three horizontal regions from the hairline to the chin. The upper zone runs from the hairline to the brows, the middle zone from the brows to the base of the nose, and the lower zone from the base of the nose to the chin. The result places those boundaries on the photo. Follow them and notice which zone is tall, which is short, and whether each line lands on the brow, the base of the nose or the chin. You are looking, not measuring with a ruler. The proportions check is that visual comparison of the zones, not a comment on any single feature."
+        },
+        {
+          "title": "The golden ratio",
+          "body": "Last, look at spacing between features, not at left-right pairs and not at stacked zones. The comparison is placed on the photo so you can see which gaps it uses. Follow the marks from feature to feature and name the gaps they pick out. You do not calculate the proportion by hand, and you do not need a separate diagram to interpret them. When this is the only check you want, the [golden ratio face test](/golden-ratio-face-test/) draws it without the other two."
+        }
+      ]
+    },
+    {
+      "id": "one-number-three-drawings",
+      "title": "How one number is shown",
+      "body": "The one number is those three subscores. Each is drawn on the photo so you can check the number against something you can see.",
+      "items": [
+        {
+          "title": "Name each drawing",
+          "body": "Symmetry is the paired points and the centre line. Proportions are the zone boundaries. The golden ratio is the spacing marks. Point at each drawing and name the check before you react to the number. If you cannot tell the drawings apart, you are not ready to read the result."
+        },
+        {
+          "title": "Make one note from each",
+          "body": "Give each drawing one plain note and stop. For symmetry, name the pairs that are marked. For proportions, name the zone that is tall or short and where the boundaries fall. For the golden ratio, name the gaps the marks pick out. Do not attach a story about the person to any of the three notes."
+        },
+        {
+          "title": "A worked reading",
+          "body": "Take a marked photo as the tool would return it. The symmetry marks sit on one eyebrow and on the corner of the mouth on the same side; the eyes are unmarked. Your note is those two pairs, not a vague sense that the face is lopsided. The lower zone is the short one, with the boundary under the nose sitting high. Your note names that zone. The spacing marks sit tight around the eyes and looser towards the chin. Your note is about those gaps. Only after the three notes do you look at the number, and only to see that it adds no claim the drawings did not show."
+        }
+      ]
+    },
+    {
+      "id": "what-a-score-is-not",
+      "title": "What a low or high score does not mean",
+      "body": "The same limits hold when the number is higher than you hoped and when it is lower. Read them before you decide what the result is allowed to say.",
+      "items": [
+        {
+          "title": "Not character",
+          "body": "It does not judge character. Temperament, kindness and honesty are not facial measurements, and a higher or lower number says nothing about them."
+        },
+        {
+          "title": "Not worth",
+          "body": "It does not judge worth. A person is not more or less valuable because the geometry of one photo landed higher or lower."
+        },
+        {
+          "title": "Not health",
+          "body": "It does not judge health. The photo cannot establish that you are well or unwell, and the number is not a sign of either."
+        },
+        {
+          "title": "Not a reason to change your face",
+          "body": "It is not a reason to change your face. The drawings are not a defect list, and neither a low nor a high number is an instruction to alter anything you see in the mirror."
+        },
+        {
+          "title": "Not cosmetic or surgical advice",
+          "body": "It is not cosmetic advice and not surgical advice. It names no treatment, product, procedure or person to consult. Do not take it into that kind of decision, and do not treat a marked pair or a short zone as a brief for changing the face."
+        }
+      ]
+    },
+    {
+      "id": "lighting-makeup-and-retakes",
+      "title": "What the score leaves out",
+      "body": "Keep styling out of the way you read the result, and know what a difficult photo returns instead of a dead end.",
+      "items": [
+        {
+          "title": "Lighting and makeup",
+          "body": "Lighting and makeup are left out, because the score reads face landmarks and geometry, not styling. A side window, a flash, a dim room or an overhead lamp changes the picture you see. Foundation, contour, liner and lip colour change the surface. None of those choices is what the number responds to, so moving the lights, or putting makeup on or taking it off, is not how you edit the reading."
+        },
+        {
+          "title": "When a photo is hard to read",
+          "body": "A hard-to-read photo gets retake guidance instead of a failed result. Guidance appears when the landmarks cannot be placed reliably: the head is turned away, hair or a hand covers an eye, a brow or the mouth, or the photo is too soft to find those points. You are asked for another photo those points can be found on."
+        },
+        {
+          "title": "Two photos, only one readable",
+          "body": "Picture a photo with the chin lifted and hair across a brow, so the points around that eye cannot be found. That photo should bring retake guidance. Picture another with the head level, the hair clear of the brows, and the corners of the eyes and mouth sharp enough to mark. That photo can take the drawings. The difference is whether the landmarks can be placed."
+        }
+      ]
+    },
+    {
+      "id": "see-where-your-photo-sits",
+      "title": "See where your photo sits",
+      "body": "The test is free and runs on your device, in the browser. The photo is not uploaded, so there is no copy for the site to store or share. When you are ready, start on the [home page](/).",
+      "items": [
+        {
+          "title": "Camera or a photo you already have",
+          "body": "Take the photo with the camera, or choose one already on the device. Either is enough to start. Stay with the drawings when the result appears, and use the notes you practised above before you decide what the number is saying."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account?",
+      "answer": "No. There is no account to create and no sign-in. Open the test and use the photo you have."
+    },
+    {
+      "question": "Can I test a friend's photo?",
+      "answer": "Yes, if they are happy for you to use it. Treat their result as theirs. Do not pass it on unless they have agreed."
+    },
+    {
+      "question": "Why can two clear photos of me differ?",
+      "answer": "A small turn of the head, or a different expression, moves the landmarks, so the drawings can change even when both photos are easy to read. Each photo is its own reading. The later one does not correct the earlier one."
+    }
+  ]
+}
