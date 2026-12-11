@@ -1,13 +1,13 @@
 import type { ReactNode } from "react";
 import { Section } from "@/components/Layout";
 import type { PageContent } from "@/lib/content";
-import { Faq, PageSections } from "@/components/site/PageBits";
+import { Faq, PageSections, rich } from "@/components/site/PageBits";
 
 /** A reading page (policy, terms): its title and lead, then its sections in their approved order, then its questions. */
 export function DocPage({ content, children }: { content: PageContent; children?: ReactNode }) {
   return (
     <>
-      <Section id="top" title={content.h1} level={1} lead={content.heroText} className="at-doc-head" />
+      <Section id="top" title={content.h1} level={1} lead={rich(content.heroText)} className="at-doc-head" />
       {children}
       <PageSections sections={content.sections} />
       {content.faq?.length ? <Faq items={content.faq} /> : null}

@@ -168,6 +168,15 @@ table.at-table { width: 100%; border-collapse: collapse; font-variant-numeric: t
 .at-table-wrap { overflow-x: auto; background: #fff; border-radius: 12px; border: 1px solid var(--line); }
 .at-table caption { text-align: left; padding: 12px 14px 4px; font-weight: 600; }
 .at-doc-head { padding-top: var(--space-xl, 40px); }
+.at-score-fig { max-width: 28rem; margin: 8px 0 20px; color: var(--ink); }
+.at-score-fig svg { width: 100%; height: auto; display: block; }
+.at-score-fig figcaption { margin-top: 6px; font-size: 0.9rem; color: var(--muted, #5c6b6a); }
+.at-measure { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 8px; max-width: 48rem; }
+.at-measure > div { border: 1px solid var(--line); border-radius: 12px; padding: 14px 12px; background: #fff; text-align: center; }
+.at-measure strong { display: block; font-variant-numeric: tabular-nums; font-size: 1.4rem; color: var(--ink); }
+.at-measure span { display: block; margin-top: 4px; font-size: 0.9rem; }
+.at-measure small { display: block; margin-top: 4px; color: var(--muted, #5c6b6a); }
+@media (max-width: 640px) { .at-measure { grid-template-columns: 1fr; } }
 .at-quiet { font-size: 0.95rem; text-decoration: underline; width: fit-content; }
 @media (max-width: 640px) { .at-table th, .at-table td { padding: 10px 10px; } }
 

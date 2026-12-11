@@ -20,4 +20,5 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
+- 2026-12-11 · Production analytics tags load from lib/site-config.json analyticsTags via components/AnalyticsTags.tsx (PageShell), production build only; worker.mjs withMeasurementHosts always adds the measurement hosts to script-src  — why: Shipsite found GA4 missing on the live page because tags were not injected and a base-uri-only CSP blocked gtag.js. (from run_d59a406d-eaf)
 - 2026-12-10 · Contact form posts to POST /api/_site/contact (not /api/contact); rows go to shipsite_contact_messages as id "msg_"+16 hex, path and payload JSON. — why: QA's 18s check reads that table for a msg_ row; a curl to the wrong path reads as not_found. (from run_1adf007f-4c1)
