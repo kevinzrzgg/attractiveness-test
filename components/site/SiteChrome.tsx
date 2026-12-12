@@ -49,11 +49,6 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
       }
       links={navLinks(nav.filter((l) => l.href !== "/pricing/"), pathname)}
       group={{ label: ui.chrome.faceTests, links: navLinks(faceTests, pathname) }}
-      actions={
-        <Link href="/pricing/" className="at-header-cta" data-shipsite-nav-pricing>
-          {ui.chrome.pricing}
-        </Link>
-      }
     />
   );
 }

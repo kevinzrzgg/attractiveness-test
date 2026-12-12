@@ -1,67 +1,252 @@
 {
   "title": "Attractiveness Test: Free Face Rating From One Photo, No Upload",
-  "description": "Free attractiveness test: a 0–100 face rating from one photo, with symmetry and proportion subscores. No sign-up.",
+  "description": "Attractiveness Test rates your face free from one photo. Get a 0–100 face rating with symmetry, proportion and golden-ratio subscores drawn on your photo. No sign-up.",
   "h1": "Attractiveness Test: How Attractive Is My Face?",
-  "heroText": "Attractiveness Test gives your face a 0–100 rating from one front-facing photo, free and with no sign-up. The analysis runs in your browser, so your photo never leaves your device.",
+  "heroText": "Attractiveness Test gives your face a 0–100 rating from one front-facing photo, free and with no sign-up. You also get three subscores, for symmetry, proportion and the golden ratio, each explained and drawn on your photo. The analysis runs on your own phone or computer, so you can upload a picture or take one with your camera and see the result in seconds.",
   "ctas": [
     {
       "label": "Test my photo",
-      "href": "/",
+      "href": "#tool",
       "primary": true
-    },
-    {
-      "label": "See report pricing",
-      "href": "/pricing/",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "how-it-works",
       "title": "How the test works",
-      "body": "Four steps, all in your browser. Nothing is installed.",
+      "body": "Four steps, all on your own phone or computer. Nothing is installed and nothing is sent anywhere.\n\nThe test finds a set of reference points on the face, the same kind of points a face-tracking camera uses, then measures the distances and angles between them. Those measurements are compared with a fixed set of proportions, and the differences are turned into scores. You see both the numbers and the points they came from, drawn on the photo.\n\nThe whole process takes a few seconds on a recent phone and less on a computer. If the photo is too dark, too small or the face is turned too far, the test says so instead of guessing.",
       "steps": [
         {
           "title": "Add one front-facing photo",
-          "body": "Upload a picture or take one with your camera: whole face, straight at the lens, hair and glasses clear."
+          "body": "Upload a picture from your device or take one with the camera. The face should fill most of the frame, looking straight at the lens, with hair and glasses out of the way of the eyes, nose and jaw."
         },
         {
           "title": "Compare left with right",
-          "body": "Each point is compared with its mirror. Smaller differences raise the symmetry subscore."
+          "body": "Each reference point is compared with its mirror point on the other side of the face. Smaller differences mean a higher symmetry subscore."
         },
         {
           "title": "Measure the proportions",
-          "body": "Face length, eye spacing and the golden ratio (about 1.618) become the other two subscores."
+          "body": "The test measures the length of the face, the spacing of the eyes and the width of the nose and mouth, then compares those gaps with the golden ratio, about 1.618. These become the proportion and golden-ratio subscores."
         },
         {
           "title": "Get your score and overlay",
-          "body": "The three subscores become one 0–100 rating, drawn on your photo so you can save or share the card."
+          "body": "The three subscores are combined into one overall rating from 0 to 100, shown on a card with the overlay drawn on your photo. You can save the card or share it."
         }
       ]
     },
     {
       "id": "photo-tips",
-      "title": "Before you start",
-      "body": "Look straight at the lens, camera at eye height, hair and hands out of the way. The photo is read in your browser and never sent anywhere. Framing notes are on the [scale guide](/attractiveness-scale/), and what is kept is in the [privacy policy](/privacy/)."
+      "title": "Take a photo that reads clearly",
+      "body": "The score describes the photo, not the person, so the way you take it matters more than people expect. A clear, evenly lit, straight-on picture gives a result you can compare with later ones.",
+      "image": {
+        "src": "/images/photo-tips-daylight.jpg",
+        "alt": "A face photographed in even daylight, looking straight at the camera, the kind of photo the test reads most clearly"
+      },
+      "items": [
+        {
+          "title": "Face the camera straight on",
+          "body": "Hold the phone at eye level and look into the lens. A tilt of the head, even a small one, shifts the jaw and the eyes and lowers the symmetry subscore."
+        },
+        {
+          "title": "Use even daylight",
+          "body": "Stand facing a window rather than with it behind you. A shadow across one cheek is read as a difference between the two sides."
+        },
+        {
+          "title": "Keep hair and glasses clear of the face",
+          "body": "Hair over the forehead or the jaw, and thick frames across the brow, hide the points the test needs. Tuck hair back and, if you can, take the photo without glasses."
+        },
+        {
+          "title": "Fill the frame with your face",
+          "body": "A face that is small in the frame gives fewer reliable points. Come closer so the face runs from near the top of the photo to near the bottom."
+        },
+        {
+          "title": "Use a neutral expression",
+          "body": "A wide smile moves the mouth corners and the cheeks, which changes both the symmetry and the proportion readings. A relaxed, closed-mouth expression is the most repeatable."
+        }
+      ]
+    },
+    {
+      "id": "photo-privacy",
+      "title": "Your photo stays with you",
+      "body": "Photo privacy is the reason this test runs on your device rather than on a server. Here is what that means in practice.",
+      "items": [
+        {
+          "title": "Nothing is uploaded",
+          "body": "The photo is read and analysed inside your browser. It is never sent to this site or to any other service."
+        },
+        {
+          "title": "Nothing is saved",
+          "body": "No copy of the photo or the result is kept on a server. Close the page and it is gone; if you want the result, save the card before you leave."
+        },
+        {
+          "title": "No account needed",
+          "body": "There is no profile to create and no email to enter before you get a score."
+        },
+        {
+          "title": "Sharing is your choice",
+          "body": "Nothing is posted anywhere unless you tap share yourself. The full details are in the [privacy policy](/privacy/)."
+        }
+      ]
     },
     {
       "id": "examples",
       "title": "What a result looks like",
-      "body": "The rating sits beside three subscores, drawn on your photo. The [scale guide](/attractiveness-scale/) walks a reading. The [symmetry test](/facial-symmetry-test/) and [golden ratio test](/golden-ratio-face-test/) draw one check on its own."
+      "body": "The overall rating sits beside three subscores, and the overlay marks the spots that pulled each one up or down. The rows below are illustrative examples of how the parts combine, not results from real people.",
+      "table": {
+        "caption": "Illustrative results and what the overlay highlights",
+        "columns": [
+          "Photo",
+          "Overall",
+          "Symmetry",
+          "Proportion",
+          "Golden ratio",
+          "What the overlay highlights"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Even features, wide-set eyes",
+              "82",
+              "88",
+              "79",
+              "80",
+              "Eye spacing slightly wider than the reference proportion"
+            ]
+          },
+          {
+            "cells": [
+              "Chin shifted slightly right",
+              "64",
+              "71",
+              "61",
+              "59",
+              "Lower-face distances shorter than the reference"
+            ]
+          },
+          {
+            "cells": [
+              "Head tilted in the photo",
+              "47",
+              "41",
+              "52",
+              "49",
+              "Jaw line on the left sitting lower than on the right"
+            ]
+          },
+          {
+            "cells": [
+              "Close match on all three checks",
+              "91",
+              "95",
+              "89",
+              "88",
+              "Facial thirds almost equal in length"
+            ]
+          },
+          {
+            "cells": [
+              "Nose slightly off-centre",
+              "73",
+              "66",
+              "78",
+              "75",
+              "Nose bridge displaced from the midline"
+            ]
+          },
+          {
+            "cells": [
+              "Heavy shadow on one cheek",
+              "35",
+              "30",
+              "38",
+              "38",
+              "Jaw outline detected on one side only"
+            ]
+          }
+        ]
+      },
+      "items": [
+        {
+          "title": "Read the subscores first",
+          "body": "The overall rating is a summary. A large gap between two subscores, such as high proportion and low symmetry, usually points to the way the photo was taken rather than to the face."
+        },
+        {
+          "title": "Check the highlighted points",
+          "body": "Each marked spot names the measurement behind it. If a mark sits on hair, a shadow or a glasses frame, retake the photo using the tips above."
+        }
+      ]
+    },
+    {
+      "id": "go-deeper",
+      "title": "Go deeper on one measurement",
+      "body": "The overall rating is a starting point. Each part of it has its own test, with a fuller explanation and more marks on the photo.",
+      "items": [
+        {
+          "title": "Facial symmetry test",
+          "body": "The [facial symmetry test](/facial-symmetry-test/) shows exactly where the left and right sides differ, with a plain-language reason for the symmetry score."
+        },
+        {
+          "title": "Golden ratio face test",
+          "body": "The [golden ratio face test](/golden-ratio-face-test/) labels each ratio on the photo, from the facial thirds to eye width against nose width and nose to mouth."
+        }
+      ]
+    },
+    {
+      "id": "sample-pair",
+      "title": "One sample: photo, then the same photo with marks",
+      "body": "This attractiveness test sample uses one front-facing photo twice. The left card is the photo as it is. The right card is the same photo with the centre line and pair marks drawn on it, so you can see what a face rating looks like before you add your own picture. The marks are a drawing, not a stored result, and they are not a score for this sample."
+    },
+    {
+      "id": "subscore-pages",
+      "title": "Each subscore is read on its own page",
+      "body": "An attractiveness test free of sign-up still splits the face rating into three readings. How each one is read, and which marks belong to it, lives on its own page so this page does not repeat that guide.\n\n- Symmetry is read on the [facial symmetry test](/facial-symmetry-test/).\n- Proportion and the golden ratio are read on the [golden ratio face test](/golden-ratio-face-test/).\n- The combined 0–100 face rating is read on the [face attractiveness score](/face-attractiveness-score/) page, next to the [attractiveness scale](/attractiveness-scale/)."
+    },
+    {
+      "id": "on-device",
+      "title": "The photo stays on this device",
+      "body": "This attractiveness test free of an account still keeps the picture on the phone or computer you are using. The face rating is drawn here, and closing the page clears the photo. Sharing happens only if you save the card yourself. The same promise, in more detail, is in [Your photo stays with you](#photo-privacy)."
+    },
+    {
+      "id": "test-your-face",
+      "title": "Test your face",
+      "body": "Add one clear, front-facing photo and the face rating appears in seconds. The attractiveness test on this page is free, needs no sign-up, and uses only the picture you choose.",
+      "ctas": [
+        {
+          "label": "Test my photo",
+          "href": "#tool",
+          "primary": true
+        }
+      ]
     }
   ],
   "faq": [
     {
       "question": "Is there a separate attractiveness test for men and women?",
-      "answer": "No. Same points, same measurements, same scale for every face. Gender is not asked for."
+      "answer": "No. The test uses the same reference points, the same measurements and the same scale for every face. There is no setting to choose and no separate formula."
     },
     {
       "question": "How accurate is the face rating?",
-      "answer": "It measures geometry in one photo, for entertainment only, not as a medical or psychological assessment. Lighting and angle can move it by several points."
+      "answer": "It is a measurement of geometry in one photo, not a verdict. Lighting, camera angle and expression can move the result by several points, which is why two pictures of the same person can differ. Read the score as a description of that photo, for entertainment only."
+    },
+    {
+      "question": "Why did two photos of me get different scores?",
+      "answer": "Because the test measures the picture, not the person. A tilt of the head, a shadow across one cheek or a smile changes the positions of the reference points, and the subscores follow. Use the photo tips above and the two results will sit closer together."
+    },
+    {
+      "question": "Can I test a photo of someone else?",
+      "answer": "Please test only photos you took or have permission to use. Photos of children should only be tested by a parent or guardian."
     },
     {
       "question": "Does a low score mean I am unattractive?",
-      "answer": "No. Geometry is one part of attractiveness. The [attractiveness scale guide](/attractiveness-scale/) says what a low or high score does not mean."
+      "answer": "No. Attractiveness has many parts, and facial geometry is only one of them. A low score describes how this one photo compares with a fixed set of proportions. Treat it as a description, not a judgement."
+    },
+    {
+      "question": "Do I need to install an app?",
+      "answer": "No. The test opens and runs in your browser on a phone, tablet or computer, and there is nothing to download."
+    },
+    {
+      "question": "Can I retake the test with a better photo?",
+      "answer": "Yes, as often as you like and at no cost. Each photo is analysed separately, and trying several pictures is a useful way to find the angle and lighting that show your face most clearly, and to check that the result is stable."
     }
   ],
   "schema": {
@@ -72,7 +257,6 @@
         "@id": "https://site.example/",
         "name": "Attractiveness Test: How Attractive Is My Face?",
         "description": "Attractiveness Test rates your face free from one photo, with symmetry, proportion and golden-ratio subscores drawn on your photo.",
-        "dateModified": "2026-12-12",
         "publisher": {
           "@id": "https://site.example/#organization"
         }
@@ -121,10 +305,42 @@
           },
           {
             "@type": "Question",
+            "name": "Why did two photos of me get different scores?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because the test measures the picture, not the person. A tilt of the head, a shadow across one cheek or a smile changes the positions of the reference points."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I test a photo of someone else?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Please test only photos you took or have permission to use. Photos of children should only be tested by a parent or guardian."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Does a low score mean I am unattractive?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Geometry is one part of attractiveness. The attractiveness scale guide says what a low or high score does not mean."
+              "text": "No. Attractiveness has many parts, and facial geometry is only one of them. Treat the result as a description of one photo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need to install an app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The test opens and runs in your browser on a phone, tablet or computer, and there is nothing to download."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I retake the test with a better photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, as often as you like and at no cost. Each photo is analysed separately."
             }
           }
         ]

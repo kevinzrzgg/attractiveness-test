@@ -125,8 +125,13 @@ img { max-width: 100%; }
 .ss-closing a { text-decoration: underline; text-underline-offset: 3px; }
 .ss-section h2 { font-size: clamp(1.4rem, 2.2vw, 2rem); }
 .ss-cards > * { background: #fff; border-radius: 12px; padding: var(--space-m); border: 1px solid var(--line); }
+.at-sample-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-m); align-items: start; margin-top: var(--space-m); }
+@media (max-width: 700px) { .at-sample-pair { grid-template-columns: 1fr; } }
 .at-fig { margin: 0; background: #fff; border-radius: 12px; padding: var(--space-s); border: 1px solid var(--line); }
 .at-fig img, .at-fig svg { display: block; width: 100%; height: auto; border-radius: 8px; }
+.at-marked { position: relative; }
+.at-marked img { display: block; width: 100%; height: auto; }
+.at-marked svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
 .at-fig figcaption { font-size: 0.9rem; color: var(--ink-soft); margin-top: 10px; }
 .at-faq details { border-bottom: 0; padding: 14px 0; }
 .at-faq summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; padding: 6px 0; }

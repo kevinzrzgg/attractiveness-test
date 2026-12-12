@@ -18,13 +18,44 @@ export function rich(text: string): ReactNode {
 export type CopyItem = { title?: string; text?: string; body?: string };
 export type CopySection = PageSection;
 
+function block(text: string, key: number): ReactNode {
+  const lines = text.split("\n");
+  const items = lines.filter((line) => /^[-*] /.test(line.trim()));
+  if (items.length && items.length === lines.filter((line) => line.trim()).length) {
+    return (
+      <ul key={key}>
+        {items.map((line, i) => <li key={i}>{rich(line.trim().replace(/^[-*] /, ""))}</li>)}
+      </ul>
+    );
+  }
+  return <p key={key}>{rich(text.trim())}</p>;
+}
+
 export function paragraphs(body?: string): ReactNode[] {
   if (!body) return [];
-  return body.split(/\n\s*\n/).map((p, i) => <p key={i}>{rich(p.trim())}</p>);
+  return body.split(/\n\s*\n/).map((p, i) => block(p, i));
 }
 
 export function toPoints(items?: CopyItem[] | string[]) {
   return (items ?? []).map((it) => (typeof it === "string" ? { text: rich(it) } : { title: rich(it.title), text: rich(it.text ?? it.body ?? "") }));
+}
+
+function SectionTable({ table }: { table: NonNullable<CopySection["table"]> }) {
+  return (
+    <div className="ss-scroll">
+      <table>
+        {table.caption ? <caption>{table.caption}</caption> : null}
+        <thead>
+          <tr>{table.columns.map((col) => <th key={col} scope="col">{col}</th>)}</tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row, i) => (
+            <tr key={i}>{row.cells.map((cell, j) => <td key={j}>{rich(cell)}</td>)}</tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 }
 
 export function CopySection({ section, level = 2, band, aside, className }: { section: CopySection; level?: 2 | 3; band?: boolean; aside?: ReactNode; className?: string }) {
@@ -34,6 +65,7 @@ export function CopySection({ section, level = 2, band, aside, className }: { se
       {paragraphs(section.body)}
       {steps.length && steps.every((s) => s.title || s.text) ? <ol className="at-steps">{steps.map((s, i) => <li key={i}>{s.title ? <><strong>{rich(String(s.title))} </strong></> : null}{s.text ? <>{s.text}</> : null}</li>)}</ol> : null}
       <PointList items={section.items} />
+      {section.table ? <SectionTable table={section.table} /> : null}
       {section.image ? (
         <figure className="at-fig">
           {/* eslint-disable-next-line @next/next/no-img-element */}
