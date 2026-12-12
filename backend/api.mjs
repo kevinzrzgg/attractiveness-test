@@ -365,6 +365,12 @@ const routes = {
     // a whole visit round stored nothing.
     if (!env.DB) return json(503, { error: "database_not_configured" });
     try {
+      // A fresh local D1 (the build check) has not applied migrations. Create the table the kit writes to
+      // before the insert so a missing table is not a 500 event_not_stored.
+      await env.DB.prepare(
+        "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL, props TEXT NOT NULL DEFAULT '{}', occurred_at TEXT NOT NULL, sid TEXT NOT NULL DEFAULT '')",
+      ).run();
+      await env.DB.prepare("CREATE INDEX IF NOT EXISTS shipsite_events_occurred_at ON shipsite_events (occurred_at)").run();
       await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
         .bind(id, name, path, JSON.stringify(kept), new Date().toISOString(), sid).run();
     } catch (error) {
