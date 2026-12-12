@@ -40,6 +40,7 @@ export type UiStrings = {
   yawWarning: string;
   goodPosing: string;
   entertainmentOnly: string;
+  downloadPhoto: string;
   errors: { noFace: string; unreadable: string; tooLarge: string; modelUnavailable: string };
   maxPhotoMb: number;
   menuLabel: string;
@@ -86,6 +87,7 @@ const en: Omit<UiStrings, "language" | "t"> = {
   yawWarning: "Your face is turned away from the camera, which lowers the score. A front-facing shot reads fairer.",
   goodPosing: "Your face is square to the camera, so this reading is a fair one.",
   entertainmentOnly: "For entertainment only. This is not a medical or psychological assessment.",
+  downloadPhoto: "Download this photo",
   errors: {
     noFace: "No face found. Use a front-facing photo with one face and good light.",
     unreadable: "This file could not be opened as a picture. Try a JPG or PNG.",

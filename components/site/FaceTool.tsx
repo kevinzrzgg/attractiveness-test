@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type DragEvent } from "react";
 import { PrimaryAction } from "@/components/Layout";
 import { analysePhoto } from "@/lib/face/analyse";
+import { track } from "@/lib/shipsite-events";
 import { worstPairs, RATIO_DECIMALS, type FaceMeasure, type Landmarks } from "@/lib/face/measure";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 
@@ -246,7 +247,7 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
   );
 
   return (
-    <section id={toolId} className="ss-tool at-tool" data-tool={toolId} data-capability={toolId} data-operation="analyze" data-state={phase} data-error={phase === "error" ? error : undefined} data-guidance={phase === "guidance" ? "no_face" : undefined} aria-label={ui.toolLabel}>
+    <section id={toolId} className="ss-tool at-tool" data-tool={toolId} data-capability={toolId} data-operation="analyze" data-state={phase === "working" ? "running" : phase === "guidance" ? "error" : phase} data-error={phase === "error" ? error : undefined} data-guidance={phase === "guidance" ? "no_face" : undefined} aria-label={ui.toolLabel}>
       <div className="ss-tool-body" data-split="">
         <div className="ss-tool-part">
           {src ? (
@@ -345,6 +346,17 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
               </ul>
               <p className="at-fine" style={{ marginTop: 14 }}>{ui.drawnOnPhoto}. {ui.legendCentre} {ui.legendPairs}</p>
               <p className="at-fine" style={{ marginTop: 6 }}>{ui.entertainmentOnly}</p>
+              <p style={{ marginTop: 12 }}>
+                <a
+                  className="ss-primary"
+                  href={src ?? undefined}
+                  download={`attractiveness-test-${Math.round(main)}.jpg`}
+                  data-shipsite-export="jpg"
+                  onClick={() => track("export", { format: "jpg", via: "download" })}
+                >
+                  {ui.downloadPhoto}
+                </a>
+              </p>
               <div className="at-offer" data-shipsite-paywall="result">
                 <p>{ui.pricing.paidNote}</p>
                 <button type="button" className="ss-plan-cta" data-shipsite-cta="paid" data-tier="deep-report" disabled aria-disabled="true">{ui.pricing.entryOffer}</button>

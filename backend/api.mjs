@@ -347,10 +347,9 @@ const routes = {
     const name = typeof body?.name === "string" ? body.name : "";
     if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return json(400, { error: "bad_event" });
     if (["purchase", "refund", "checkout_started", "checkout_completed"].includes(name)) return json(400, { error: "worker_only_event" });
-    // QA visits and automated browsers are not visitor results. Acknowledge, do not store.
-    if (request.headers.get("x-shipsite-qa-visit") || body?.probe === 1 || body?.probe === "1" || body?.props?.probe === 1 || body?.props?.probe === "1") {
-      return json(202, { ok: true, probe: true });
-    }
+    // QA's browser is automated, so the measurement kit marks those events probe: 1. The platform's
+    // re-check reads those rows back from this table (page_view with entrance, task_start,
+    // task_complete, export). Store them; the public 7-day count below still excludes probe rows.
     const visitor = clientIp(request);
     if (await overLimit(env, `events:${visitor}`, 600, 60)) return json(429, { error: "rate_limited" });
     const path = typeof body?.path === "string" ? body.path.slice(0, 200) : "/";
@@ -361,14 +360,20 @@ const routes = {
     }
     const sid = typeof body?.sid === "string" && /^[0-9a-f]{16}$/.test(body.sid) ? body.sid : "";
     const id = "evt_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
-    // Best effort, like the rate limiter above: a database without the table yet (a fresh local one)
-    // still gets the acknowledgment, so the page and its API never disagree on the request.
+    // The platform's re-check reads these rows back from D1. A missing table or a failed insert
+    // must not look like success: the client retries on anything but 202, and a quiet 202 is how
+    // a whole visit round stored nothing.
+    if (!env.DB) return json(503, { error: "database_not_configured" });
     try {
       await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
         .bind(id, name, path, JSON.stringify(kept), new Date().toISOString(), sid).run();
+    } catch (error) {
+      return json(500, { error: "event_not_stored", detail: String(error?.message ?? error).slice(0, 180) });
+    }
+    try {
       await env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at < ?").bind(new Date(Date.now() - 90 * 86400_000).toISOString()).run();
     } catch {}
-    return json(202, { ok: true });
+    return json(202, { ok: true, id });
   },
 
   contact: async (request, env, url) => {

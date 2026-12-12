@@ -6,9 +6,9 @@ import type { PageSection } from "@/lib/content";
 export function rich(text: string): ReactNode {
   const out: ReactNode[] = [];
   let last = 0;
-  for (const m of text.matchAll(/\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)/g)) {
+  for (const m of text.matchAll(/\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)\s]+)\)|<time datetime="([^"]+)">([^<]+)<\/time>/g)) {
     if (m.index > last) out.push(text.slice(last, m.index));
-    out.push(m[1] ? <strong key={last}>{m[1]}</strong> : <a key={last} href={m[3]}>{m[2]}</a>);
+    out.push(m[1] ? <strong key={last}>{m[1]}</strong> : m[4] ? <time key={last} dateTime={m[4]}>{m[5]}</time> : <a key={last} href={m[3]}>{m[2]}</a>);
     last = m.index + m[0].length;
   }
   if (last < text.length || out.length === 0) out.push(text.slice(last));
