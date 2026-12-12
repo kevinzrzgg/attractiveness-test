@@ -10,7 +10,7 @@ const ui = uiStringsFor("en");
 export default function Page({ content, config }: { content: PageContent; config: SiteConfig }) {
   return (
     <PageShell config={config}>
-      <HeroTool id="tool" title={content.h1} lead={rich(content.heroText)}>
+      <HeroTool id="tool" title={content.h1} lead={rich(content.heroText)} intro={<p className="at-fine">Page last updated <time dateTime="2026-12-12">12 December 2026</time></p>}>
         <FaceTool mode="attractiveness" toolId="tool" sampleSrc="/images/sample-face.jpg" />
       </HeroTool>
       <PageSections sections={content.sections} />

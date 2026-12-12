@@ -70,5 +70,5 @@ database_id = "f0fca084-875c-4d45-83b4-ea0d44c53f82"
 
 [[env.production.d1_databases]]
 binding = "DB"
-database_name = "cdd2a3b8-2c31-4c61-94af-cf77718b6713"
+database_name = "attractiveness-test-db-production"
 database_id = "cdd2a3b8-2c31-4c61-94af-cf77718b6713"

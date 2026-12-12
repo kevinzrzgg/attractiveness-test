@@ -1,6 +1,6 @@
 {
   "title": "Attractiveness Test",
-  "description": "Free attractiveness test: upload a photo and get a 0-100 score with symmetry, proportion and golden ratio breakdown. No sign-up, your photo never leaves your device.",
+  "description": "Free attractiveness test: a 0–100 face rating from one photo, with symmetry and proportion subscores. No sign-up.",
   "brandName": "Attractiveness Test",
   "domain": "attractiveness-test.shipsite-preview.dev",
   "language": "en",
@@ -10,7 +10,7 @@
       "path": "/",
       "contentKey": "home",
       "title": "Attractiveness Test: Free Face Rating From One Photo, No Upload",
-      "description": "Attractiveness Test rates your face free from one photo. Get a 0–100 face rating with symmetry, proportion and golden-ratio subscores drawn on your photo. No sign-up.",
+      "description": "Free attractiveness test: a 0–100 face rating from one photo, with symmetry and proportion subscores. No sign-up.",
       "index": true,
       "canonical": "/",
       "navLabel": "Attractiveness Test",

@@ -54,6 +54,8 @@ img { max-width: 100%; }
 /* Tool */
 .ss-hero h1 { font-size: clamp(1.9rem, 3.4vw, 3rem); }
 .ss-hero-lead { color: #cfe1de; max-width: 52rem; font-size: 1.1rem; line-height: 1.45; }
+/* The hero ground is teal; fine print here cannot inherit --ink-soft (1.24:1 on #0d4f57). */
+.ss-hero .at-fine, .ss-hero .at-fine time { color: #e8f1f0; }
 .ss-tool { background: #fff; border-radius: 16px; border: 1px solid var(--line); padding: var(--space-m); color: var(--ink);
   --text: var(--ink); --text-soft: var(--ink-soft); --text-muted: var(--ink-soft); --accent: var(--amber); --on-accent: var(--ink); --accent-hover: #ffd469; }
 .ss-tool :where(p, span, small, li, label, summary) { color: inherit; }
