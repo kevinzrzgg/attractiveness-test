@@ -20,6 +20,7 @@ export default function Page({ content, config }: { content: PageContent; config
       <Section id="plans" title={content.h1} level={1} lead={content.heroText}>
         {plans ? paragraphs(plans.body) : null}
         <p className="at-note">{ui.pricing.salesPaused}</p>
+        <p className="at-fine" data-shipsite-offer-terms>{ui.pricing.paidNote}</p>
         <p className="at-fine" data-shipsite-refund-cancel>
           Both paid plans are a one-time payment, so nothing renews and there is nothing to cancel. A full refund is given when the report never arrives, will not open, or you were charged twice.{" "}
           <a href="/refund/">Read the refund policy</a>.
@@ -41,7 +42,17 @@ export default function Page({ content, config }: { content: PageContent; config
                   {p.cta}
                 </a>
               ) : (
-                <p className="at-fine" data-shipsite-tier-state="paused">{ui.pricing.comingSoon}</p>
+                <button
+                  type="button"
+                  className="ss-plan-cta"
+                  data-shipsite-cta="paid"
+                  data-tier={p.id}
+                  data-shipsite-tier-state="paused"
+                  disabled
+                  aria-disabled="true"
+                >
+                  {p.cta}
+                </button>
               )}
               <p className="at-fine">{p.terms}</p>
             </article>

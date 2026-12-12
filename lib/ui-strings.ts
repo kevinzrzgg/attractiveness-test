@@ -46,7 +46,7 @@ export type UiStrings = {
   skipToContent: string;
   footerNote?: string;
   contact: { emailLabel: string; messageLabel: string; send: string; sending: string; sent: string; failed: string; invalid: string };
-  pricing: { comingSoon: string; salesPaused: string };
+  pricing: { comingSoon: string; salesPaused: string; entryOffer: string; paidNote: string };
   report: { codeLabel: string; redeem: string; loading: string; notFound: string; alreadyUsed: string; signIn: string; signOut: string; remaining: (n: number) => string; noReports: string; redeemed: string; enterCode: string; notYet: string; tryFree: string };
   chrome: { support: string; yourReport: string; pricing: string; privacy: string; terms: string; cookies: string; refunds: string; faceTests: string; copyright: string };
 };
@@ -97,7 +97,12 @@ const en: Omit<UiStrings, "language" | "t"> = {
   skipToContent: "Skip to content",
   contact: { emailLabel: "Your email", messageLabel: "Your message", send: "Send message", sending: "Sending", sent: "Your message was stored. You will get a reply at the email you gave.", failed: "Your message could not be stored. Please try again.", invalid: "Add a message and a valid email." },
   report: { codeLabel: "Friend code", redeem: "Open the report", loading: "Opening", notFound: "No report matches this code. Check it and try again.", alreadyUsed: "This code has already been used.", signIn: "Sign in with Google to open your reports", signOut: "Sign out", remaining: (n) => `${n} ${n === 1 ? "report" : "reports"} left on this account`, noReports: "This account has no reports yet.", redeemed: "Code redeemed.", enterCode: "Enter a friend code first.", notYet: "Deep Reports and friend codes are not open yet: the site launches free first, and every face test on it needs no account. When paid reports open, they will appear on this page.", tryFree: "Take the free test" },
-  pricing: { comingSoon: "Coming soon", salesPaused: "Deep Reports are not on sale yet. The free test is fully available and needs no account." },
+  pricing: {
+    comingSoon: "Coming soon",
+    salesPaused: "Deep Reports are not on sale yet. The free test is fully available and needs no account.",
+    entryOffer: "Get Deep Report — $7.99 once",
+    paidNote: "Free gives the full test with no limit: a 0–100 score, the sub-scores, a short reading, and the drawing on your photo. Deep Report ($7.99 once) adds the written report of about 30 measurements. The 3-pack is $12.99 once for three of those reports. One-time payment. Nothing renews, so there is nothing to cancel. Full refund within 7 days.",
+  },
   chrome: { support: "Support", yourReport: "Your report", pricing: "Pricing", privacy: "Privacy", terms: "Terms", cookies: "Cookies", refunds: "Refunds", faceTests: "Face tests", copyright: "Attractiveness Test" },
 };
 

@@ -42,7 +42,7 @@ export const PLANS: Plan[] = [
       "Web report instantly, plus a PDF emailed to you",
       "7-day full refund",
     ],
-    cta: "Get my Deep Report",
+    cta: "Get Deep Report — $7.99 once",
     terms: "One-time payment. No subscription, nothing renews.",
     featured: true,
   },
@@ -57,7 +57,7 @@ export const PLANS: Plan[] = [
       "2 friend codes so friends get a report free",
       "7-day full refund",
     ],
-    cta: "Get the 3-pack",
+    cta: "Get Deep Report — $7.99 once",
     terms: "One-time payment. No subscription, nothing renews.",
   },
 ];
