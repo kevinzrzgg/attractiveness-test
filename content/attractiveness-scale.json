@@ -122,7 +122,7 @@
     },
     {
       "question": "Why can two clear photos of me differ?",
-      "answer": "A small turn of the head, or a different expression, moves the landmarks, so the drawings can change even when both photos are easy to read. Each photo is its own reading. The later one does not correct the earlier one."
+      "answer": "A small turn of the head, or a different expression, moves the landmarks, so the drawings can change even when both photos are easy to read. Each photo is its own reading. The later one does not correct the earlier one. The [face attractiveness score](/face-attractiveness-score/) page walks through why."
     }
   ]
 }

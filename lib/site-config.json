@@ -318,6 +318,17 @@
       "navLabel": "Score scale",
       "lastModified": "2026-12-11",
       "canonical": "/attractiveness-scale/"
+    },
+    {
+      "path": "/face-attractiveness-score/",
+      "contentKey": "face-attractiveness-score",
+      "role": "guide",
+      "title": "Face Attractiveness Score: What It Means, and What Your Photo Gets",
+      "description": "A face attractiveness score is a 0–100 geometry reading of one photo. See why two shots of the same face can differ, then run the free in-browser test.",
+      "index": true,
+      "navLabel": "Face score",
+      "lastModified": "2026-12-12",
+      "canonical": "/face-attractiveness-score/"
     }
   ],
   "nav": [
@@ -345,6 +356,10 @@
         {
           "label": "Golden Ratio Test",
           "href": "/golden-ratio-face-test/"
+        },
+        {
+          "label": "Face score",
+          "href": "/face-attractiveness-score/"
         }
       ]
     }
@@ -1400,6 +1415,10 @@
         {
           "label": "Score scale",
           "href": "/attractiveness-scale/"
+        },
+        {
+          "label": "Face attractiveness score",
+          "href": "/face-attractiveness-score/"
         }
       ]
     },
