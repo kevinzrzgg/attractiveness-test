@@ -1,21 +1,30 @@
 import type { PageContent } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
-import { uiStringsFor } from "@/lib/ui-strings";
 import { PageShell } from "@/components/site/SiteChrome";
-import { PageSections, Faq, BackToTool , rich} from "@/components/site/PageBits";
-import { HeroTool } from "@/components/Layout";
 import FaceTool from "@/components/site/FaceTool";
-const ui = uiStringsFor("en");
+import { CopySection, Faq, BackToTool } from "@/components/site/PageBits";
+import { HeroTool } from "@/components/Layout";
 
 export default function Page({ content, config }: { content: PageContent; config: SiteConfig }) {
+  const byId = Object.fromEntries(content.sections.map((s) => [s.id, s]));
+  const order = ["centre-line", "which-pairs", "not-a-verdict"];
   return (
     <PageShell config={config}>
-      <HeroTool id="tool" title={content.h1} lead={rich(content.heroText)}>
-        <FaceTool mode="symmetry" toolId="tool" sampleSrc="/images/sample-face-2.jpg" />
+      <HeroTool id="tool" title={content.h1} lead={content.heroText} intro={<p className="at-fine">Page last updated <time dateTime="2026-12-12">12 December 2026</time></p>}>
+        <FaceTool mode="symmetry" toolId="tool" sampleSrc="/images/sample-face.jpg" />
       </HeroTool>
-      <PageSections sections={content.sections} />
-      <Faq items={content.faq} />
-      <BackToTool title="Measure your symmetry" line="The amber line is your face's centre; each pair is checked across it." actionLabel="Test my symmetry" toolId="tool" />
+      {order.map((id, i) => {
+        const section = byId[id];
+        return section ? <CopySection key={id} section={section} band={i % 2 === 1} /> : null;
+      })}
+      <Faq items={content.faq} title="Questions" lead="Short answers about the facial symmetry test." />
+      <BackToTool
+        id="check-symmetry"
+        title="Check symmetry on your photo"
+        line={byId["check-symmetry"]?.body ?? "Choose a front-facing photo, then read the left-right marks and the symmetry score."}
+        actionLabel="Choose a photo"
+        toolId="tool"
+      />
     </PageShell>
   );
 }

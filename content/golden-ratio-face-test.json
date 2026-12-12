@@ -1,166 +1,129 @@
 {
-  "title": "Attractiveness Test: Golden Ratio Face Test, Free on Your Device",
-  "description": "Measure your face against the golden ratio from one front-facing photo. Get a 0-100 score with facial thirds, eye, nose and mouth ratios labelled on the picture. Free, on your device, no upload.",
-  "h1": "Golden Ratio Face Test, Free on Your Device",
-  "heroText": "Take one front-facing photo and get a 0-100 golden ratio score, with your facial thirds, eye-to-nose and nose-to-mouth ratios labelled right on the picture. This golden ratio face test is free, runs on your device, and the photo is never uploaded.",
+  "title": "Golden Ratio Face Test: Measure Your Face From One Photo",
+  "description": "Golden ratio face test from one front-facing photo. See the gap marks and a 0–100 ratio score for facial thirds, eyes, nose and mouth. Free, on your device.",
+  "h1": "Golden Ratio Face Test",
+  "heroText": "Run a golden ratio face test on one front-facing photo. The marks show each gap against about 1.618, and the ratio score is a 0–100 reading of how close those gaps sit. Nothing is uploaded.",
   "ctas": [
     {
-      "label": "Measure my face now",
-      "href": "/golden-ratio-face-test/",
+      "label": "Check the ratio on your photo",
+      "href": "#tool",
       "primary": true
-    },
-    {
-      "label": "See my full face score",
-      "href": "/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How it works",
-      "body": "The whole measurement runs in your browser, from a single photo to a labelled result. Here is what happens in order.",
-      "steps": [
-        {
-          "title": "Take a straight-on photo",
-          "body": "Look directly into the camera at arm's length, with your hair off your forehead, even light and no filter. A tilted head makes the two sides of your face measure differently, which lowers the score for reasons that have nothing to do with your proportions."
-        },
-        {
-          "title": "Your face is mapped",
-          "body": "The tool finds the face landmarks on your photo: the corners of your eyes, the bridge and base of your nose, the corners of your mouth, your hairline and the edge of your jaw. Every distance is measured between these points, on your own phone or computer."
-        },
-        {
-          "title": "Each ratio is measured",
-          "body": "Those distances become ratios: the three vertical thirds of your face, the width of your eye against the width of your nose, and the width of your nose against the width of your mouth. Each one is compared with its classical reference value."
-        },
-        {
-          "title": "You get a score and the labels",
-          "body": "Each ratio scores from 0 to 100 by how close it sits to its reference, and together they give one overall score. On the photo, every ratio sits beside the lines it was measured from, so you can see which feature helped and which pulled the result down."
-        }
-      ]
-    },
-    {
-      "id": "ratios",
-      "title": "The ratios it measures",
-      "body": "The golden ratio is about 1.618, a number that classical artists and face analysts have long used as a reference for balanced proportions. This facial analysis compares three of your proportions with it.",
+      "id": "which-gaps",
+      "title": "Which gaps the marks measure",
+      "body": "A golden ratio face test checks a short list of gaps, not the whole face as one number. Each mark compares two distances on your photo with the golden ratio, about 1.618. The closer a pair sits to that figure, the higher that mark's contribution to the ratio score.",
       "items": [
         {
           "title": "Facial thirds",
-          "body": "Hairline to brow, brow to the base of the nose, and base of the nose to chin. The classical face has three roughly equal bands."
+          "text": "Hairline to brow, brow to the base of the nose, and nose base to chin. The marks compare those three lengths with each other."
         },
         {
-          "title": "Eye width to nose width",
-          "body": "One eye, from inner to outer corner, against the width of the nose where the nostrils flare. Classically they match."
+          "title": "Eye spacing",
+          "text": "The gap between the eyes against the width of one eye. A wide or narrow gap is drawn as its own mark, not folded into the thirds."
         },
         {
-          "title": "Nose to mouth",
-          "body": "The width of the nose against the width of the mouth. The reference makes the mouth about 1.618 times as wide."
+          "title": "Nose and mouth width",
+          "text": "Nose width against the distance between the inner eye corners, and mouth width against nose width. Each pair is labelled on the photo."
+        },
+        {
+          "title": "Face length to width",
+          "text": "The full length of the face against its width. This is the last gap in the set, and it feeds the same 0–100 ratio score."
         }
       ]
     },
     {
-      "id": "reading-your-score",
-      "title": "Reading your score",
-      "body": "A score of 100 would mean every measured ratio lands exactly on its classical value, and almost no real face does.",
-      "items": [
+      "id": "follow-the-marks",
+      "title": "Follow the marks feature to feature",
+      "body": "After the photo is in, the golden ratio face test draws the marks on that picture so you can follow them feature to feature instead of reading a bare number. Start at the top of the face and move down.",
+      "steps": [
         {
-          "title": "Most results sit in the middle",
-          "body": "A face that matches one ratio closely usually departs from another, so most faces land in the middle of the 0-100 range and very high or very low results are uncommon."
+          "title": "Choose a front-facing photo",
+          "text": "Look straight at the lens, camera at eye height, hair and hands out of the way. A tilt changes the gaps the marks measure."
         },
         {
-          "title": "It describes proportions",
-          "body": "The score says how closely your features follow one classical model. It does not rank you against other people, and it is for entertainment only."
+          "title": "Read the thirds first",
+          "text": "The three horizontal marks show hairline, brow, nose base and chin. A longer or shorter third is the first place a ratio miss shows."
         },
         {
-          "title": "Balance is measured separately",
-          "body": "How evenly your left and right sides mirror each other is a different question, answered by the [facial symmetry test](/facial-symmetry-test/). Where a 0-100 result sits on the range is explained in [what the attractiveness scale means](/attractiveness-scale/)."
+          "title": "Then the paired features",
+          "text": "Eye spacing, nose width and mouth width are labelled on the photo. Each label is that pair's own gap, not a comment on the feature."
+        },
+        {
+          "title": "Then the ratio score",
+          "text": "The 0–100 ratio score is how close the set of gaps sits to about 1.618. It is one subscore of the face rating, not a rank of people."
         }
       ]
     },
     {
-      "id": "faq",
-      "title": "Questions",
-      "body": "Short answers to the questions people bring to this test."
+      "id": "not-a-rank",
+      "title": "A ratio miss is not a rank of people",
+      "body": "A gap that misses 1.618 is a measurement of that photo, not a verdict on the person. Lighting, angle and expression move the marks. The golden ratio face test is for entertainment, and it is not a medical, psychological or attractiveness ranking. The [attractiveness scale](/attractiveness-scale/) says what a low or high reading does not mean, and the [symmetry test](/facial-symmetry-test/) checks left against right, which is a different measurement. The full face rating on the [home page](/) combines this ratio score with symmetry and proportion."
     },
     {
-      "id": "start-now",
-      "title": "Test your face now",
-      "body": "One photo is all it takes. [Measure your golden ratio](/golden-ratio-face-test/) and read the result in seconds."
+      "id": "check-the-ratio",
+      "title": "Check the ratio on your photo",
+      "body": "The golden ratio face test on this page takes one front-facing photo and draws the gap marks and the ratio score in your browser. Your photo never leaves the device. Choose a photo, then read the marks feature to feature. The full breakdown is part of the free test; a written report is [coming soon](/pricing/) and is not sold from this page."
     }
   ],
   "faq": [
     {
-      "question": "What is the golden ratio?",
-      "answer": "The golden ratio is about 1.618, a number that appears often in geometry and classical art. In face analysis it is used as a reference for pleasing proportions, such as the width of the mouth against the width of the nose. It is a reference point, not a rule."
+      "question": "What does a golden ratio face test measure?",
+      "answer": "It measures a short set of gaps on one front-facing photo — facial thirds, eye spacing, nose and mouth width, and face length to width — against about 1.618, then gives a 0–100 ratio score."
     },
     {
-      "question": "Does a higher score mean I am more attractive?",
-      "answer": "No. How attractive someone looks also depends on expression, styling, lighting, how balanced the two sides of the face are, and personal taste. The score only describes how closely your proportions follow one classical model, so take it as a description for entertainment, not a verdict."
+      "question": "Does a ratio miss mean my face is unattractive?",
+      "answer": "No. A miss is how far one gap sits from about 1.618 in that photo. It is not a rank of people, and lighting or angle can move it."
     },
     {
-      "question": "Is my photo uploaded anywhere?",
-      "answer": "No. The analysis runs in your browser on your own phone or computer. The photo is read in memory to find your face landmarks and is never sent to a server, stored or shared. Close the page and it is gone."
+      "question": "Is the golden ratio face test uploaded?",
+      "answer": "No. The photo is read in your browser. Nothing is uploaded, and no account is required."
     },
     {
-      "question": "Does the test work on a phone?",
-      "answer": "Yes. It runs in a recent browser such as Chrome, Safari or Edge, on a phone, tablet or computer. You can upload a photo or take one with your camera. Older browsers that cannot run the analysis in the page will not return a result."
+      "question": "How is this different from the symmetry test?",
+      "answer": "The symmetry test compares left with right. This test compares gaps with about 1.618. Both scores appear in the full face rating."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "SoftwareApplication",
-        "@id": "https://site.example/golden-ratio-face-test/#tool",
+        "@type": "WebPage",
         "name": "Golden Ratio Face Test",
-        "applicationCategory": "EntertainmentApplication",
-        "operatingSystem": "Web browser",
-        "description": "Measures a face against the golden ratio from one front-facing photo and returns a 0-100 score with each ratio labelled on the photo. Runs on the visitor's device.",
+        "description": "Golden ratio face test from one front-facing photo, with gap marks and a 0–100 ratio score.",
+        "dateModified": "2026-12-12"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Golden Ratio Face Test",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "description": "An in-browser golden ratio face test: one front-facing photo, gap marks, and a 0–100 ratio score. The photo never leaves the device.",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "Attractiveness Test",
-          "url": "https://site.example/"
         }
       },
       {
         "@type": "FAQPage",
-        "@id": "https://site.example/golden-ratio-face-test/#faq",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is the golden ratio?",
+            "name": "What does a golden ratio face test measure?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The golden ratio is about 1.618, a number that appears often in geometry and classical art. In face analysis it is used as a reference for pleasing proportions, such as the width of the mouth against the width of the nose. It is a reference point, not a rule."
+              "text": "It measures facial thirds, eye spacing, nose and mouth width, and face length to width against about 1.618, then gives a 0–100 ratio score."
             }
           },
           {
             "@type": "Question",
-            "name": "Does a higher score mean I am more attractive?",
+            "name": "Does a ratio miss mean my face is unattractive?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. How attractive someone looks also depends on expression, styling, lighting, how balanced the two sides of the face are, and personal taste. The score only describes how closely your proportions follow one classical model, so take it as a description for entertainment, not a verdict."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Is my photo uploaded anywhere?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. The analysis runs in your browser on your own phone or computer. The photo is read in memory to find your face landmarks and is never sent to a server, stored or shared. Close the page and it is gone."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Does the test work on a phone?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Yes. It runs in a recent browser such as Chrome, Safari or Edge, on a phone, tablet or computer. You can upload a photo or take one with your camera. Older browsers that cannot run the analysis in the page will not return a result."
+              "text": "No. A miss is a measurement of one photo, not a rank of people."
             }
           }
         ]

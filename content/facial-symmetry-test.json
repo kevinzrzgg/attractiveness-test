@@ -1,115 +1,133 @@
 {
-  "title": "Attractiveness Test: Facial Symmetry Test, Free On Your Device",
-  "description": "Run a free facial symmetry test from one front-facing photo. Get a 0-100 symmetry score with the differences marked on your photo and a plain reason. Nothing is uploaded.",
+  "title": "Facial Symmetry Test: Left-Right Marks From One Photo",
+  "description": "Facial symmetry test from one front-facing photo. See the centre line, the left-right pair marks, and a 0–100 symmetry score. Free, on your device.",
   "h1": "Facial Symmetry Test",
-  "heroText": "This facial symmetry test measures how closely the left and right sides of your face match. Upload or take one front-facing photo and you get a 0-100 symmetry score, the points that differ marked on the photo, and a plain-language reason for the score. The analysis runs on your device, free, and the photo is not uploaded. For the overall score with proportion and golden ratio parts, use the [full attractiveness test](/).",
+  "heroText": "Run a facial symmetry test on one front-facing photo. A centre line splits the face, pair marks show where left and right differ, and the symmetry score is a 0–100 reading of those differences. Nothing is uploaded.",
   "ctas": [
     {
-      "label": "Check my symmetry now",
-      "href": "/",
+      "label": "Check symmetry on your photo",
+      "href": "#tool",
       "primary": true
-    },
-    {
-      "label": "Test my golden ratio",
-      "href": "/golden-ratio-face-test/",
-      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "how-it-works",
-      "title": "How the test works",
-      "body": "The test compares each side of your face with its mirror image. Four steps take it from photo to score.",
-      "steps": [
-        {
-          "title": "It finds your face landmarks",
-          "body": "The tool locates a set of fixed points on your face, such as the corners of your eyes, the tip of your nose and the corners of your mouth. These face landmarks are the reference for every measurement that follows."
-        },
-        {
-          "title": "It draws a centre line",
-          "body": "A line is fitted through the middle of your face, between your eyes and over the nose and lips. Every landmark on the left is paired with the point on the right that sits across that line."
-        },
-        {
-          "title": "It compares each pair",
-          "body": "For every pair the test measures how far the left point sits from the mirrored position of the right one. Small distances on most pairs give a high score. One side sitting much higher, further out or wider pulls the score down."
-        },
-        {
-          "title": "It marks and explains the result",
-          "body": "The pairs with the largest differences are highlighted on your photo, so you can see where the score comes from. A short sentence names the main reason in plain words, for example that one eyebrow sits higher than the other."
-        }
-      ]
-    },
-    {
-      "id": "reading-the-overlay",
-      "title": "Reading your result",
-      "body": "The overlay and the reason sentence tell you three different things.",
+      "id": "centre-line",
+      "title": "How the centre line and pairs are placed",
+      "body": "A facial symmetry test starts by placing a centre line, then pairing features across it. The line is the midline of the landmarks the tool finds on your photo, not a line you draw. Each pair is the same feature on the left and the right, measured against that line.",
       "items": [
         {
-          "title": "The score",
-          "body": "A number from 0 to 100. It is higher when more landmark pairs match closely. Treat it as a measurement of this photo, not a verdict on your face."
+          "title": "Centre line",
+          "text": "Drawn from the midline of the face landmarks: between the eyes, down the nose, through the middle of the mouth. A turned head moves this line, so face the lens."
         },
         {
-          "title": "The highlighted points",
-          "body": "The marked spots are where left and right differ most. They are often around the eyes, brows and mouth, the areas that move most when you speak and smile."
+          "title": "Eye pair",
+          "text": "Each eye's position and size is compared with the other, at the same distance from the centre line."
         },
         {
-          "title": "The reason",
-          "body": "One sentence in plain language that sums up the largest difference, so you do not have to interpret the marks yourself."
+          "title": "Brow, nose and mouth pairs",
+          "text": "Brows, the sides of the nose, and the corners of the mouth are paired the same way. A pair that sits unevenly is marked on the photo."
+        },
+        {
+          "title": "Jaw and cheek pairs",
+          "text": "The outer jaw and cheek points close the set. Smaller left-right differences across every pair raise the symmetry score."
         }
       ]
     },
     {
-      "id": "what-it-does-not-measure",
-      "title": "What it leaves out",
-      "body": "Symmetry is one part of facial proportions. It does not measure the golden ratio of your features, and it does not measure your jawline angle or rate individual features as attractive. For entertainment only: it is a measurement to be curious about, not a beauty verdict and not a basis for any decision about your appearance. If you want the ratios checked too, run the [golden ratio face test](/golden-ratio-face-test/). To see where a 0-100 result sits, read [what the attractiveness scale means](/attractiveness-scale/)."
+      "id": "which-pairs",
+      "title": "Which pairs pull the symmetry number down",
+      "body": "The symmetry score is not an average you have to guess. After the facial symmetry test runs, the marks name the pairs that pull the number down, so you can see which difference moved it.",
+      "steps": [
+        {
+          "title": "Choose a front-facing photo",
+          "text": "Look straight at the lens, camera at eye height. A tilt makes one side look lower and pulls pairs down for the wrong reason."
+        },
+        {
+          "title": "Read the centre line",
+          "text": "If the line does not sit on the midline of the nose and mouth, retake the photo before you read the pairs."
+        },
+        {
+          "title": "Find the marked pairs",
+          "text": "The overlay marks the pairs with the larger left-right gap. Those marks are what lower the 0–100 symmetry score."
+        },
+        {
+          "title": "Read the symmetry score",
+          "text": "The score sums those gaps. A lower number means larger marked differences in this photo, not a flaw in the person."
+        }
+      ]
     },
     {
-      "id": "start-now",
-      "title": "Test your facial symmetry",
-      "body": "The tool at the top of this page is ready for your photo."
+      "id": "not-a-verdict",
+      "title": "A marked pair is not a flaw verdict",
+      "body": "A marked pair is a left-right difference in that photo. Almost every face has some. Lighting, expression and a slight turn change which pairs get marked. The facial symmetry test is for entertainment, not a medical or psychological verdict, and it does not rank people. The [attractiveness scale](/attractiveness-scale/) says what a low or high reading does not mean. The [golden ratio test](/golden-ratio-face-test/) checks gaps against about 1.618, which is a different measurement. The full face rating on the [home page](/) combines this symmetry score with proportion and the golden ratio."
+    },
+    {
+      "id": "check-symmetry",
+      "title": "Check symmetry on your photo",
+      "body": "The facial symmetry test on this page takes one front-facing photo and draws the centre line, the left-right marks and the symmetry score in your browser. Your photo never leaves the device. Choose a photo, then read which pairs pull the number down. The full breakdown is part of the free test; a written report is [coming soon](/pricing/) and is not sold from this page."
     }
   ],
   "faq": [
     {
-      "question": "Is my photo uploaded?",
-      "answer": "No. The facial symmetry test runs in your browser on your own device. The photo you upload or take with the camera is read there and never sent to a server, so there is no copy of it to store, share or delete."
+      "question": "What does a facial symmetry test measure?",
+      "answer": "It places a centre line on one front-facing photo, pairs features across it, and gives a 0–100 symmetry score from the left-right differences."
     },
     {
-      "question": "Why did my score change with a different photo?",
-      "answer": "The test measures the photo, not only the face. A slight tilt, a turned head, uneven lighting or hair covering one side all move landmarks, so the same face can score differently. A photo taken straight on, in even light, gives the most dependable measurement."
+      "question": "Does a marked pair mean something is wrong with my face?",
+      "answer": "No. A marked pair is a difference in that photo. It is not a flaw verdict, and angle or lighting can move it."
     },
     {
-      "question": "Is a low symmetry score bad?",
-      "answer": "No. Almost no face is perfectly symmetrical, and a low score only means the landmark pairs in this photo sat further apart. It does not say how attractive you are. The result is for entertainment only and should not affect how you feel about your looks."
+      "question": "Is the facial symmetry test uploaded?",
+      "answer": "No. The photo is read in your browser. Nothing is uploaded, and no account is required."
     },
     {
-      "question": "Can I use a selfie?",
-      "answer": "Yes, if it is front-facing, in focus and taken at arm's length or further away. Photos taken very close up distort the proportions of the nose and face edges, which can lower the score. Have someone else take the photo, or use a timer, for a better result."
-    },
-    {
-      "question": "My result looks wrong. What should I do?",
-      "answer": "First retake the photo facing the camera straight on with even lighting and no hair over your face. If the score or the highlighted points still look incorrect, write through the form on the [contact page](/contact/) with what you expected and what you saw."
-    },
-    {
-      "question": "Does a higher score mean a paid report is better?",
-      "answer": "No. The score is the same whether you stay on the free tool or not. A paid [face analysis report](/pricing/) gives you the full written analysis to keep; it does not change any number the tool measures."
+      "question": "How is this different from the golden ratio face test?",
+      "answer": "This test compares left with right. The golden ratio face test compares gaps with about 1.618. Both scores appear in the full face rating."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Facial Symmetry Test",
-    "applicationCategory": "EntertainmentApplication",
-    "operatingSystem": "Any",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "@id": "https://site.example/facial-symmetry-test/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "Attractiveness Test"
-    }
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "name": "Facial Symmetry Test",
+        "description": "Facial symmetry test from one front-facing photo, with a centre line, left-right marks and a 0–100 symmetry score.",
+        "dateModified": "2026-12-12"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Facial Symmetry Test",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any",
+        "description": "An in-browser facial symmetry test: one front-facing photo, left-right marks, and a 0–100 symmetry score. The photo never leaves the device.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does a facial symmetry test measure?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It places a centre line, pairs features across it, and gives a 0–100 symmetry score from the left-right differences."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a marked pair mean something is wrong with my face?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. A marked pair is a difference in that photo, not a flaw verdict."
+            }
+          }
+        ]
+      }
+    ]
   }
 }
