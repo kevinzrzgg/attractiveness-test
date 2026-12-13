@@ -65,7 +65,7 @@
     {
       "id": "check-symmetry",
       "title": "Check symmetry on your photo",
-      "body": "The facial symmetry test on this page takes one front-facing photo and draws the centre line, the left-right marks and the symmetry score in your browser. Your photo never leaves the device. Choose a photo, then read which pairs pull the number down. The full breakdown is part of the free test; a written report is [coming soon](/pricing/) and is not sold from this page."
+      "body": "Your browser draws the centre line and pair marks on your photo and calculates the symmetry score. Your photo never leaves the device. Choose a photo, then read which pairs pull the number down. The full breakdown is part of the free test; a written report is [coming soon](/pricing/) and is not sold from this page."
     }
   ],
   "faq": [

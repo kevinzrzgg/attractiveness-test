@@ -34,6 +34,21 @@ export function CopySection({ section, level = 2, band, aside, className }: { se
       {paragraphs(section.body)}
       {steps.length && steps.every((s) => s.title || s.text) ? <ol className="at-steps">{steps.map((s, i) => <li key={i}>{s.title ? <><strong>{rich(String(s.title))} </strong></> : null}{s.text ? <>{s.text}</> : null}</li>)}</ol> : null}
       <PointList items={section.items} />
+      {section.table && (
+        <div className="ss-scroll">
+          <table className="at-table">
+            {section.table.caption && <caption>{rich(section.table.caption)}</caption>}
+            <thead><tr>{section.table.columns.map(column => <th key={column} scope="col">{rich(column)}</th>)}</tr></thead>
+            <tbody>
+              {section.table.rows.map(({ cells }, i) => (
+                <tr key={i}>{cells.map((cell, j) => j === 0
+                  ? <th key={j} scope="row">{rich(cell)}</th>
+                  : <td key={j}>{rich(cell)}</td>)}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
       {section.image ? (
         <figure className="at-fig">
           {/* eslint-disable-next-line @next/next/no-img-element */}
