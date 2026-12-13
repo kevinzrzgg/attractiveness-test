@@ -60,6 +60,7 @@ function ContactForm({ ui, title, lead }: { ui: UiStrings; title: string; lead: 
           {status === "busy" ? c.sending : c.send}
         </button>
       </form>
+      <p className="at-fine">Page last updated <time dateTime="2026-12-12">12 December 2026</time></p>
     </Section>
   );
 }

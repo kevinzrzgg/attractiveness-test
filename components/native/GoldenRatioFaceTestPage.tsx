@@ -14,12 +14,10 @@ export default function Page({ content, config }: { content: PageContent; config
       <HeroTool id="tool" title={content.h1} lead={content.heroText} intro={<p className="at-fine">Page last updated <time dateTime="2026-12-12">12 December 2026</time></p>}>
         <FaceTool mode="golden" toolId="tool" sampleSrc="/images/sample-face.jpg" />
       </HeroTool>
-      <div id="how-it-works">
-        {order.map((id, i) => {
-          const section = byId[id];
-          return section ? <div key={id} id={anchors[i]}><CopySection section={section} band={i % 2 === 1} /></div> : null;
-        })}
-      </div>
+      {order.map((id, i) => {
+        const section = byId[id];
+        return section ? <div key={id} id={anchors[i]}><CopySection section={section} band={i % 2 === 1} /></div> : null;
+      })}
       <Faq items={content.faq} title="Questions" lead="Short answers about proportions and scores." />
       <div id="start-now">
         <BackToTool

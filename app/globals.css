@@ -161,7 +161,8 @@ img { max-width: 100%; }
 .at-offer .ss-plan-cta { justify-self: start; }
 table.at-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; background: #fff; }
 .at-table th, .at-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; }
-.at-table th { background: var(--surface-alt); }
+/* The label column keeps room for two-word terms ("Golden ratio") on one line at any width. */
+.at-table th { background: var(--surface-alt); min-width: 9rem; }
 
 @media (max-width: 640px) {
   html { font-size: 16px; }
