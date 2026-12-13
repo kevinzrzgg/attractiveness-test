@@ -87,7 +87,7 @@
     {
       "id": "photo-privacy",
       "title": "Your photo stays with you",
-      "body": "Photo privacy is the reason this test runs on your device rather than on a server. Here is what that means in practice.",
+      "body": "Your photo never leaves your device. Here is what that means in practice.",
       "items": [
         {
           "title": "Nothing is uploaded",
