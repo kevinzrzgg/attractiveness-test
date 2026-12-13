@@ -1478,6 +1478,7 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-6YY8227H17"
   },
