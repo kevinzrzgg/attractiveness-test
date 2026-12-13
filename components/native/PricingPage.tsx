@@ -18,6 +18,7 @@ export default function Page({ content, config }: { content: PageContent; config
   return (
     <PageShell config={config}>
       <Section id="plans" title={content.h1} level={1} lead={content.heroText}>
+        <p className="at-fine">Page last updated <time dateTime="2026-12-13">13 December 2026</time></p>
         {plans ? paragraphs(plans.body) : null}
         <p className="at-note">{ui.pricing.salesPaused}</p>
         <p className="at-fine" data-shipsite-offer-terms>{ui.pricing.paidNote}</p>

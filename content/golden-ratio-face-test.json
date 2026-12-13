@@ -37,7 +37,7 @@
     {
       "id": "follow-the-marks",
       "title": "Follow the marks feature to feature",
-      "body": "After the photo is in, the golden ratio face test draws the marks on that picture so you can follow them feature to feature instead of reading a bare number. Start at the top of the face and move down.",
+      "body": "The overlay shows the marks on that picture so you can follow them feature to feature instead of reading a bare number. Start at the top of the face and move down.",
       "steps": [
         {
           "title": "Choose a front-facing photo",
@@ -65,7 +65,7 @@
     {
       "id": "check-the-ratio",
       "title": "Check the ratio on your photo",
-      "body": "The golden ratio face test on this page takes one front-facing photo and draws the gap marks and the ratio score in your browser. Your photo never leaves the device. Choose a photo, then read the marks feature to feature. The full breakdown is part of the free test; a written report is [coming soon](/pricing/) and is not sold from this page."
+      "body": "Your browser draws the gap marks on your photo and calculates the ratio score. Your photo never leaves the device. Choose a photo, then read the marks feature to feature. The full breakdown is part of the free test; a written report is [coming soon](/pricing/) and is not sold from this page."
     }
   ],
   "faq": [
