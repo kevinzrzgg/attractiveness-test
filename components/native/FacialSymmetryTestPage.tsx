@@ -6,24 +6,22 @@ import { CopySection, Faq, BackToTool } from "@/components/site/PageBits";
 import { HeroTool } from "@/components/Layout";
 
 export default function Page({ content, config }: { content: PageContent; config: SiteConfig }) {
-  const byId = Object.fromEntries(content.sections.map((s) => [s.id, s]));
-  const anchors = ["how-it-works", "reading-the-overlay", "what-it-does-not-measure"];
-  const order = ["centre-line", "which-pairs", "not-a-verdict"];
+  const closing = content.sections.find((s) => s.id === "check-symmetry");
+  const sections = content.sections.filter((s) => s.id !== "check-symmetry");
   return (
     <PageShell config={config}>
-      <HeroTool id="tool" title={content.h1} lead={content.heroText} intro={<p className="at-fine">Page last updated <time dateTime="2026-12-12">12 December 2026</time></p>}>
+      <HeroTool id="tool" title={content.h1} lead={content.heroText} intro={<p className="at-fine">Page last updated <time dateTime="2026-12-21">21 December 2026</time></p>}>
         <FaceTool mode="symmetry" toolId="tool" sampleSrc="/images/sample-face.jpg" />
       </HeroTool>
-      {order.map((id, i) => {
-        const section = byId[id];
-        return section ? <div key={id} id={anchors[i]}><CopySection section={section} band={i % 2 === 1} /></div> : null;
-      })}
-      <Faq items={content.faq} title="Questions" lead="Short answers about symmetry scores and marks." />
+      {sections.map((section, i) => (
+        <CopySection key={section.id} section={section} band={i % 3 === 1} />
+      ))}
+      <Faq items={content.faq} title="Questions about this test" lead="Short answers about the symmetry score, the marks and retaking the photo." />
       <div id="start-now">
         <BackToTool
           id="check-symmetry"
           title="Check symmetry on your photo"
-          line={byId["check-symmetry"]?.body ?? "Choose a front-facing photo, then read the left-right marks and the symmetry score."}
+          line={closing?.body ?? "Choose a front-facing photo, then read the left-right marks and the symmetry score."}
           actionLabel="Choose a photo"
           toolId="tool"
         />
