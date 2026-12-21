@@ -19,35 +19,45 @@
     {
       "id": "how-it-works",
       "title": "How the test works",
-      "body": "The test reads the geometry of your face from a single photo and turns it into four numbers. Each step below shows what is measured and what you get back.",
+      "body": "The test reads the geometry of your face from a single photo and turns it into four numbers.",
       "steps": [
         {
           "title": "Add one front-facing photo",
-          "body": "Choose a picture from your device. The photo should show your whole face, looking straight at the lens, with hair, glasses and hands out of the way. The test finds the face and places reference points on your eyes, brows, nose, mouth and jaw outline."
+          "body": "Choose a picture from your device. It should show your whole face, straight at the lens, with hair, glasses and hands out of the way; the test then places reference points on your eyes, brows, nose, mouth and jaw outline."
         },
         {
           "title": "Compare left with right",
-          "body": "Each point on the left side is compared with its mirror image on the right. Every face is a little uneven, and on average the eyes, nose and mouth sit slightly to the left of the line between the ears, as described in this [overview of facial symmetry](https://en.wikipedia.org/wiki/Facial_symmetry). The fewer and smaller the differences, the higher your symmetry subscore."
+          "body": "Each point on the left side is compared with its mirror image on the right. Every face is a little uneven — on average the eyes, nose and mouth sit slightly left of the line between the ears, as this [overview of facial symmetry](https://en.wikipedia.org/wiki/Facial_symmetry) describes. Smaller differences, higher symmetry subscore."
         },
         {
           "title": "Measure the proportions",
-          "body": "The distances between the points are compared with each other: face length against width, eye spacing against nose width, the space from nose to mouth. One set checks classic proportions, the other checks them against the golden ratio, a ratio of about 1.618 that artists and facial researchers have long used as a reference."
+          "body": "The distances between the points are compared with each other — face length against width, eye spacing against nose width, nose to mouth. One set checks classic proportions, the other checks them against the golden ratio, about 1.618, a reference artists and facial researchers have long used."
         },
         {
           "title": "Get your score and overlay",
-          "body": "The three subscores combine into your overall rating, and the same measurements are drawn on your photo so you can see exactly which distances led to each number. You can save the marked photo, share the saved image, or test another photo straight away."
+          "body": "The three subscores combine into your overall rating, and the measurements are drawn on your photo so you can see which distances led to each number. Save the marked photo, share it, or test another photo straight away."
         }
       ],
       "items": [
         {
           "title": "What it does not judge",
-          "body": "The test measures geometry only. It gives no score for skin, hair, teeth, smile, body, or fine details such as canthal tilt (the tilt of the line between the inner and outer corners of the eye)."
+          "body": "The test measures geometry only — no score for skin, hair, teeth, smile, body, or fine details such as canthal tilt, the tilt of the line between the inner and outer corners of the eye."
         },
         {
           "title": "What device you need",
-          "body": "The analysis runs in a recent browser on a phone, tablet or computer, such as Chrome, Edge, Safari or Firefox. Nothing needs to be installed."
+          "body": "Runs in a recent browser on a phone, tablet or computer — Chrome, Edge, Safari or Firefox. Nothing to install."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The four steps and what each returns",
+        "columns": ["Step", "What the test does", "What you get"],
+        "rows": [
+          { "cells": ["Photo in", "Finds the face, places the reference points", "Points on eyes, brows, nose, mouth and jaw"] },
+          { "cells": ["Left–right compare", "Pairs each point with its mirror image", "Symmetry subscore"] },
+          { "cells": ["Proportion check", "Compares the distances with each other and with 1.618", "Proportion and golden-ratio subscores"] },
+          { "cells": ["Score and overlay", "Combines the three subscores", "0–100 rating, marks drawn on your photo"] }
+        ]
+      }
     },
     {
       "id": "photo-tips",
@@ -87,25 +97,17 @@
     {
       "id": "photo-privacy",
       "title": "Your photo stays with you",
-      "body": "The analysis runs in your browser, so your photo never leaves your device. Here is what that means in practice.",
-      "items": [
-        {
-          "title": "Nothing is uploaded",
-          "body": "The photo is read and analysed inside your browser. It is never sent to this site or to any other service."
-        },
-        {
-          "title": "Nothing is saved",
-          "body": "No copy of the photo or the result is kept on a server. Close the page and it is gone; if you want the result, save the card before you leave."
-        },
-        {
-          "title": "No account needed",
-          "body": "There is no profile to create and no email to enter before you get a score."
-        },
-        {
-          "title": "Sharing is your choice",
-          "body": "Nothing is posted anywhere unless you share the saved image yourself. The full details are in the [privacy policy](/privacy/)."
-        }
-      ]
+      "body": "The analysis runs in your browser, so your photo never leaves your device.",
+      "table": {
+        "caption": "Where each step of the test happens",
+        "columns": ["What happens", "Where"],
+        "rows": [
+          { "cells": ["Reading and analysing the photo", "Inside your browser, on your device"] },
+          { "cells": ["Uploading or storing the photo or the result", "Nowhere. Nothing is sent to this site or any other service, and nothing is kept on a server — close the page and it is gone"] },
+          { "cells": ["Account or email before a score", "None. There is no profile to create and no email to enter"] },
+          { "cells": ["Sharing", "Only if you save the result card and share the image yourself. The full details are in the [privacy policy](/privacy/)"] }
+        ]
+      }
     },
     {
       "id": "examples",
@@ -211,20 +213,15 @@
       "id": "go-deeper",
       "title": "Go deeper on one measurement",
       "body": "The overall rating is a starting point. Each part of it has its own test, with a fuller explanation and more marks on the photo.",
-      "items": [
-        {
-          "title": "Facial symmetry test",
-          "body": "The [facial symmetry test](/facial-symmetry-test/) shows exactly where the left and right sides differ, with a plain-language reason for the symmetry score."
-        },
-        {
-          "title": "Golden ratio face test",
-          "body": "The [golden ratio face test](/golden-ratio-face-test/) labels each ratio on the photo, from the facial thirds to eye width against nose width and nose to mouth."
-        },
-        {
-          "title": "Deep Report",
-          "body": "[Coming soon](/pricing/). The free test stays complete without it."
-        }
-      ]
+      "table": {
+        "caption": "Where each part of the score goes deeper",
+        "columns": ["Test", "What it adds"],
+        "rows": [
+          { "cells": ["[Facial symmetry test](/facial-symmetry-test/)", "Shows exactly where the left and right sides differ, with a plain-language reason for the symmetry score"] },
+          { "cells": ["[Golden ratio face test](/golden-ratio-face-test/)", "Labels each ratio on the photo, from the facial thirds to eye width against nose width and nose to mouth"] },
+          { "cells": ["Deep Report", "[Coming soon](/pricing/). The free test stays complete without it."] }
+        ]
+      }
     }
   ],
   "faq": [

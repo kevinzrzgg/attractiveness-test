@@ -200,7 +200,11 @@ a.ss-primary, .at-card a.ss-primary { display: inline-flex; text-decoration: non
 .at-tier[data-featured] .at-fine { color: #dfeae8; }
 .at-tier[data-featured] [data-shipsite-tier-state] { color: #fff; }
 [data-shipsite-tier-state="paused"] { font-weight: 600; }
-.at-faq-lead { max-width: 62ch; margin: 0 0 12px; }
+.at-faq-lead { max-width: var(--ss-measure, 80ch); margin: 0 0 12px; }
+
+/* Uniform section rhythm: every same-level section pair spaces from the one
+   section token, so the room between sections never halves (post-launch fix). */
+.ss-section:not(.ss-band) + .ss-section:not(.ss-band) { padding-block-start: var(--ss-section); }
 
 .at-brand .brand-logo { display: block; width: 28px; height: 28px; }
 .at-footer-legal { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; }
@@ -209,6 +213,8 @@ a.ss-primary, .at-card a.ss-primary { display: inline-flex; text-decoration: non
 .at-steps { list-style: none; margin: var(--space-s) 0 0; padding: 0; counter-reset: at-step; display: grid; gap: var(--space-s); max-width: 80ch; }
 .at-steps > li { counter-increment: at-step; display: block; position: relative; padding-left: 1.75em; line-height: 1.6; }
 .at-steps > li::before { content: counter(at-step) "."; position: absolute; left: 0; font-weight: 700; color: var(--teal); }
+/* Each step scans as a title line over its body, not a bold phrase inside a sentence. */
+.at-steps strong { display: block; margin-bottom: 2px; }
 /* Four short points read in two columns on a desk screen: each column keeps its measure. */
 @media (min-width: 1024px) {
   .at-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; gap: var(--space-m) var(--space-l); }
