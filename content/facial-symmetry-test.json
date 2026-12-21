@@ -14,7 +14,7 @@
     {
       "id": "how-symmetrical",
       "title": "How symmetrical is my face?",
-      "body": "Almost no face is perfectly even, so the honest way to answer is to measure one: upload a front-facing photo on this page and read it. The facial symmetry test gives you a face symmetry score from 0 to 100 and marks the left-right difference points on your picture. A small facial asymmetry — one eye a shade higher, one side of the mouth slightly wider — is the norm in faces, not a fault, so a mid-range score is a normal reading, not a warning.",
+      "body": "Almost no face is perfectly even, so the honest way to answer is to measure one, and the test above does that in your browser on the photo you give it. What it measures, how the score is built and what the marks mean are laid out below. A small facial asymmetry — one eye a shade higher, one side of the mouth slightly wider — is the norm in faces, not a fault, so a mid-range score is a normal reading, not a warning.",
       "items": [
         {
           "title": "The score",
@@ -126,7 +126,7 @@
     {
       "id": "check-symmetry",
       "title": "Check symmetry on your photo",
-      "body": "Upload one front-facing photo on this page and read your face symmetry score with the left-right difference points marked on your face."
+      "body": "Jump back to the test above, choose a photo, and read your result beside it — the picture never leaves your device."
     }
   ],
   "faq": [
