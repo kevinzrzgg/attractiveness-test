@@ -12,7 +12,7 @@ export type Landmarks = Pt[];
 
 export type Ratio = {
   id: string;
-  /** Distance name, shown as the label on the photo ("Face length : width"). */
+  /** Distance name, shown as the label on the photo ("Face length: width"). */
   label: string;
   a: [number, number];
   b: [number, number];
@@ -116,10 +116,10 @@ export function measureFace(points: Landmarks): FaceMeasure {
   // Golden ratios.
   const eyeWidth = (dist(p[33], p[133]) + dist(p[362], p[263])) / 2;
   const ratios: Ratio[] = [
-    ratio("face", "Face length : width", [10, 152], [234, 454], dist(p[10], p[152]) / width, GOLDEN),
-    ratio("mouth", "Mouth : nose", [61, 291], [48, 278], dist(p[61], p[291]) / dist(p[48], p[278]), GOLDEN),
-    ratio("eyes", "Eye gap : eye width", [133, 362], [33, 133], dist(p[133], p[362]) / eyeWidth, 1),
-    ratio("lip", "Lip to chin : nose to lip", [17, 152], [2, 17], dist(p[17], p[152]) / dist(p[2], p[17]), GOLDEN),
+    ratio("face", "Face length: width", [10, 152], [234, 454], dist(p[10], p[152]) / width, GOLDEN),
+    ratio("mouth", "Mouth: nose", [61, 291], [48, 278], dist(p[61], p[291]) / dist(p[48], p[278]), GOLDEN),
+    ratio("eyes", "Eye gap: eye width", [133, 362], [33, 133], dist(p[133], p[362]) / eyeWidth, 1),
+    ratio("lip", "Lip to chin: nose to lip", [17, 152], [2, 17], dist(p[17], p[152]) / dist(p[2], p[17]), GOLDEN),
   ];
   const ratioScore = (1 - ratios.reduce((s, r) => s + r.deviation, 0) / ratios.length) * 100;
   const golden = Math.round(clamp(ratioScore * 0.8 + thirdsScore * 0.2, 1, 99));

@@ -40,7 +40,7 @@ function ScoreDiagram() {
 export default function Page({ content, config }: { content: PageContent; config: SiteConfig }) {
   return (
     <PageShell config={config}>
-      <DocPage content={content}>
+      <DocPage content={content} updated={{ iso: "2026-12-12", label: "12 December 2026" }}>
         <ScoreDiagram />
       </DocPage>
     </PageShell>

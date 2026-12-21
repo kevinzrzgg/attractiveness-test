@@ -70,7 +70,7 @@
     {
       "id": "normal-unevenness",
       "title": "How much unevenness is normal",
-      "body": "Perfect bilateral symmetry does not occur in human faces. Every face has some facial asymmetry, and it is usually small: one side of the jaw slightly wider, one brow a touch higher, a nose that bends a little to one side. These small left-right differences are universal and mostly invisible in everyday life; a camera pointed straight at a still face simply makes them measurable. What is worth acting on is a big jump between two photos of the same face — that is almost always the photo, not the face."
+      "body": "What the number can tell you is bounded by what it measures: an average of mirrored-pair gaps in units of face width, taken from this photo under this light. Unevenness reaches the score only when it is wide enough to move the landmarks it is measured from. What is worth acting on is a big jump between two photos of the same face — that is almost always the photo, not the face."
     },
     {
       "id": "photo-poses",

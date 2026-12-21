@@ -14,7 +14,7 @@
     {
       "id": "golden-answer",
       "title": "Golden ratio face test",
-      "body": "The golden ratio face test compares distances on your face — length to width, mouth to nose, eye gap to eye width, lip to chin — against classic reference proportions, above all 1.618. Upload one front-facing photo on this page and you get a golden ratio face score from 0 to 100, with each compared distance marked and labelled on your photo. It is a proportion reading: it says how close this photo's phi face proportions sit to the reference ratios, nothing more.",
+      "body": "The golden ratio face test compares distances on your face — length to width, mouth to nose, eye gap to eye width, lip to chin — against classic reference proportions, above all 1.618. It is a proportion reading: it says how close this photo's phi face proportions sit to the reference ratios, nothing more.",
       "items": [
         {
           "title": "The score",
@@ -33,7 +33,7 @@
     {
       "id": "phi-origin",
       "title": "Where 1.618 comes from and what it checks",
-      "body": "1.618 is the golden ratio, and it is the yardstick the test compares your distances against. It appears when a line is cut so that the whole is to the long part as the long part is to the short part — a cut that cannot be made exactly, so the value runs 1.61803… Painters and designers have used the proportion since classical times because lines and frames built on it tend to look balanced. On your photo it works as a reference value, not a rule: for each comparison the test asks how far your measured ratio sits from its target — 1.618 for most of them, and 1 for the eye-gap comparison, where the classic expectation is one eye's width between the eyes."
+      "body": "1.618 appears when a line is cut so that the whole is to the long part as the long part is to the short part — a cut that cannot be made exactly, so the value runs 1.61803… Painters and designers have used the proportion since classical times because lines and frames built on it tend to look balanced. On your photo it works as a reference value, not a rule: for each comparison the test asks how far your measured ratio sits from its target — 1.618 for most of them, and 1 for the eye-gap comparison, where the classic expectation is one eye's width between the eyes."
     },
     {
       "id": "distances-compared",
@@ -41,19 +41,19 @@
       "body": "Four distance pairs are measured and marked on your photo, plus the vertical thirds that feed the score alongside them:",
       "items": [
         {
-          "title": "Face length : width",
+          "title": "Face length: width",
           "text": "From the top of the forehead to the chin, against cheekbone to cheekbone, compared with 1.618."
         },
         {
-          "title": "Mouth width : nose width",
+          "title": "Mouth width: nose width",
           "text": "Corner to corner of the mouth against the wings of the nose, compared with 1.618."
         },
         {
-          "title": "Eye gap : eye width",
+          "title": "Eye gap: eye width",
           "text": "The space between the eyes against one eye's width; the classic expectation here is 1, not phi."
         },
         {
-          "title": "Lip to chin : nose to lip",
+          "title": "Lip to chin: nose to lip",
           "text": "The lower face is split just under the lower lip, and the two parts are compared with 1.618."
         },
         {
@@ -103,7 +103,7 @@
     {
       "id": "check-the-ratio",
       "title": "Check the ratio on your photo",
-      "body": "Upload one front-facing photo on this page and read your golden ratio face score with the compared distances marked on your photo."
+      "body": "The check runs in your browser and takes a few seconds. It needs no account, and it takes a straight-on JPG or PNG straight from your camera roll; re-run it on as many photos as you like at no cost — each new photo resets the reading."
     }
   ],
   "faq": [

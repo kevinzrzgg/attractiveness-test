@@ -74,7 +74,7 @@ const en: Omit<UiStrings, "language" | "t"> = {
   noFaceChecks: ["One face, large enough to fill a good part of the frame", "Eyes looking straight at the camera", "Even light on both sides of the face, nothing covering it"],
   noFaceNext: "Pick a different photo, or see how the result looks with the sample photo.",
   outOf: "out of 100",
-  names: { "Face length : width": "Face length : width", "Mouth : nose": "Mouth width : nose width", "Eye gap : eye width": "Gap between the eyes : eye width", "Lip to chin : nose to lip": "Lip to chin : nose to lip", brows: "Brows", "eye corners": "Eye corners", eyelids: "Eyelids", cheeks: "Cheeks", jawline: "Jawline", "mouth corners": "Mouth corners", nostrils: "Nostrils" },
+  names: { "Face length: width": "Face length: width", "Mouth: nose": "Mouth width: nose width", "Eye gap: eye width": "Gap between the eyes: eye width", "Lip to chin: nose to lip": "Lip to chin: nose to lip", brows: "Brows", "eye corners": "Eye corners", eyelids: "Eyelids", cheeks: "Cheeks", jawline: "Jawline", "mouth corners": "Mouth corners", nostrils: "Nostrils" },
   symmetry: "Symmetry",
   proportion: "Proportion",
   golden: "Golden ratio",
