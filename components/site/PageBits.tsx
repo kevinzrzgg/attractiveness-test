@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Cards, Closing, Points, Section } from "@/components/Layout";
+import { Figure } from "@/components/site/Figures";
 import type { PageSection } from "@/lib/content";
 
 /** Approved copy marks a bold phrase with **two stars** and a link as [text](url). */
@@ -32,7 +33,17 @@ export function CopySection({ section, level = 2, band, aside, className }: { se
   return (
     <Section id={section.id} title={section.title} level={level} band={band} aside={aside} className={className}>
       {paragraphs(section.body)}
-      {steps.length && steps.every((s) => s.title || s.text) ? <ol className="at-steps">{steps.map((s, i) => <li key={i}>{s.title ? <><strong>{rich(String(s.title))} </strong></> : null}{s.text ? <>{s.text}</> : null}</li>)}</ol> : null}
+      {section.figure ? <Figure name={section.figure} /> : null}
+      {section.stepsLayout === "cards" && steps.length ? (
+        <Cards>
+          {steps.map((s, i) => (
+            <div key={i} className="at-card">
+              {s.title ? <h3>{rich(String(s.title))}</h3> : null}
+              {s.text ? <>{rich(String(s.text))}</> : null}
+            </div>
+          ))}
+        </Cards>
+      ) : steps.length && steps.every((s) => s.title || s.text) ? <ol className="at-steps">{steps.map((s, i) => <li key={i}>{s.title ? <><strong>{rich(String(s.title))} </strong></> : null}{s.text ? <>{s.text}</> : null}</li>)}</ol> : null}
       <PointList items={section.items} />
       {section.table && (
         <div className="ss-scroll">

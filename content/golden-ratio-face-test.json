@@ -14,7 +14,7 @@
     {
       "id": "golden-answer",
       "title": "Golden ratio face test",
-      "body": "The golden ratio face test compares distances on your face — length to width, mouth to nose, eye gap to eye width, lip to chin — against classic reference proportions, above all 1.618. Upload one front-facing photo on this page and you get a golden ratio face score from 0 to 100, with each compared distance marked and labelled on your photo. It is a proportion reading: it says how close this photo's phi face proportions sit to the reference ratios, nothing more.",
+      "body": "The golden ratio face test looks at four distance pairs on your face — length to width, mouth to nose, eye gap to eye width, lip to chin. Give the test one front-facing photo and it returns a golden ratio face score from 0 to 100, with each compared distance marked and labelled on your photo. It is a proportion reading: it says how close this photo's phi face proportions sit to the reference ratios, nothing more.",
       "items": [
         {
           "title": "The score",
@@ -28,12 +28,14 @@
           "title": "The reading",
           "text": "A face sitting exactly on 1.618 everywhere is not the expectation — the test reads how far off each comparison is."
         }
-      ]
+      ],
+      "figure": "golden-lines"
     },
     {
       "id": "phi-origin",
       "title": "Where 1.618 comes from and what it checks",
-      "body": "1.618 is the golden ratio, and it is the yardstick the test compares your distances against. It appears when a line is cut so that the whole is to the long part as the long part is to the short part — a cut that cannot be made exactly, so the value runs 1.61803… Painters and designers have used the proportion since classical times because lines and frames built on it tend to look balanced. On your photo it works as a reference value, not a rule: for each comparison the test asks how far your measured ratio sits from its target — 1.618 for most of them, and 1 for the eye-gap comparison, where the classic expectation is one eye's width between the eyes."
+      "body": "1.618 is the golden ratio, and it is the yardstick the test compares your distances against. It appears when a line is cut so that the whole is to the long part as the long part is to the short part — a cut that cannot be made exactly, so the value runs 1.61803… Painters and designers have used the proportion since classical times because lines and frames built on it tend to look balanced. On your photo it works as a reference value, not a rule: for each comparison the test asks how far your measured ratio sits from its target — 1.618 for most of them, and 1 for the eye-gap comparison, where the classic expectation is one eye's width between the eyes.",
+      "figure": "phi-cut"
     },
     {
       "id": "distances-compared",
@@ -65,12 +67,14 @@
     {
       "id": "subscore-built",
       "title": "How the golden ratio subscore is built",
-      "body": "Each comparison produces one deviation: how far the measured ratio sits from its target, scaled so that a miss of about forty percent counts fully and a small miss counts barely. The four deviations are averaged into a ratio reading, which makes up about four fifths of the golden ratio subscore; the evenness of your vertical thirds supplies the remaining fifth. The result is a golden ratio face score between 1 and 99 for this photo, one of the three readings in the full face rating on the [home page](/)."
+      "body": "Each comparison produces one deviation: how far the measured ratio sits from its target, scaled so that a miss of about forty percent counts fully and a small miss counts barely. The four deviations are averaged into a ratio reading, which makes up about four fifths of the golden ratio subscore; the evenness of your vertical thirds supplies the remaining fifth. The result is a golden ratio face score between 1 and 99 for this photo, one of the three readings in the full face rating on the [home page](/).",
+      "figure": "score-build"
     },
     {
       "id": "overlay-reading",
       "title": "Reading the ratio overlay on your photo",
-      "body": "The overlay draws the compared distances as marked lines on your photo, not single dots — a ratio is about distances, so the marks connect the points being compared. Each label names the pair, face length to width or mouth to nose, and shows the ratio this photo measured. Hold each label against its target from the sections above: the ones sitting far from their target are the comparisons that moved your golden ratio face score."
+      "body": "The overlay draws the compared distances as marked lines on your photo, not single dots — a ratio is about distances, so the marks connect the points being compared. Each label names the pair, face length to width or mouth to nose, and shows the ratio this photo measured. Hold each label against its target from the sections above: the ones sitting far from their target are the comparisons that moved your golden ratio face score.",
+      "figure": "overlay-sample"
     },
     {
       "id": "no-single-ratio",

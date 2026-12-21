@@ -26,7 +26,8 @@
           "title": "Your data",
           "body": "To have an order record or a message you sent removed, write from the email address it is stored under and say what should be deleted."
         }
-      ]
+      ],
+      "figure": "message-kinds"
     },
     {
       "id": "what-happens-next",

@@ -32,12 +32,14 @@
           "title": "Golden ratio",
           "body": "The golden ratio, taken from those same landmarks."
         }
-      ]
+      ],
+      "figure": "three-checks"
     },
     {
       "id": "how-to-read-the-result",
       "title": "How to read the result",
-      "body": "You get one overall face rating from 0 to 100, plus a separate reason and marks on the photo for symmetry, for proportions, and for the golden ratio. The marks sit on the photo you added, so you can see which points the rating used."
+      "body": "You get one overall face rating from 0 to 100, plus a separate reason and marks on the photo for symmetry, for proportions, and for the golden ratio. The marks sit on the photo you added, so you can see which points the rating used.",
+      "figure": "result-read"
     },
     {
       "id": "optional-report",

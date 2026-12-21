@@ -30,20 +30,33 @@
       "id": "when-we-refund",
       "title": "When we refund",
       "body": "A report is a digital file, so the question is whether you received what you paid for. We refund in full when you did not.",
-      "items": [
-        {
-          "title": "Nothing arrived",
-          "body": "You were charged and no report reached you, or the link you received opens nothing."
-        },
-        {
-          "title": "Report would not open",
-          "body": "The file is damaged or cannot be opened on a normal computer or phone."
-        },
-        {
-          "title": "Charged twice",
-          "body": "One order produced two charges. The second charge is refunded."
-        }
-      ]
+      "table": {
+        "caption": "When a charge is refunded",
+        "columns": [
+          "Situation",
+          "What it means"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Nothing arrived",
+              "You were charged and no report reached you, or the link you received opens nothing."
+            ]
+          },
+          {
+            "cells": [
+              "Report would not open",
+              "The file is damaged or cannot be opened on a normal computer or phone."
+            ]
+          },
+          {
+            "cells": [
+              "Charged twice",
+              "One order produced two charges. The second charge is refunded."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "when-we-do-not",

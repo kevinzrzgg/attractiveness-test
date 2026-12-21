@@ -50,14 +50,43 @@
       ],
       "table": {
         "caption": "The four steps and what each returns",
-        "columns": ["Step", "What the test does", "What you get"],
+        "columns": [
+          "Step",
+          "What the test does",
+          "What you get"
+        ],
         "rows": [
-          { "cells": ["Photo in", "Finds the face, places the reference points", "Points on eyes, brows, nose, mouth and jaw"] },
-          { "cells": ["Left–right compare", "Pairs each point with its mirror image", "Symmetry subscore"] },
-          { "cells": ["Proportion check", "Compares the distances with each other and with 1.618", "Proportion and golden-ratio subscores"] },
-          { "cells": ["Score and overlay", "Combines the three subscores", "0–100 rating, marks drawn on your photo"] }
+          {
+            "cells": [
+              "Photo in",
+              "Finds the face, places the reference points",
+              "Points on eyes, brows, nose, mouth and jaw"
+            ]
+          },
+          {
+            "cells": [
+              "Left–right compare",
+              "Pairs each point with its mirror image",
+              "Symmetry subscore"
+            ]
+          },
+          {
+            "cells": [
+              "Proportion check",
+              "Compares the distances with each other and with 1.618",
+              "Proportion and golden-ratio subscores"
+            ]
+          },
+          {
+            "cells": [
+              "Score and overlay",
+              "Combines the three subscores",
+              "0–100 rating, marks drawn on your photo"
+            ]
+          }
         ]
-      }
+      },
+      "stepsLayout": "cards"
     },
     {
       "id": "photo-tips",
@@ -92,7 +121,8 @@
           "title": "One face per picture",
           "body": "Group photos and photos with faces in the background confuse the face finder. Crop the picture so that your face fills most of the frame."
         }
-      ]
+      ],
+      "figure": "photo-setup"
     },
     {
       "id": "photo-privacy",
@@ -100,12 +130,35 @@
       "body": "The analysis runs in your browser, so your photo never leaves your device.",
       "table": {
         "caption": "Where each step of the test happens",
-        "columns": ["What happens", "Where"],
+        "columns": [
+          "What happens",
+          "Where"
+        ],
         "rows": [
-          { "cells": ["Reading and analysing the photo", "Inside your browser, on your device"] },
-          { "cells": ["Uploading or storing the photo or the result", "Nowhere. Nothing is sent to this site or any other service, and nothing is kept on a server — close the page and it is gone"] },
-          { "cells": ["Account or email before a score", "None. There is no profile to create and no email to enter"] },
-          { "cells": ["Sharing", "Only if you save the result card and share the image yourself. The full details are in the [privacy policy](/privacy/)"] }
+          {
+            "cells": [
+              "Reading and analysing the photo",
+              "Inside your browser, on your device"
+            ]
+          },
+          {
+            "cells": [
+              "Uploading or storing the photo or the result",
+              "Nowhere. Nothing is sent to this site or any other service, and nothing is kept on a server — close the page and it is gone"
+            ]
+          },
+          {
+            "cells": [
+              "Account or email before a score",
+              "None. There is no profile to create and no email to enter"
+            ]
+          },
+          {
+            "cells": [
+              "Sharing",
+              "Only if you save the result card and share the image yourself. The full details are in the [privacy policy](/privacy/)"
+            ]
+          }
         ]
       }
     },
@@ -215,11 +268,29 @@
       "body": "The overall rating is a starting point. Each part of it has its own test, with a fuller explanation and more marks on the photo.",
       "table": {
         "caption": "Where each part of the score goes deeper",
-        "columns": ["Test", "What it adds"],
+        "columns": [
+          "Test",
+          "What it adds"
+        ],
         "rows": [
-          { "cells": ["[Facial symmetry test](/facial-symmetry-test/)", "Shows exactly where the left and right sides differ, with a plain-language reason for the symmetry score"] },
-          { "cells": ["[Golden ratio face test](/golden-ratio-face-test/)", "Labels each ratio on the photo, from the facial thirds to eye width against nose width and nose to mouth"] },
-          { "cells": ["Deep Report", "[Coming soon](/pricing/). The free test stays complete without it."] }
+          {
+            "cells": [
+              "[Facial symmetry test](/facial-symmetry-test/)",
+              "Shows exactly where the left and right sides differ, with a plain-language reason for the symmetry score"
+            ]
+          },
+          {
+            "cells": [
+              "[Golden ratio face test](/golden-ratio-face-test/)",
+              "Labels each ratio on the photo, from the facial thirds to eye width against nose width and nose to mouth"
+            ]
+          },
+          {
+            "cells": [
+              "Deep Report",
+              "[Coming soon](/pricing/). The free test stays complete without it."
+            ]
+          }
         ]
       }
     }

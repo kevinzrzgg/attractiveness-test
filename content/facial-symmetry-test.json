@@ -59,18 +59,37 @@
       "body": "The face symmetry score is one number for how small the left-right gaps in this photo are: the smaller the average gap, the higher the score, capped between 1 and 99. The marks tell you which pairs pulled it down, so always read a score together with its photo, never as a bare number. Treat the whole thing as an entertainment reading of one photograph — not a medical or cosmetic verdict.",
       "table": {
         "caption": "How to read the score with its marks",
-        "columns": ["What you see", "What it means"],
+        "columns": [
+          "What you see",
+          "What it means"
+        ],
         "rows": [
-          { "cells": ["A high score with few marks", "The left-right face differences in this photo are small overall."] },
-          { "cells": ["A mid-range score with one or two marks", "Most of the face reads even; the named pairs carry the unevenness in this photo."] },
-          { "cells": ["A low score with many marks", "Either the face leans that way here, or the pose, light or hair disturbed the reading — check the retake tips below."] }
+          {
+            "cells": [
+              "A high score with few marks",
+              "The left-right face differences in this photo are small overall."
+            ]
+          },
+          {
+            "cells": [
+              "A mid-range score with one or two marks",
+              "Most of the face reads even; the named pairs carry the unevenness in this photo."
+            ]
+          },
+          {
+            "cells": [
+              "A low score with many marks",
+              "Either the face leans that way here, or the pose, light or hair disturbed the reading — check the retake tips below."
+            ]
+          }
         ]
       }
     },
     {
       "id": "normal-unevenness",
       "title": "How much unevenness is normal",
-      "body": "Perfect bilateral symmetry does not occur in human faces. Every face has some facial asymmetry, and it is usually small: one side of the jaw slightly wider, one brow a touch higher, a nose that bends a little to one side. These small left-right differences are universal and mostly invisible in everyday life; a camera pointed straight at a still face simply makes them measurable. What is worth acting on is a big jump between two photos of the same face — that is almost always the photo, not the face."
+      "body": "Perfect bilateral symmetry does not occur in human faces. Every face has some facial asymmetry, and it is usually small: one side of the jaw slightly wider, one brow a touch higher, a nose that bends a little to one side. These small left-right differences are universal and mostly invisible in everyday life; a camera pointed straight at a still face simply makes them measurable. What is worth acting on is a big jump between two photos of the same face — that is almost always the photo, not the face.",
+      "figure": "face-midline"
     },
     {
       "id": "photo-poses",
@@ -93,12 +112,14 @@
           "title": "Hair, glasses, expression",
           "text": "Hair over the jaw, thick frames or a one-sided smile mark pairs that are not bone. Clear them away before the reading."
         }
-      ]
+      ],
+      "figure": "photo-setup"
     },
     {
       "id": "subscore-vs-proportion",
       "title": "Symmetry subscore vs proportion subscore",
-      "body": "The full face rating on the [home page](/) is built from three readings, and this page carries the first of them. The symmetry subscore compares your face with itself: left against right across the centre line. The proportion subscore compares your features with each other — the vertical thirds of the face and the balance of its two sides. The third reading compares distances against reference proportions, above all 1.618, and has its own page: the [golden ratio face test](/golden-ratio-face-test/). Overall, the rating weights the symmetry reading most heavily, at about forty percent, with the other two at thirty percent each."
+      "body": "The full face rating on the [home page](/) is built from three readings, and this page carries the first of them. The symmetry subscore compares your face with itself: left against right across the centre line. The proportion subscore compares your features with each other — the vertical thirds of the face and the balance of its two sides. The third reading compares distances against reference proportions, above all 1.618, and has its own page: the [golden ratio face test](/golden-ratio-face-test/). Overall, the rating weights the symmetry reading most heavily, at about forty percent, with the other two at thirty percent each.",
+      "figure": "score-weights"
     },
     {
       "id": "retake-photo",

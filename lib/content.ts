@@ -63,6 +63,10 @@ export type PageSection = {
   video?: PageVideo;
   table?: PageTable;
   steps?: { title: string; body: string; image?: PageImage }[];
+  /** Name of a diagram from components/site/Figures, rendered after the body text. */
+  figure?: string;
+  /** Render steps as scan-friendly titled cards instead of the ordered list. */
+  stepsLayout?: "cards";
 };
 
 export type PageContent = {

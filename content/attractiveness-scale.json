@@ -32,7 +32,8 @@
           "title": "The golden ratio",
           "body": "Last, look at spacing between features, not at left-right pairs and not at stacked zones. The comparison is placed on the photo so you can see which gaps it uses. Follow the marks from feature to feature and name the gaps they pick out. You do not calculate the proportion by hand, and you do not need a separate diagram to interpret them. When this is the only check you want, the [golden ratio face test](/golden-ratio-face-test/) draws it without the other two."
         }
-      ]
+      ],
+      "figure": "three-checks"
     },
     {
       "id": "one-number-three-drawings",
@@ -51,7 +52,8 @@
           "title": "A worked reading",
           "body": "Take a marked photo as the tool would return it. The symmetry marks sit on one eyebrow and on the corner of the mouth on the same side; the eyes are unmarked. Your note is those two pairs, not a vague sense that the face is lopsided. The lower zone is the short one, with the boundary under the nose sitting high. Your note names that zone. The spacing marks sit tight around the eyes and looser towards the chin. Your note is about those gaps. Only after the three notes do you look at the number, and only to see that it adds no claim the drawings did not show."
         }
-      ]
+      ],
+      "figure": "worked-marking"
     },
     {
       "id": "what-a-score-is-not",
@@ -78,7 +80,8 @@
           "title": "Not cosmetic or surgical advice",
           "body": "It is not cosmetic advice and not surgical advice. It names no treatment, product, procedure or person to consult. Do not take it into that kind of decision, and do not treat a marked pair or a short zone as a brief for changing the face."
         }
-      ]
+      ],
+      "figure": "not-a-verdict"
     },
     {
       "id": "lighting-makeup-and-retakes",

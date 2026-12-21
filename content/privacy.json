@@ -24,24 +24,39 @@
       "id": "what-is-stored",
       "title": "What is stored",
       "body": "A few records are needed to deliver a paid report and to answer messages. They are kept only as long as they are needed for that.",
-      "items": [
-        {
-          "title": "Order records",
-          "body": "Payments are handled by Stripe. The site keeps the email address you paid with, the report option, the date and the order number, so your report can be opened again and a charge answered."
-        },
-        {
-          "title": "Friend codes",
-          "body": "A code and the order it came from are stored so the code can be redeemed once."
-        },
-        {
-          "title": "Messages",
-          "body": "What you write through the [contact page](/contact/), with the email address you give, is kept so the conversation can continue."
-        },
-        {
-          "title": "Payment details",
-          "body": "Card numbers are entered on Stripe's checkout and never reach this site."
-        }
-      ]
+      "table": {
+        "caption": "What is stored, and why",
+        "columns": [
+          "Record",
+          "What it holds and why"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Order records",
+              "Payments are handled by Stripe. The site keeps the email address you paid with, the report option, the date and the order number, so your report can be opened again and a charge answered."
+            ]
+          },
+          {
+            "cells": [
+              "Friend codes",
+              "A code and the order it came from are stored so the code can be redeemed once."
+            ]
+          },
+          {
+            "cells": [
+              "Messages",
+              "What you write through the [contact page](/contact/), with the email address you give, is kept so the conversation can continue."
+            ]
+          },
+          {
+            "cells": [
+              "Payment details",
+              "Card numbers are entered on Stripe's checkout and never reach this site."
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "cookies-and-rights",
