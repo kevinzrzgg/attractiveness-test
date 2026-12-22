@@ -41,10 +41,15 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.preview.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-6f60a179-dc5-attractiveness.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://attractiveness-test-preview.kevinzrzgg.workers.dev"
 SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_6f60a179-dc5"
 WAFFO_STORE_ID = "STO_2FHDvwjCQDBTpw6pQnnIgY"
+# This site's verified Waffo TEST products (store STO_2FHDvwjCQDBTpw6pQnnIgY, tagged
+# shipsite_project_id=prj_6f60a179-dc5, $7.99 once / $12.99 once). Live products are
+# registered in the live store only at go-live, so [env.production.vars] gets its own ids then.
+WAFFO_PRODUCT_DEEP_REPORT = "PROD_24uj1Fio79cTyRdLSSdlkb"
+WAFFO_PRODUCT_REPORTS_3_PACK = "PROD_7166ZhABy5cNi1swSMQUi4"
 
 [env.production]
 name = "attractiveness-test"
