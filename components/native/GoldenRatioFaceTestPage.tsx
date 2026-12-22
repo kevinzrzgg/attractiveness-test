@@ -59,6 +59,9 @@ export default function Page({ content, config }: { content: PageContent; config
         <CopySection key={section.id} section={section} band={i % 3 === 1} aside={section.id === "phi-origin" ? <GoldenCut /> : section.id === "overlay-reading" ? <OverlayMark /> : undefined} />
       ))}
       <Faq items={content.faq} title="Questions about this test" lead="Short answers about the ratios, the overlay and retaking the photo." />
+      <p className="at-fine">
+        Related: <a href="/face-measurements/">the four measurements the score reads from a photo</a>
+      </p>
       <div id="start-now">
         <BackToTool
           id="check-the-ratio"

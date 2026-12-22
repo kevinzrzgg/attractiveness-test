@@ -329,6 +329,17 @@
       "navLabel": "Face score",
       "lastModified": "2026-12-12",
       "canonical": "/face-attractiveness-score/"
+    },
+    {
+      "path": "/face-measurements/",
+      "contentKey": "face-measurements",
+      "role": "guide",
+      "title": "Face Measurements: What Gets Measured and How to Read It",
+      "description": "Which measurements a face score uses — eye spacing, face width-to-height, jaw angle, midface ratio — what each number means, and how the free test reads yours.",
+      "index": true,
+      "navLabel": "Face Measurements",
+      "lastModified": "2026-12-22",
+      "canonical": "/face-measurements/"
     }
   ],
   "nav": [
@@ -360,6 +371,10 @@
         {
           "label": "Face score",
           "href": "/face-attractiveness-score/"
+        },
+        {
+          "label": "Face Measurements",
+          "href": "/face-measurements/"
         }
       ]
     }
@@ -1419,6 +1434,10 @@
         {
           "label": "Face attractiveness score",
           "href": "/face-attractiveness-score/"
+        },
+        {
+          "label": "Face Measurements",
+          "href": "/face-measurements/"
         }
       ]
     },

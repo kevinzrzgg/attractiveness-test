@@ -30,10 +30,13 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
     .filter((t) => t.id !== "attractiveness-test")
     .map((t) => ({ label: (t as { navLabel?: string; title: string }).navLabel ?? (t as { title: string }).title, href: (t as { route?: string }).route ?? "" }))
     .filter((l) => l.href);
-  const scale = (config.routes ?? []).find((r) => r.path === "/attractiveness-scale/");
-  const faceTests = scale
-    ? [...siblings, { label: scale.navLabel ?? "Score scale", href: scale.path }]
-    : siblings;
+  const guides = ["/attractiveness-scale/", "/face-measurements/"];
+  const faceTests = [
+    ...siblings,
+    ...(config.routes ?? [])
+      .filter((r) => guides.includes(r.path))
+      .map((r) => ({ label: r.navLabel ?? r.path, href: r.path })),
+  ];
   return (
     <Header
       className="at-header"
