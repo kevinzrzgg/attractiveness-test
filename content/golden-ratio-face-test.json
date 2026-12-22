@@ -33,7 +33,21 @@
     {
       "id": "phi-origin",
       "title": "Where 1.618 comes from and what it checks",
-      "body": "1.618 appears when a line is cut so that the whole is to the long part as the long part is to the short part — a cut that cannot be made exactly, so the value runs 1.61803… Painters and designers have used the proportion since classical times because lines and frames built on it tend to look balanced. On your photo it works as a reference value, not a rule: for each comparison the test asks how far your measured ratio sits from its target — 1.618 for most of them, and 1 for the eye-gap comparison, where the classic expectation is one eye's width between the eyes."
+      "body": "1.618 appears when a line is cut so that the whole is to the long part as the long part is to the short part. The cut cannot be made exactly, so the value runs 1.61803…",
+      "items": [
+        {
+          "title": "Why designers kept it",
+          "text": "Painters and designers have used the proportion since classical times because lines and frames built on it tend to look balanced."
+        },
+        {
+          "title": "What it is on your photo",
+          "text": "A reference value, not a rule: for each comparison the test asks how far your measured ratio sits from its target."
+        },
+        {
+          "title": "The targets",
+          "text": "1.618 for most of the comparisons, and 1 for the eye-gap comparison, where the classic expectation is one eye's width between the eyes."
+        }
+      ]
     },
     {
       "id": "distances-compared",
