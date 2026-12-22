@@ -14,7 +14,7 @@
     {
       "id": "what-a-face-attractiveness-score-is",
       "title": "What a face attractiveness score is",
-      "body": "Treat the number as a description of one photograph. The test finds landmarks on the face in that frame, then compares those points with each other. The result is a face attractiveness score for that frame alone. It is not a rating of your personality, your health, or how people treat you in a room. It is for entertainment, not a medical or psychological assessment.",
+      "body": "Treat the number as a description of one photograph. The test finds landmarks on the face in that frame, then compares those points with each other. The result is a face attractiveness score for that frame alone. It is not a rating of your personality, your health, or how people treat you in a room. It is for entertainment, not a medical or psychological assessment. The score is built from a handful of named distances — the guide to [face measurements](/face-measurements/) explains what each one measures and means.",
       "items": [
         {
           "title": "One photo, one reading",

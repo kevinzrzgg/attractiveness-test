@@ -38,7 +38,7 @@
     {
       "id": "distances-compared",
       "title": "Which distances on your photo are compared",
-      "body": "Four distance pairs are measured and marked on your photo, plus the vertical thirds that feed the score alongside them:",
+      "body": "Four distance pairs are measured and marked on your photo, plus the vertical thirds that feed the score alongside them. Each pair is one named face measurement — the [face measurements guide](/face-measurements/) explains what each number means:",
       "items": [
         {
           "title": "Face length: width",
