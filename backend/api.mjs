@@ -344,7 +344,13 @@ const routes = {
 
   "pay/plan": async (request, env, url) => {
     const user = await currentUser(request, env);
-    if (!user || !env.DB) return json(200, { tier: "free", reports_remaining: 0 });
+    // A visitor with no identity record gets only the free plan and the public numbers:
+    // private grants (credits, orders, codes) are answered only after the session is verified.
+    if (!user || !env.DB) return json(200, {
+      tier: "free",
+      reports_remaining: 0,
+      plans: Object.fromEntries(Object.entries(PLANS).map(([id, p]) => [id, { name: p.name, amount_usd: p.amount / 100, reports_included: p.reports, friend_codes: p.friendCodes ?? 0 }])),
+    });
     const credits = await env.DB.prepare("SELECT COALESCE(SUM(total - used), 0) AS remaining FROM report_credits WHERE user_id = ?").bind(user.id).first();
     const last = await env.DB.prepare("SELECT plan FROM report_credits WHERE user_id = ? ORDER BY created_at DESC LIMIT 1").bind(user.id).first();
     const remaining = Number(credits?.remaining ?? 0);
