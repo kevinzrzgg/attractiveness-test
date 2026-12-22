@@ -21,7 +21,14 @@
   --text-soft: var(--ink-soft);
   --radius: 12px;
   --radius-control: 8px;
+
+  /* Reading measure: 72ch is about 85 characters of body text a line — inside the
+     45–90 a reader can find the next line of; frame.css's 80ch runs long in Hanken. */
+  --ss-measure: 72ch;
 }
+
+/* frame.css narrows the measure for CJK pages; keep that narrowed value above the override above. */
+:root:where(:lang(zh), :lang(ja), :lang(ko)) { --ss-measure: 36em; }
 
 .at-skip { position: absolute; left: 12px; top: -200px; z-index: 100; padding: 10px 16px; border-radius: 8px; background: var(--amber); color: var(--ink); font-weight: 600; }
 .at-skip:focus { top: 12px; }

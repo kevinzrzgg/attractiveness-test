@@ -43,7 +43,7 @@ export default function Page({ content, config }: { content: PageContent; config
   const rest = links.slice(1);
   return (
     <PageShell config={config}>
-      <DocPage content={content}>
+      <DocPage content={content} updated={{ iso: "2026-12-22", label: "22 December 2026" }}>
         <ScaleDiagram />
         {rest.length ? (
           <p>

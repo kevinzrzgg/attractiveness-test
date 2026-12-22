@@ -34,7 +34,7 @@
       "id": "points-placement",
       "title": "How the test places points and compares left with right",
       "body": "The test never draws a line by eye. It finds face landmarks on your photo, straightens them by the roll of your head, and lays a centre line through that corrected face. Every mirrored feature is then compared with its partner across the line: same feature, left and right.",
-      "steps": [
+      "items": [
         {
           "title": "Landmarks in.",
           "text": "The tool locates points on your uploaded photo: eye corners, brows, nose sides, mouth corners, jaw and cheek points."
@@ -98,7 +98,13 @@
     {
       "id": "subscore-vs-proportion",
       "title": "Symmetry subscore vs proportion subscore",
-      "body": "The full face rating on the [home page](/) is built from three readings, and this page carries the first of them. The symmetry subscore compares your face with itself: left against right across the centre line. The proportion subscore compares your features with each other — the vertical thirds of the face and the balance of its two sides. The third reading compares distances against reference proportions, above all 1.618, and has its own page: the [golden ratio face test](/golden-ratio-face-test/). Overall, the rating weights the symmetry reading most heavily, at about forty percent, with the other two at thirty percent each."
+      "body": "The full face rating on the [home page](/) is built from three readings, and this page carries the first of them.",
+      "items": [
+        { "title": "Symmetry subscore", "text": "Compares your face with itself: left against right across the centre line." },
+        { "title": "Proportion subscore", "text": "Compares your features with each other — the vertical thirds of the face and the balance of its two sides." },
+        { "title": "Reference proportions", "text": "The third reading compares distances against reference proportions, above all 1.618, and has its own page: the [golden ratio face test](/golden-ratio-face-test/)." },
+        { "title": "How they weigh", "text": "Overall, the rating weights the symmetry reading most heavily, at about forty percent, with the other two at thirty percent each." }
+      ]
     },
     {
       "id": "retake-photo",
