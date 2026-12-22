@@ -32,7 +32,16 @@
           "title": "The golden ratio",
           "body": "Last, look at spacing between features, not at left-right pairs and not at stacked zones. The comparison is placed on the photo so you can see which gaps it uses. Follow the marks from feature to feature and name the gaps they pick out. You do not calculate the proportion by hand, and you do not need a separate diagram to interpret them. When this is the only check you want, the [golden ratio face test](/golden-ratio-face-test/) draws it without the other two."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The three checks at a glance",
+        "columns": ["Check", "What it compares", "Drawn on your photo as"],
+        "rows": [
+          { "cells": ["Symmetry", "Left-right pairs of points against the centre line", "The centre line with paired, marked points"] },
+          { "cells": ["Proportions, including the thirds", "The three zones from the hairline to the chin", "The zone boundary lines on brows, nose base and chin"] },
+          { "cells": ["Golden ratio", "The spacing between features", "The spacing marks between features"] }
+        ]
+      }
     },
     {
       "id": "one-number-three-drawings",
