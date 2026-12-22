@@ -57,7 +57,4 @@ export const PLANS: Plan[] = [
       "2 friend codes so friends get a report free",
       "7-day full refund",
     ],
-    cta: "Get Deep Report — $7.99 once",
-    terms: "One-time payment. No subscription, nothing renews.",
-  },
-];
+    cta: "Get 3 Reports — $12.99 once",

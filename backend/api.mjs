@@ -1,6 +1,8 @@
-// Attractiveness Test: the site's own API. Sign-in (Google), payments (Stripe,
+// Attractiveness Test: the site's own API. Sign-in (Google), payments (Waffo,
 // one-time report packs), friend codes and the contact form. Nothing here ever
 // sees a photo or a score: those stay on the visitor's device.
+import { WaffoPancake, verifyWebhook } from "@waffo/pancake-ts";
+
 const SITE = (env) => (env.NEXT_PUBLIC_SITE_URL ?? "http://localhost").replace(/\/$/, "");
 
 const PLANS = {
@@ -24,7 +26,6 @@ export function apiRoute(method, pathname) {
   if (pathname === "/api/pay/return" && method === "GET") return "pay/return";
   if (pathname === "/api/pay/webhook" && method === "POST") return "pay/webhook";
   if (pathname === "/api/pay/plan" && method === "GET") return "pay/plan";
-  if (pathname === "/api/pay/portal" && method === "GET") return "pay/portal";
   if (pathname === "/api/_site/contact" && method === "POST") return "contact";
   if (pathname === "/api/_site/events" && (method === "POST" || method === "GET")) return "events";
   if (pathname === "/api/pay/status" && method === "GET") return "pay/status";
@@ -84,7 +85,7 @@ async function currentUser(request, env) {
   if (!token || !env.DB) return null;
   try {
     const user = await env.DB.prepare(
-      "SELECT s.id AS session_id, u.id AS id, u.email, u.name FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ?",
+      "SELECT s.id AS session_id, u.id AS id, u.email, u.name, u.picture FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ?",
     )
       .bind(await sha256(token), new Date().toISOString())
       .first();
@@ -98,44 +99,53 @@ function authReady(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
-function paymentKey(env) {
-  // The preview charges with the test key, production with the live one; never by which key is found.
-  return env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY;
+/** The Worker picks its Waffo keys by the environment it runs in, never by which key it finds. */
+function waffoKeys(env) {
+  const live = env.SHIPSITE_ENVIRONMENT === "production";
+  return {
+    merchantId: live ? env.PAYMENT_MERCHANT_ID : env.PAYMENT_TEST_MERCHANT_ID,
+    privateKey: live ? env.PAYMENT_PRIVATE_KEY : env.PAYMENT_TEST_PRIVATE_KEY,
+    mode: live ? "live" : "test",
+  };
 }
 
-async function stripe(env, path, params) {
-  const key = paymentKey(env);
-  if (!key) throw Object.assign(new Error("payment_not_connected"), { status: 503 });
-  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams(params).toString(),
-  });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw Object.assign(new Error(body?.error?.code ?? body?.error?.message ?? `stripe_${res.status}`), { status: 502 });
-  return body;
+function waffo(env) {
+  const { merchantId, privateKey, mode } = waffoKeys(env);
+  if (!merchantId || !privateKey) throw Object.assign(new Error("payment_not_connected"), { status: 503 });
+  return { client: new WaffoPancake({ merchantId, privateKey }), mode };
 }
 
-/** Credits a paid order exactly once: the event id (or session id) is the idempotency key. */
-async function fulfill(env, eventId, session) {
-  const plan = PLANS[session.metadata?.plan];
-  if (!plan || session.payment_status !== "paid") return { skipped: true };
-  const userId = session.metadata?.user_id;
-  if (!userId) return { skipped: true };
+/** The id of this site's product a tier charges with, bound per tier in wrangler.toml. */
+function productId(env, planId) {
+  return env[`WAFFO_PRODUCT_${String(planId).toUpperCase().replace(/-/g, "_")}`] ?? null;
+}
+
+/**
+ * Credits a paid order exactly once. The same atomic grant serves the signed
+ * webhook and the checkout return, keyed by store, mode and order, so a retry
+ * or a duplicate callback can never credit twice.
+ */
+async function fulfill(env, orderId, planId, chargedUsd) {
+  const plan = PLANS[planId];
+  if (!plan || !env.DB) return { skipped: true };
+  const row = await env.DB.prepare("SELECT id, user_id, plan, amount_usd, status FROM orders WHERE id = ? AND provider = 'waffo'").bind(orderId).first();
+  if (!row || row.status !== "pending" || row.plan !== planId) return { skipped: true };
+  const { mode } = waffoKeys(env);
   try {
-    await env.DB.prepare("INSERT INTO webhook_events (id) VALUES (?)").bind(eventId).run();
+    await env.DB.prepare("INSERT INTO webhook_events (id, processed_at) VALUES (?, ?)")
+      .bind(`grant_${env.WAFFO_STORE_ID ?? "store"}_${mode}_${orderId}`, new Date().toISOString())
+      .run();
   } catch {
     return { duplicate: true };
   }
-  const orderId = `ord_${randomToken(8)}`;
   const creditsId = `rc_${randomToken(8)}`;
   const now = new Date().toISOString();
   const statements = [
-    env.DB.prepare("INSERT INTO orders (id, stripe_session_id, user_id, plan, amount_usd, status, created_at) VALUES (?, ?, ?, ?, ?, 'paid', ?)").bind(
-      orderId, session.id, userId, session.metadata.plan, (session.amount_total ?? plan.amount) / 100, now,
+    env.DB.prepare("UPDATE orders SET status = 'paid', amount_usd = COALESCE(?, amount_usd) WHERE id = ? AND status = 'pending'").bind(
+      chargedUsd ?? null, orderId,
     ),
     env.DB.prepare("INSERT INTO report_credits (id, user_id, plan, total, used, created_at) VALUES (?, ?, ?, ?, 0, ?)").bind(
-      creditsId, userId, session.metadata.plan, plan.reports, now,
+      creditsId, row.user_id, planId, plan.reports, now,
     ),
   ];
   for (let i = 0; i < (plan.friendCodes ?? 0); i += 1) {
@@ -201,16 +211,33 @@ const routes = {
     const sessionToken = randomToken();
     if (!env.DB) return json(503, { error: "database_not_configured" });
     const userId = `u_${(await sha256(claims.sub)).slice(0, 12)}`;
-    await env.DB.prepare("INSERT INTO users (id, google_sub, email, name, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET email = excluded.email, name = excluded.name")
-      .bind(userId, claims.sub, claims.email ?? "", claims.name ?? "", now.toISOString()).run();
+    await env.DB.prepare("INSERT INTO users (id, google_sub, email, name, picture, created_at) VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET email = excluded.email, name = excluded.name, picture = excluded.picture")
+      .bind(userId, claims.sub, claims.email ?? "", claims.name ?? "", typeof claims.picture === "string" ? claims.picture : "", now.toISOString()).run();
     await env.DB.prepare("INSERT INTO sessions (id, token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?, ?)")
       .bind(`s_${randomToken(8)}`, await sha256(sessionToken), userId, now.toISOString(), expires.toISOString()).run();
-    return redirect(next, 302, { "Set-Cookie": `${cookie("at_session", sessionToken, 30 * 86400)}; Max-Age=0, at_oauth=; Path=/; Max-Age=0` });
+    return redirect(next, 302, {
+      // Two cookies: the session (Max-Age 30 days) and the cleared one-time state. The old single
+      // header appended "; Max-Age=0" to the session cookie itself and erased every sign-in.
+      "Set-Cookie": [
+        cookie("at_session", sessionToken, 30 * 86400),
+        "at_oauth=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0",
+      ].join(", "),
+    });
   },
 
   "auth/me": async (request, env, url) => {
+    // The account area's contract: 401 {signedIn:false} signed out, else signedIn, user, plan and subscription.
     const user = await currentUser(request, env);
-    return json(200, { user: user ? { id: user.id, email: user.email, name: user.name } : null });
+    if (!user) return json(401, { signedIn: false, user: null, plan: "free", subscription: false });
+    let plan = "free";
+    if (env.DB) {
+      try {
+        const credits = await env.DB.prepare("SELECT COALESCE(SUM(total - used), 0) AS remaining FROM report_credits WHERE user_id = ?").bind(user.id).first();
+        const last = await env.DB.prepare("SELECT plan FROM report_credits WHERE user_id = ? ORDER BY created_at DESC LIMIT 1").bind(user.id).first();
+        if (Number(credits?.remaining ?? 0) > 0) plan = last?.plan ?? "free";
+      } catch {}
+    }
+    return json(200, { signedIn: true, user: { email: user.email, name: user.name, picture: user.picture ?? null }, plan, subscription: false });
   },
 
   "auth/logout": async (request, env, url) => {
