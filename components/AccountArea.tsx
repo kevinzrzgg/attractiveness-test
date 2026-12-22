@@ -6,8 +6,10 @@
 // <AccountArea layout="list" /> in the phone menu. Its look is the site's: the CSS variables its globals.css defines
 // (--accent, --on-accent, --surface, --text, --text-muted, --line, --radius, --radius-control); every word is a prop.
 //
-//   - Signed out: one "Sign in" control (data-shipsite-google-login) from GET /api/auth/config: ready, a link to
-//     /api/auth/google/start?returnTo=<this page>; not ready or no answer, a disabled "Sign-in coming soon" button.
+//   - Signed out: one "Sign in" control (data-shipsite-google-login) from GET /api/auth/config: an explicit
+//     sign_in_ready === false makes it a disabled "Sign-in coming soon" button; anything else (ready, no answer
+//     yet, or the config fetch failing) keeps the link to /api/auth/google/start?returnTo=<this page>, so the
+//     control is never a dead disabled button while the Worker handles not-configured gracefully itself.
 //   - Signed in: the avatar (the Google picture, else the initial) and the name or the email before the @
 //     (data-shipsite-account), opening a menu: the plan, Manage subscription (/api/pay/portal) for a subscriber or
 //     Upgrade (/pricing/) on the free plan, and Sign out (POST /api/auth/logout with X-Requested-With: fetch,
@@ -62,8 +64,12 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
 }
 
 async function readAccount(): Promise<void> {
+  // Best-effort readiness probe: unknown (no answer, non-OK, or network failure) means show the enabled
+  // sign-in link — only an explicit sign_in_ready === false disables it.
   const readiness = fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
-    .then((response) => response.ok ? response.json() : null).then((body) => Boolean(body?.sign_in_ready)).catch(() => false);
+    .then((response) => (response.ok ? response.json() : null))
+    .then((body) => (body === null || body === undefined ? true : body.sign_in_ready !== false))
+    .catch(() => true);
   if (hasSessionHint()) {
     try {
       const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
@@ -190,12 +196,14 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const leave = useCallback(() => { setOpen(false); void signOut(); }, []);
 
   if (account.status !== "signed-in") {
-    const ready = account.status === "signed-out" && account.signInReady;
+    // Enabled link while the account status is still loading, while the config fetch failed, and when it
+    // reports ready; the disabled button is only for an explicit sign_in_ready === false.
+    const ready = account.status === "loading" || (account.status === "signed-out" && account.signInReady);
     return (
       <div ref={root} className={className} data-shipsite-account="signed-out" style={layout === "list" ? look.list : look.area}>
         {ready
           ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
-          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{account.status === "loading" ? words.signIn : words.comingSoon}</button>}
+          : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{words.comingSoon}</button>}
       </div>
     );
   }
