@@ -359,8 +359,16 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
               </p>
               <div className="at-offer" data-shipsite-paywall="result">
                 <p>{ui.pricing.paidNote}</p>
-                <button type="button" className="ss-plan-cta" data-shipsite-cta="paid" data-tier="deep-report" disabled aria-disabled="true">{ui.pricing.entryOffer}</button>
-                <p className="at-fine">{ui.pricing.salesPaused}</p>
+                <p>
+                  <a
+                    className="ss-plan-cta"
+                    href="/api/pay/checkout?plan=deep-report"
+                    data-shipsite-checkout
+                    data-product="deep-report"
+                    data-shipsite-cta="paid"
+                    data-tier="deep-report"
+                  >{ui.pricing.entryOffer}</a>
+                </p>
               </div>
             </div>
           ) : null}

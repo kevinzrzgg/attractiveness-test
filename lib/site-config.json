@@ -1168,9 +1168,9 @@
       "From one front-facing photo, measure the face against the golden ratio on the device and return a 0-100 score with each ratio (facial thirds, eye width to nose width, nose to mouth) labelled on the photo."
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1473,15 +1473,10 @@
   "footerNote": "Attractiveness Test is an independent site run by its owner and is not affiliated with any other face-rating site or app. Scores describe facial geometry in one photo, for entertainment only; they are not medical or psychological advice.",
   "attribution": false,
   "contactEmail": "hello@attractivenesstest.space",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-6YY8227H17",
+    "clarity": "zwspxosxvs",
+    "gtm": "GTM-NPCGK7Z2",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "attractivenesstest.space"

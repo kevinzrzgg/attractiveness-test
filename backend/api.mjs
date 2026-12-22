@@ -1,4 +1,4 @@
-// Attractiveness Test: the site's own API. Sign-in (Google), payments (Stripe,
+// Attractiveness Test: the site's own API. Sign-in (Google), payments (Waffo,
 // one-time report packs), friend codes and the contact form. Nothing here ever
 // sees a photo or a score: those stay on the visitor's device.
 const SITE = (env) => (env.NEXT_PUBLIC_SITE_URL ?? "http://localhost").replace(/\/$/, "");
@@ -84,7 +84,7 @@ async function currentUser(request, env) {
   if (!token || !env.DB) return null;
   try {
     const user = await env.DB.prepare(
-      "SELECT s.id AS session_id, u.id AS id, u.email, u.name FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ?",
+      "SELECT s.token_hash AS session_id, u.id AS id, u.email, u.name FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token_hash = ? AND s.expires_at > ?",
     )
       .bind(await sha256(token), new Date().toISOString())
       .first();
@@ -98,44 +98,92 @@ function authReady(env) {
   return Boolean(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
 }
 
-function paymentKey(env) {
-  // The preview charges with the test key, production with the live one; never by which key is found.
-  return env.SHIPSITE_ENVIRONMENT === "production" ? env.PAYMENT_SECRET_KEY : env.PAYMENT_TEST_SECRET_KEY;
+function payEnv(env) {
+  // The preview charges with the test credentials, production with the live ones; never by which key is found.
+  return env.SHIPSITE_ENVIRONMENT === "production"
+    ? { merchant: env.PAYMENT_MERCHANT_ID, key: env.PAYMENT_PRIVATE_KEY, mode: "live", test: false }
+    : { merchant: env.PAYMENT_TEST_MERCHANT_ID, key: env.PAYMENT_TEST_PRIVATE_KEY, mode: "test", test: true };
+}
+const payConnected = (env) => Boolean(payEnv(env).merchant && payEnv(env).key);
+// The store's product checkout charges with, mapped per tier from the verified test products.
+const productFor = (env, planId) =>
+  planId === "deep-report" ? env.WAFFO_PRODUCT_DEEP_REPORT ?? null : planId === "reports-3-pack" ? env.WAFFO_PRODUCT_REPORTS_3_PACK ?? null : null;
+
+function pemDer(pem) {
+  return Uint8Array.from(atob(pem.replace(/-----[A-Z ]+-----|\s+/g, "")), (c) => c.charCodeAt(0));
+}
+const b64 = (bytes) => btoa(String.fromCharCode(...bytes));
+
+/** Waffo request signing: RSA-SHA256 over "POST\n<path>\n<timestamp>\n<base64 sha256 of body>". */
+async function waffoHeaders(env, path, bodyText) {
+  const { merchant, key } = payEnv(env);
+  if (!merchant || !key) throw Object.assign(new Error("payment_not_connected"), { status: 503 });
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(bodyText));
+  const hash = b64(new Uint8Array(digest));
+  const timestamp = Math.floor(Date.now() / 1000).toString();
+  const signingKey = await crypto.subtle.importKey("pkcs8", pemDer(key), { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["sign"]);
+  const signature = await crypto.subtle.sign("RSASSA-PKCS1-v1_5", signingKey, new TextEncoder().encode(`POST\n${path}\n${timestamp}\n${hash}`));
+  return { "content-type": "application/json", "x-merchant-id": merchant, "x-timestamp": timestamp, "x-signature": b64(new Uint8Array(signature)) };
 }
 
-async function stripe(env, path, params) {
-  const key = paymentKey(env);
-  if (!key) throw Object.assign(new Error("payment_not_connected"), { status: 503 });
-  const res = await fetch(`https://api.stripe.com/v1/${path}`, {
-    method: "POST",
-    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams(params).toString(),
-  });
+async function waffoAction(env, path, params) {
+  const bodyText = JSON.stringify(params ?? {});
+  const res = await fetch(`https://api.waffo.ai${path}`, { method: "POST", headers: await waffoHeaders(env, path, bodyText), body: bodyText });
   const body = await res.json().catch(() => ({}));
-  if (!res.ok) throw Object.assign(new Error(body?.error?.code ?? body?.error?.message ?? `stripe_${res.status}`), { status: 502 });
+  if (!res.ok) throw Object.assign(new Error(body?.error?.code ?? body?.error?.message ?? body?.errors?.[0]?.message ?? `waffo_${res.status}`), { status: 502 });
   return body;
 }
 
-/** Credits a paid order exactly once: the event id (or session id) is the idempotency key. */
-async function fulfill(env, eventId, session) {
-  const plan = PLANS[session.metadata?.plan];
-  if (!plan || session.payment_status !== "paid") return { skipped: true };
-  const userId = session.metadata?.user_id;
+async function waffoGql(env, query, variables = {}) {
+  const bodyText = JSON.stringify({ query, variables });
+  const res = await fetch("https://api.waffo.ai/v1/graphql", { method: "POST", headers: await waffoHeaders(env, "/v1/graphql", bodyText), body: bodyText });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok || body?.errors?.length) throw Object.assign(new Error(body?.errors?.[0]?.message ?? `waffo_${res.status}`), { status: 502 });
+  return body?.data ?? {};
+}
+
+/** The provider's own record of one checkout order, read back server-side with this mode's credentials. */
+async function waffoOrder(env, sessionId) {
+  const data = await waffoGql(
+    env,
+    "query($id: String!) { onetimeOrder(id: $id) { id storeId buyerEmail status total currency testMode metadata productVersionId } }",
+    { id: sessionId },
+  );
+  return data?.onetimeOrder ?? null;
+}
+
+/**
+ * Credits a settled order exactly once, whether it arrives by webhook or by the buyer's return.
+ * The provider's own order id is the idempotency key. Pending, canceled, mismatched or
+ * unverifiable orders are never granted.
+ */
+async function grantOrder(env, order) {
+  const planId = order?.metadata?.shipsite_plan ?? order?.metadata?.shipsite_tier_id;
+  const plan = PLANS[planId];
+  if (!plan) return { skipped: true };
+  const userId = order?.metadata?.user_id;
   if (!userId) return { skipped: true };
+  if (order?.metadata?.shipsite_project_id !== (env.SHIPSITE_PROJECT_ID ?? "")) return { mismatch: true };
+  if (!["completed", "paid"].includes(order?.status)) return { skipped: true };
+  const paid = Number(order?.total ?? 0);
+  if (!(Math.abs(paid - plan.amount / 100) < 0.005)) return { mismatch: true };
   try {
-    await env.DB.prepare("INSERT INTO webhook_events (id) VALUES (?)").bind(eventId).run();
+    await env.DB.prepare("INSERT INTO webhook_events (id) VALUES (?)").bind(`waffo_${order.id}`).run();
   } catch {
     return { duplicate: true };
   }
   const orderId = `ord_${randomToken(8)}`;
   const creditsId = `rc_${randomToken(8)}`;
   const now = new Date().toISOString();
+  // orders.provider_session_id is kept in the stripe_session_id column: the checkout row
+  // written before the redirect is marked paid here, and refunds match on the same id.
   const statements = [
+    env.DB.prepare("UPDATE orders SET status = 'paid', amount_usd = ? WHERE stripe_session_id = ? AND status = 'pending'").bind(paid, order.id),
     env.DB.prepare("INSERT INTO orders (id, stripe_session_id, user_id, plan, amount_usd, status, created_at) VALUES (?, ?, ?, ?, ?, 'paid', ?)").bind(
-      orderId, session.id, userId, session.metadata.plan, (session.amount_total ?? plan.amount) / 100, now,
+      orderId, order.id, userId, planId, paid, now,
     ),
     env.DB.prepare("INSERT INTO report_credits (id, user_id, plan, total, used, created_at) VALUES (?, ?, ?, ?, 0, ?)").bind(
-      creditsId, userId, session.metadata.plan, plan.reports, now,
+      creditsId, userId, planId, plan.reports, now,
     ),
   ];
   for (let i = 0; i < (plan.friendCodes ?? 0); i += 1) {
@@ -203,8 +251,8 @@ const routes = {
     const userId = `u_${(await sha256(claims.sub)).slice(0, 12)}`;
     await env.DB.prepare("INSERT INTO users (id, google_sub, email, name, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET email = excluded.email, name = excluded.name")
       .bind(userId, claims.sub, claims.email ?? "", claims.name ?? "", now.toISOString()).run();
-    await env.DB.prepare("INSERT INTO sessions (id, token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?, ?)")
-      .bind(`s_${randomToken(8)}`, await sha256(sessionToken), userId, now.toISOString(), expires.toISOString()).run();
+    await env.DB.prepare("INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)")
+      .bind(await sha256(sessionToken), userId, now.toISOString(), expires.toISOString()).run();
     return redirect(next, 302, { "Set-Cookie": `${cookie("at_session", sessionToken, 30 * 86400)}; Max-Age=0, at_oauth=; Path=/; Max-Age=0` });
   },
 
@@ -215,66 +263,82 @@ const routes = {
 
   "auth/logout": async (request, env, url) => {
     const user = await currentUser(request, env);
-    if (user && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(user.session_id).run();
+    if (user && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(user.session_id).run();
     return json(200, { ok: true }, { "Set-Cookie": "at_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0" });
   },
 
-  "pay/status": async (request, env) => json(200, { keysBound: Boolean(paymentKey(env)), mode: env.SHIPSITE_ENVIRONMENT === "production" ? "live" : "test" }),
+  "pay/status": async (request, env) => {
+    const ready = payConnected(env) && Boolean(productFor(env, "deep-report") && productFor(env, "reports-3-pack"));
+    return json(200, {
+      keysBound: payConnected(env),
+      mode: payEnv(env).mode,
+      project: env.SHIPSITE_PROJECT_ID ?? "",
+      products: { "deep-report": productFor(env, "deep-report"), "reports-3-pack": productFor(env, "reports-3-pack") },
+      checkoutReady: ready,
+    });
+  },
 
   "pay/checkout": async (request, env, url) => {
     if (await overLimit(env, `checkout:${clientIp(request)}`, 10, 60)) return json(429, { error: "rate_limited" });
     const planId = url.searchParams.get("plan");
     const plan = PLANS[planId];
-    if (!plan) return json(400, { error: "invalid_plan" });
-    if (!paymentKey(env)) return json(503, { error: "payment_not_connected" });
+    if (!plan) return wantsPage(request) ? errorPage(env, "invalid_plan") : json(400, { error: "invalid_plan" });
+    // Not wired (no credentials or no verified product for this tier): a browser navigation gets a
+    // plain-words page instead of raw JSON; the page's own fetch keeps the JSON it reads.
+    if (!payConnected(env) || !productFor(env, planId)) {
+      return wantsPage(request) ? redirect("/pricing/?checkout=unavailable") : json(503, { error: "payment_not_connected", ready: false });
+    }
     const user = await currentUser(request, env);
     if (!user) return redirect(`/api/auth/google/start?next=${encodeURIComponent(url.pathname + url.search)}`);
-    const session = await stripe(env, "checkout/sessions", {
-      mode: "payment",
-      "customer_email": user.email,
-      "client_reference_id": user.id,
-      "success_url": `${SITE(env)}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
-      "cancel_url": `${SITE(env)}/pricing/?checkout=cancelled`,
-      "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
-      "metadata[shipsite_tier_id]": planId,
-      "metadata[user_id]": user.id,
-      "metadata[plan]": planId,
-      "line_items[0][quantity]": "1",
-      "line_items[0][price_data][currency]": "usd",
-      "line_items[0][price_data][unit_amount]": String(plan.amount),
-      "line_items[0][price_data][product_data][name]": plan.name,
+    const session = await waffoAction(env, "/v1/actions/checkout/create-session", {
+      productId: productFor(env, planId),
+      buyerEmail: user.email,
+      lockBuyerEmail: false,
+      successUrl: `${SITE(env)}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
+      cancelUrl: `${SITE(env)}/pricing/?checkout=cancelled`,
+      expiresInSeconds: 3600,
+      metadata: {
+        shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "",
+        shipsite_tier_id: planId,
+        shipsite_plan: planId,
+        user_id: user.id,
+        store_id: env.WAFFO_STORE_ID ?? "",
+      },
     });
-    return redirect(session.url);
+    const hosted = session?.url ?? session?.checkoutUrl ?? session?.hostedUrl ?? session?.paymentUrl;
+    if (!hosted || !/^https:/.test(hosted)) throw Object.assign(new Error("checkout_session_failed"), { status: 502 });
+    if (env.DB) {
+      await env.DB.prepare("INSERT INTO orders (id, stripe_session_id, user_id, plan, amount_usd, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)")
+        .bind(`ord_${randomToken(8)}`, session.sessionId ?? session.id ?? hosted, user.id, planId, plan.amount / 100, new Date().toISOString()).run();
+    }
+    return redirect(hosted, 302);
   },
 
   "pay/return": async (request, env, url) => {
     const sessionId = url.searchParams.get("session_id");
-    if (!paymentKey(env)) return json(503, { error: "payment_not_connected" });
+    if (!payConnected(env)) return wantsPage(request) ? redirect("/pricing/?checkout=unavailable") : json(503, { error: "payment_not_connected" });
     if (sessionId && env.DB) {
       const user = await currentUser(request, env);
       if (user) {
-        const session = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(sessionId)}`, { headers: { Authorization: `Bearer ${paymentKey(env)}` } }).then((r) => r.json());
-        if (session?.metadata?.user_id === user.id) await fulfill(env, `ret_${session.id}`, session);
+        // Read the provider's own record back with the same credentials before granting anything.
+        const order = await waffoOrder(env, sessionId);
+        if (order?.metadata?.user_id === user.id) await grantOrder(env, order);
       }
     }
     return wantsPage(request) ? redirect("/report/?status=paid") : json(200, { status: "paid" });
   },
 
   "pay/webhook": async (request, env, url) => {
-    const key = paymentKey(env);
-    if (!key) return json(503, { error: "payment_not_connected" });
     const raw = await request.text();
-    const header = request.headers.get("Stripe-Signature") ?? "";
+    const header = request.headers.get("X-Waffo-Signature") ?? "";
     const parts = Object.fromEntries(header.split(",").map((p) => p.trim().split("=")).filter((p) => p.length === 2));
-    const secret = env.PAYMENT_WEBHOOK_SECRET || key;
-    const signed = await hmacSha256(secret, `${parts.t}.${raw}`);
-    if (!parts.t || Math.abs(Date.now() / 1000 - Number(parts.t)) > 300 || !parts.v1 || (await hmacSha256(secret, `${parts.t}.${raw}`)) !== parts.v1) {
-      return json(400, { error: "invalid_signature" });
-    }
+    if (!(await waffoVerify(env, parts.t ?? "", parts.v1 ?? "", raw))) return json(400, { error: "invalid_signature" });
     if (!env.DB) return json(503, { error: "database_not_configured" });
     const event = JSON.parse(raw);
-    if (event.type === "checkout.session.completed") await fulfill(env, event.id, event.data?.object ?? {});
-    else if (event.type === "charge.refunded") await refund(env, event.id, event.data?.object ?? {});
+    const kind = event?.type ?? event?.event ?? "";
+    const order = event?.data?.order ?? event?.data?.object ?? event?.order ?? null;
+    if (/order\.paid|checkout\.completed|payment\.succeeded/i.test(kind) && order) await grantOrder(env, order);
+    else if (/refund/i.test(kind) && order) await refundOrder(env, order);
     return json(200, { received: true });
   },
 
@@ -287,17 +351,9 @@ const routes = {
     return json(200, { tier: remaining > 0 ? last?.plan ?? "free" : "free", reports_remaining: remaining });
   },
 
-  "pay/portal": async (request, env, url) => {
-    if (await overLimit(env, `portal:${clientIp(request)}`, 10, 60)) return json(429, { error: "rate_limited" });
-    if (!paymentKey(env)) return json(503, { error: "payment_not_connected" });
-    const user = await currentUser(request, env);
-    if (!user) return redirect(`/api/auth/google/start?next=${encodeURIComponent("/api/pay/portal")}`);
-    const order = env.DB ? await env.DB.prepare("SELECT stripe_session_id FROM orders WHERE user_id = ? ORDER BY created_at DESC LIMIT 1").bind(user.id).first() : null;
-    const session = await fetch(`https://api.stripe.com/v1/checkout/sessions/${encodeURIComponent(order?.stripe_session_id ?? "")}`, { headers: { Authorization: `Bearer ${paymentKey(env)}` } }).then((r) => r.json());
-    const customerId = session?.customer;
-    if (!customerId) return wantsPage(request) ? redirect("/report/?portal=unavailable") : json(404, { error: "no_customer" });
-    const portal = await stripe(env, "billing_portal/sessions", { customer: customerId, return_url: `${SITE(env)}/report/` });
-    return redirect(portal.url);
+  "pay/portal": async (request, env) => {
+    // The packs are one-time purchases, not subscriptions: there is no billing portal to open.
+    return wantsPage(request) ? redirect("/report/?portal=none") : json(404, { error: "no_subscription" });
   },
 
   "report/code": async (request, env, match) => {
@@ -399,22 +455,51 @@ const routes = {
   },
 };
 
-async function refund(env, eventId, charge) {
-  if (!env.DB) return;
+// Waffo signs its webhooks with its own RSA key pair (the SDK's embedded public keys, live and test).
+const WAFFO_WEBHOOK_PUBLIC_KEYS = [
+  "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAz+xApdTIb4ua+DgZKQ54iBsD82ybyhGCLRETONW4Jgbb3A8DUM1LqBk6r/CmTOCHqLalTQHNigvP3R5zkDNXiRJz6gA4MJ/+8K0+mnEE2RISQzN+Qu65TNd6svb+INm/kMaftY4uIXr6y6kchtTJdwnQhcKdAL2v7h7IFnkVelQsKxDdb2PqX8xX/qwd01iXvMcpCCaXovUwZsxH2QN5ZKBTseJivbhUeyJCco4fdUyxOMHe2ybCVhyvim2uxAl1nkvL5L8RCWMCAV55LLo09OhmLahz/DYNu13YLVP6dvIT09ZFBYU6Owj1NxdinTynlJCFS9VYwBgmftosSE1UdwIDAQAB",
+  "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAxnmRY6yMMA3lVqmAU6ZGb1sjL/+r/z6E+ZjkXaDAKiqOhk9rpazni0bNsGXwmftTPk9jy2wn+j6JHODD/WH/SCnSfvKkLIjy4Hk7BuCgB174C0ydan7J+KgXLkOwgCAxxB68t2tezldwo74ZpXgnF49opzMvQ9prEwIAWOE+kV9iK6gx/AckSMtHIHpUesoPDkldpmFHlB2qpf1vsFTZ5kD6DmGl+2GIVK01aChy2lk8pLv0yUMu18v44sLkO5M44TkGPJD9qG09wrvVG2wpOTVCn1n5pP8P+HRLcgzbUB3OlZVfdFurn6EZwtyL4ZD9kdkQ4EZE/9inKcp3c1h4xwIDAQAB",
+];
+/** Checks a Waffo webhook's X-Waffo-Signature (`t=…,v1=…`, RSA-SHA256 over "t.raw", v1 base64, ±45min). */
+async function waffoVerify(env, t, v1, raw) {
+  if (!t || !v1) return false;
+  const age = Date.now() - Number(t);
+  if (!Number.isFinite(age) || age > 45 * 60_000 || age < -60_000) return false;
+  let signature;
   try {
-    await env.DB.prepare("INSERT INTO webhook_events (id) VALUES (?)").bind(eventId).run();
+    signature = Uint8Array.from(atob(v1), (c) => c.charCodeAt(0));
+  } catch {
+    return false;
+  }
+  const signed = new TextEncoder().encode(`${t}.${raw}`);
+  for (const der of WAFFO_WEBHOOK_PUBLIC_KEYS) {
+    try {
+      const key = await crypto.subtle.importKey("spki", Uint8Array.from(atob(der), (c) => c.charCodeAt(0)), { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+      if (await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, signature, signed)) return true;
+    } catch {
+      /* try the other key */
+    }
+  }
+  return false;
+}
+
+/** Marks a refunded Waffo order refunded exactly once, keyed by the refund's own id. */
+async function refundOrder(env, order) {
+  const refundId = String(order?.refundId ?? order?.id ?? "");
+  if (!refundId || !env.DB) return;
+  try {
+    await env.DB.prepare("INSERT INTO webhook_events (id) VALUES (?)").bind(`waffo_refund_${refundId}`).run();
   } catch {
     return;
   }
-  const orderId = String(charge.metadata?.order_id ?? "");
-  await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE stripe_session_id = ?").bind(charge.metadata?.session_id ?? "").run();
+  await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE stripe_session_id = ?").bind(String(order?.id ?? "")).run();
 }
 
 function safeNext(next) {
   if (!next) return "/report/";
   try {
     const target = new URL(next, SITE(env));
-    if (target.origin !== SITE(env) || target.pathname.startsWith("/api")) return "/report/";
+    if (target.origin !== SITE(env) || (target.pathname.startsWith("/api") && !target.pathname.startsWith("/api/pay/checkout"))) return "/report/";
     return target.pathname + target.search;
   } catch {
     return "/report/";

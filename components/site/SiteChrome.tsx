@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Footer, Header } from "@/components/Layout";
+import { AccountArea } from "@/components/AccountArea";
 import { SiteEvents } from "@/components/SiteEvents";
 import type { SiteConfig } from "@/lib/site-config";
 import AnalyticsTags from "@/components/AnalyticsTags";
@@ -50,9 +51,12 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
       links={navLinks(nav.filter((l) => l.href !== "/pricing/"), pathname)}
       group={{ label: ui.chrome.faceTests, links: navLinks(faceTests, pathname) }}
       actions={
-        <Link href="/pricing/" className="at-header-cta" data-shipsite-nav-pricing>
-          {ui.chrome.pricing}
-        </Link>
+        <>
+          <AccountArea />
+          <Link href="/pricing/" className="at-header-cta" data-shipsite-nav-pricing>
+            {ui.chrome.pricing}
+          </Link>
+        </>
       }
     />
   );
