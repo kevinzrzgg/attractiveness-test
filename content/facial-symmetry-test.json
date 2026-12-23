@@ -56,7 +56,7 @@
     {
       "id": "score-meaning",
       "title": "What your symmetry score means",
-      "body": "The face symmetry score is one number for how small the left-right gaps in this photo are: the smaller the average gap, the higher the score, capped between 1 and 99. The marks tell you which pairs pulled it down, so always read a score together with its photo, never as a bare number. Treat the whole thing as an entertainment reading of one photograph — not a medical or cosmetic verdict.",
+      "body": "The face symmetry score is one number for how small the left-right gaps in this photo are: the smaller the average gap, the higher the score, capped between 1 and 99. The marks tell you which pairs pulled it down, so always read a score together with its photo, never as a bare number. Treat the whole thing as an entertainment reading of one photograph — not a medical or cosmetic verdict. Each mark is a named pair of face points, and the [face measurements guide](/face-measurements/) walks through where those points sit and what each measured distance compares.",
       "table": {
         "caption": "How to read the score with its marks",
         "columns": ["What you see", "What it means"],
