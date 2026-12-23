@@ -109,7 +109,7 @@
   "faq": [
     {
       "question": "In one sentence, what is an attractiveness test?",
-      "answer": "It is a tool that reads a front-facing photo of your face, finds the face landmarks, and returns a 0–100 score built from symmetry, proportion and golden-ratio subscores — an entertainment-only reading of geometry, not a medical or psychological assessment."
+      "answer": "A deterministic geometry reading — the same photo always returns the same score, because the number is computed from fixed landmark positions rather than judged, and a different photo of the same face can legitimately give a different number."
     },
     {
       "question": "Are attractiveness tests accurate?",
