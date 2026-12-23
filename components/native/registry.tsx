@@ -18,6 +18,7 @@ import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
 import ReportPage from "./ReportPage";
 import TermsPage from "./TermsPage";
+import WhatIsAnAttractivenessTestPage from "./WhatIsAnAttractivenessTestPage";
 
 // AUTO-COMPOSED by the per-route native authoring pass — entries are
 // merged per route from each accepted patch; hand edits are overwritten.
@@ -44,5 +45,6 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/refund/": RefundPage,
   "/report/": ReportPage,
   "/terms/": TermsPage,
+  "/what-is-an-attractiveness-test/": WhatIsAnAttractivenessTestPage,
 };
 

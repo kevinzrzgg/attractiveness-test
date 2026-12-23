@@ -1,0 +1,127 @@
+{
+  "title": "What Is an Attractiveness Test? Can You Trust the Score?",
+  "description": "An attractiveness test explained: what its symmetry, proportion and golden-ratio checks actually measure, what swings a photo score, and what no score can tell.",
+  "h1": "What Is an Attractiveness Test, and Can You Trust the Score?",
+  "heroText": "An attractiveness test is a tool that reads one front-facing photo of your face and returns a score from 0 to 100, built from three subscores: facial symmetry, facial proportions and the golden ratio. It measures geometry — the placement of your features in that one photo — and nothing else. On this site the test runs free, in your browser, with no sign-up, and the photo never leaves your device. The short version of the trust question: the score is a faithful reading of the geometry it measures, and it is for entertainment only — not a medical or psychological assessment. Answers and explanations are below; the free test itself lives on the homepage.",
+  "ctas": [
+    {
+      "label": "Take the free test",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what the score bands mean",
+      "href": "/attractiveness-scale/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-attractiveness-tests-work",
+      "title": "How an attractiveness test works",
+      "body": "Every claim a test makes starts with face landmarks. The tool finds the positions of your features in the photo — the corners of the eyes, the brows, the base and tip of the nose, the corners of the mouth, the chin and the hairline, among others. From those points it runs three geometric checks, turns each check into a subscore, and combines the subscores into one number from 0 to 100. That is the whole mechanism: no upload to a server, no human judge, no opinion about your style. If the landmarks cannot be placed reliably — the head is turned, hair covers a brow or an eye, the photo is too soft — the tool gives retake guidance and asks for another photo, rather than scoring a face it could not read.",
+      "items": [
+        {
+          "title": "From landmarks to subscores",
+          "body": "Symmetry compares paired points on the left of the face with their partners on the right, against a centre line. Proportions compare the vertical zones of the face against each other. The golden ratio compares the spacing between features against the classical proportion. Each comparison produces its own subscore, and each subscore is drawn on your photo so you can see what the number refers to."
+        },
+        {
+          "title": "From subscores to the single number",
+          "body": "The one 0–100 score is the three subscores brought together. Because it is a combination, a single number can never tell you which check moved it — that is what the subscore breakdown and the annotated photo are for. Read the drawings first and the number second; the number adds no claim the drawings did not show."
+        }
+      ]
+    },
+    {
+      "id": "symmetry-proportions-golden-ratio",
+      "title": "Symmetry, proportions and the golden ratio, in plain words",
+      "body": "The three checks sound technical and are not. Here is what each one actually looks at.",
+      "items": [
+        {
+          "title": "Symmetry: do the two halves match",
+          "body": "A centre line runs down the middle of your face, between the eyes and over the nose and lips. Points on one side are paired with points on the other — eye corners with eye corners, brows with brows, mouth corners with mouth corners. A pair is marked when the two points sit at different heights or sit different distances from the centre line. No face scores perfectly here; the check measures how close the pairs come."
+        },
+        {
+          "title": "Proportions: the facial thirds",
+          "body": "The proportions check reads the face in three horizontal zones from the hairline to the chin. The upper third runs from hairline to brows, the middle third from brows to the base of the nose, and the lower third from the base of the nose to the chin. In the classical proportion the three zones are roughly equal in height. The check places the zone boundaries on your photo so you can see which zone is tall, which is short, and where each boundary actually lands."
+        },
+        {
+          "title": "The golden ratio: the spacing between features",
+          "body": "The golden ratio is a proportion that recurs in classical ideas of pleasing form, roughly 1 to 1.618. Applied to a face, it is a way of comparing the spacing between features — the gaps the check marks between your eyes, nose and mouth. The tool draws those spacing marks on the photo, so you can follow from gap to gap and see what was compared without doing any arithmetic."
+        }
+      ]
+    },
+    {
+      "id": "how-accurate-can-a-photo-score-be",
+      "title": "How accurate can a score from one photo be?",
+      "body": "Honest answer: the score is accurate to the geometry of the photo you gave it, and that geometry moves with the photo. The tool measures what is in the frame. Light changes how shadows fall and where edges appear to sit; a low or high camera angle changes the apparent proportions of the zones; a head tilt or a turned chin shifts the landmarks the whole score is built from; a smile moves the mouth corners and the lower third; filters can reshape or smooth the very points the tool reads. None of these is cheating or error — they are different inputs. The same face, photographed twice under different conditions, can fairly return two different scores. So can you trust the score? Trust it as a reading of the photo you supplied, take the subscore drawings with it, and treat any single number as one sample, not a verdict. If a result looks wrong for the photo you gave, that is usually the photo.",
+      "items": [
+        {
+          "title": "One photo, one sample",
+          "body": "A single score is one measurement of one image. If the result matters to you at all, take it from more than one photo taken under good conditions and compare the subscores, not just the headline number."
+        },
+        {
+          "title": "Hard photos get guidance, not scores",
+          "body": "When the landmarks cannot be placed reliably, the tool asks for a retake instead of returning a number it cannot stand behind. Treat that guidance as part of the accuracy story: the tool would rather give you nothing than a number built on misplaced points."
+        }
+      ]
+    },
+    {
+      "id": "what-a-score-cannot-tell-you",
+      "title": "What a score cannot tell you",
+      "body": "The test reads geometry only. It does not see your skin, your hair, your teeth, your grooming, or how you come across when you speak and smile in person. It does not know your expression from any other moment, and it cannot read personality, character or worth. The result pages on this site carry that framing plainly: the score is for entertainment only, and it is not a medical or psychological assessment. The checks are measured geometry — a marked symmetry pair, a short facial third, a spacing comparison — and nothing more. Even the details people debate in online face-rating communities stay measurements here: canthal tilt, for instance, appears only as the measured angle of the eye corners in the geometry, never as a clinical claim about what it means. A score cannot tell you to change anything, and it is not advice of any kind — cosmetic, surgical or otherwise."
+    },
+    {
+      "id": "getting-a-fair-reading",
+      "title": "Getting a fair reading from one photo",
+      "body": "Since the score is only as fair as the photo, give it a fair photo. These are the same conditions the photo tips on the homepage ask for, and each one removes a known swing.",
+      "items": [
+        {
+          "title": "Face the lens straight",
+          "body": "Look directly at the camera with your head level. A straight-on pose keeps the centre line where it belongs and gives the symmetry pairs a fair comparison."
+        },
+        {
+          "title": "Hold the camera at eye level",
+          "body": "A camera held above or below your eyes changes the apparent height of the facial thirds. Eye level is the neutral angle the proportions check assumes."
+        },
+        {
+          "title": "Use soft, even light",
+          "body": "Soft, even light from the front keeps shadows from shifting the edges the landmarks are found on. Avoid hard side light, overhead lamps and dim rooms."
+        },
+        {
+          "title": "Turn filters off",
+          "body": "Filters can move or smooth the very points the tool measures. Take the photo unfiltered so the landmarks land where your features actually are."
+        },
+        {
+          "title": "Show the whole face",
+          "body": "Keep hair, hands and anything else clear of your eyes, brows and mouth, with the whole face from hairline to chin in frame. Covered or cropped features are the most common reason a photo gets retake guidance."
+        },
+        {
+          "title": "A worked example, start to finish",
+          "body": "Say you take a photo at eye level, facing the lens, under soft room light, filters off, hair tucked back. You drop it into the free test on the homepage. The tool finds the landmarks, draws the centre line and the paired points, places the three zone boundaries and marks the golden-ratio spacing. The result comes back as a 0–100 score with three subscores and an annotated photo. Suppose the symmetry drawing marks one brow pair, the proportions drawing shows the middle third sitting slightly tall, and the spacing marks sit close to the classical gaps. Your reading is exactly that: one uneven brow pair in this photo, a tall middle zone in this photo, spacing that lands near the classical proportion in this photo. Then you check the conditions — and notice the shot was taken just after waking, with one brow raised. That is the input-to-output loop working as designed: a clear photo in, a clear reading out, and a photo condition to explain the difference before you draw any conclusion."
+        }
+      ]
+    },
+    {
+      "id": "straight-answers-to-common-questions",
+      "title": "Straight answers to common questions",
+      "body": "The questions below are the ones this page has not already answered in full. For what the 0–100 bands themselves mean, read the [attractiveness scale](/attractiveness-scale/); for everything the result report includes, see the [face attractiveness score](/face-attractiveness-score/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "In one sentence, what is an attractiveness test?",
+      "answer": "It is a tool that reads a front-facing photo of your face, finds the face landmarks, and returns a 0–100 score built from symmetry, proportion and golden-ratio subscores — an entertainment-only reading of geometry, not a medical or psychological assessment."
+    },
+    {
+      "question": "Are attractiveness tests accurate?",
+      "answer": "Accurate to the photo you give them, yes — the checks faithfully measure the geometry in the frame. But light, camera angle, head tilt, expression and filters all change that geometry, so one score from one photo is one sample, not a fixed verdict on a face. The honest use is to read the subscore drawings, take a fair photo under the conditions above, and compare results across photos rather than trust any single number."
+    },
+    {
+      "question": "Do attractiveness tests work if I wear makeup or have facial hair?",
+      "answer": "The score reads face landmarks, not styling, so it responds to the position of your features rather than to makeup or hair. What does matter is that the landmarks can be placed: keep the whole face visible, hair clear of the eyes and brows, and filters off."
+    },
+    {
+      "question": "Where can I see what the score bands mean and what the report includes?",
+      "answer": "The attractiveness scale page walks through what the 0–100 bands mean and how the subscores combine, and the face attractiveness score page shows what the result report contains, subscore by subscore."
+    }
+  ]
+}

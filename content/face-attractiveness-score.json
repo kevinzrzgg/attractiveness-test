@@ -18,7 +18,7 @@
       "items": [
         {
           "title": "One photo, one reading",
-          "body": "The input is one front-facing picture. The output is one overall figure plus three drawings on that picture: left-right pairs, stacked zones, and gaps between features. If the marks do not match what you expected, question the photo, not a hidden formula."
+          "body": "The input is one front-facing picture. The output is one overall figure plus three drawings on that picture: left-right pairs, stacked zones, and gaps between features. If the marks do not match what you expected, question the photo, not a hidden formula. What the test does measure, and what moves the number between photos, is explained in [what an attractiveness test is](/what-is-an-attractiveness-test/)."
         },
         {
           "title": "Geometry, not styling",
