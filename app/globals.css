@@ -219,6 +219,9 @@ a.ss-primary, .at-card a.ss-primary { display: inline-flex; text-decoration: non
 /* Uniform section rhythm: every same-level section pair spaces from the one
    section token, so the room between sections never halves (post-launch fix). */
 .ss-section:not(.ss-band) + .ss-section:not(.ss-band) { padding-block-start: var(--ss-section); }
+/* A figure standing directly between two sections spaces from the same token, so
+   the room above it never halves (post-launch fix); its own margin gives way. */
+.ss-section:not(.ss-band) + figure.at-score-fig { padding-block-start: var(--ss-section); margin-top: 0; }
 
 .at-brand .brand-logo { display: block; width: 28px; height: 28px; }
 .at-footer-legal { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 20px; }
@@ -232,6 +235,8 @@ a.ss-primary, .at-card a.ss-primary { display: inline-flex; text-decoration: non
 /* Four short points read in two columns on a desk screen: each column keeps its measure. */
 @media (min-width: 1024px) {
   .at-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; gap: var(--space-m) var(--space-l); }
+  /* An odd-numbered steps list gives its last point the full row instead of orphaning it under two half-width points. */
+  .at-steps > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (min-width: 1024px) { .at-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-l); align-items: start; } }
 :is(main, .ss-tool) .ss-primary { border-radius: var(--radius-control); }
