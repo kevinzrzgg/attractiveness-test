@@ -184,6 +184,13 @@ table.at-table { width: 100%; border-collapse: collapse; font-variant-numeric: t
 .at-table caption { text-align: left; padding: 12px 14px 4px; font-weight: 600; }
 .at-doc-head { padding-top: var(--space-xl, 40px); }
 .at-score-fig { max-width: 28rem; margin: 8px 0 20px; color: var(--ink); }
+/* A drawn figure is too short to sit alone in the 20rem aside column beside a
+   tall prose column: it spans the full row instead (suggested "span the
+   columns"), so no empty column is left under it. Scoped to asides that hold
+   one of these figures; every other data-aside layout keeps the frame's
+   20rem side column. */
+.ss-body[data-aside] > aside:has(.at-score-fig) { flex-basis: 100%; flex-grow: 0; }
+.ss-body[data-aside] > aside:has(.at-score-fig) .at-score-fig { margin-inline: auto; }
 .at-score-fig svg { width: 100%; height: auto; display: block; }
 .at-score-fig figcaption { margin-top: 6px; font-size: 0.9rem; color: var(--muted, #5c6b6a); }
 .at-measure { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0 8px; max-width: 48rem; }
