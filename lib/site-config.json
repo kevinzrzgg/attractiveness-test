@@ -340,6 +340,17 @@
       "navLabel": "Face Measurements",
       "lastModified": "2026-12-22",
       "canonical": "/face-measurements/"
+    },
+    {
+      "path": "/what-is-an-attractiveness-test/",
+      "contentKey": "what-is-an-attractiveness-test",
+      "role": "guide",
+      "title": "What Is an Attractiveness Test? Can You Trust the Score?",
+      "description": "An attractiveness test explained: what its symmetry, proportion and golden-ratio checks actually measure, what swings a photo score, and what no score can tell.",
+      "index": true,
+      "navLabel": "How It Works",
+      "lastModified": "2026-12-23",
+      "canonical": "/what-is-an-attractiveness-test/"
     }
   ],
   "nav": [
@@ -1438,6 +1449,10 @@
         {
           "label": "Face Measurements",
           "href": "/face-measurements/"
+        },
+        {
+          "label": "How It Works",
+          "href": "/what-is-an-attractiveness-test/"
         }
       ]
     },

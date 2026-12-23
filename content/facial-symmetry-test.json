@@ -70,7 +70,7 @@
     {
       "id": "normal-unevenness",
       "title": "How much unevenness is normal",
-      "body": "What the number can tell you is bounded by what it measures: an average of mirrored-pair gaps in units of face width, taken from this photo under this light. Unevenness reaches the score only when it is wide enough to move the landmarks it is measured from. What is worth acting on is a big jump between two photos of the same face — that is almost always the photo, not the face."
+      "body": "What the number can tell you is bounded by what it measures: an average of mirrored-pair gaps in units of face width, taken from this photo under this light. Unevenness reaches the score only when it is wide enough to move the landmarks it is measured from. What is worth acting on is a big jump between two photos of the same face — that is almost always the photo, not the face. Whether a score like this one can be trusted is the subject of [what an attractiveness test is](/what-is-an-attractiveness-test/)."
     },
     {
       "id": "photo-poses",

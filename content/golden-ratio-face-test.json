@@ -79,7 +79,7 @@
     {
       "id": "subscore-built",
       "title": "How the golden ratio subscore is built",
-      "body": "Each comparison produces one deviation: how far the measured ratio sits from its target, scaled so that a miss of about forty percent counts fully and a small miss counts barely. The four deviations are averaged into a ratio reading, which makes up about four fifths of the golden ratio subscore; the evenness of your vertical thirds supplies the remaining fifth. The result is a golden ratio face score between 1 and 99 for this photo, one of the three readings in the full face rating on the [home page](/).",
+      "body": "Each comparison produces one deviation: how far the measured ratio sits from its target, scaled so that a miss of about forty percent counts fully and a small miss counts barely. The four deviations are averaged into a ratio reading, which makes up about four fifths of the golden ratio subscore; the evenness of your vertical thirds supplies the remaining fifth. The result is a golden ratio face score between 1 and 99 for this photo, one of the three readings in the full face rating on the [home page](/). What the checks behind these deviations measure, and how much trust a photo score deserves, is the subject of [what an attractiveness test is](/what-is-an-attractiveness-test/).",
       "table": {
         "caption": "What feeds the golden ratio subscore",
         "columns": ["Part of the subscore", "Share"],
