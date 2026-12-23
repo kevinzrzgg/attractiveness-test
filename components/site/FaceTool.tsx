@@ -113,6 +113,9 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
   const [m, setM] = useState<FaceMeasure | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [over, setOver] = useState(false);
+  // True while the result on screen came from the sample photo: sample runs
+  // and their exports are marked so they stay out of customer totals.
+  const [isSample, setIsSample] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const idlePreload = useRef(false);
   // The current blob URL, revoked when the visitor picks another photo or clears it.
@@ -188,6 +191,7 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
     objectUrl.current = url;
     analyseUrl.current = url;
     downscaleJob.current = downscaleForAnalysis(url);
+    setIsSample(false);
     setSrc(url);
     setPhase("idle");
     setM(null);
@@ -203,6 +207,7 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
     downscaleJob.current = null;
     setSrc(null);
     setPhase("idle");
+    setIsSample(false);
     setM(null);
     setPoints(null);
     setError(null);
@@ -221,6 +226,7 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
   }
 
   async function useSample() {
+    setIsSample(true);
     setStage(ui.sampleLoading);
     setPhase("working");
     setProgress(5);
@@ -297,7 +303,7 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
             >
               {phase === "success" ? ui.tryAnother : phase === "guidance" ? ui.chooseAnother : src ? ui.start : ui.startNotReady}
             </PrimaryAction>
-            <button type="button" className="at-sample" data-sample-photo onClick={() => void useSample()} disabled={phase === "working"}>
+            <button type="button" className="at-sample" data-sample-photo data-shipsite-sample onClick={() => void useSample()} disabled={phase === "working"}>
               {phase === "working" && !src ? ui.sampleLoading : ui.sample}
             </button>
           </div>
@@ -352,7 +358,7 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
                   href={src ?? undefined}
                   download={`attractiveness-test-${Math.round(main)}.jpg`}
                   data-shipsite-export="jpg"
-                  onClick={() => track("export", { format: "jpg", via: "download" })}
+                  onClick={() => track("export", isSample ? { format: "jpg", via: "download", sample: "1" } : { format: "jpg", via: "download" })}
                 >
                   {ui.downloadPhoto}
                 </a>
