@@ -53,7 +53,7 @@
         },
         {
           "title": "Subscores become the 0–100 rating",
-          "body": "The symmetry and proportion subscores combine into the single 0–100 rating the test is known for. The rating is the same number across the site's pages, and the [face attractiveness score guide](/face-attractiveness-score/) explains how to read that rating once you have it. If a photo is too turned, tilted or covered for the points to be placed reliably, the tool gives retake guidance instead of a score — you are asked for a photo the landmarks can be found on, not handed a number the geometry cannot support."
+          "body": "The symmetry and proportion subscores combine into the single 0–100 rating the test is known for. The rating is the same number across the site's pages, and the [face attractiveness score](/face-attractiveness-score/) page explains how to read that rating once you have it. If a photo is too turned, tilted or covered for the points to be placed reliably, the tool gives retake guidance instead of a score — you are asked for a photo the landmarks can be found on, not handed a number the geometry cannot support."
         }
       ]
     },
@@ -109,7 +109,7 @@
     {
       "id": "measure-your-own-photo",
       "title": "Measure your own photo",
-      "body": "The test is free, needs no account, and runs entirely in your browser on this site's [home page](/), where the tool lives. Choose a photo or take one with the camera, and the four measurements are drawn on your face in the result. For what the rating means once you have it, read the [face attractiveness score guide](/face-attractiveness-score/); if you want the spacing between features judged as a ratio rather than the four measurements here, the [golden ratio face test](/golden-ratio-face-test/) runs that as its own check."
+      "body": "The test is free, needs no account, and runs entirely in your browser on this site's [home page](/), where the tool lives. Choose a photo or take one with the camera, and the four measurements are drawn on your face in the result. For what the rating means once you have it, read the [face attractiveness score](/face-attractiveness-score/) page; if you want the spacing between features judged as a ratio rather than the four measurements here, the [golden ratio face test](/golden-ratio-face-test/) runs that as its own check."
     }
   ],
   "faq": [

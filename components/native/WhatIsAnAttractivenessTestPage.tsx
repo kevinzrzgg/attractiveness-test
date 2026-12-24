@@ -117,10 +117,22 @@ export default function Page({ content, config }: { content: PageContent; config
         content={content}
         updated={{ iso: "2026-12-23", label: "23 December 2026" }}
         asides={{
-          "how-attractiveness-tests-work": <PipelineDiagram />,
-          "how-accurate-can-a-photo-score-be": <SwingsDiagram />,
+          "how-the-test-reads-geometry": <PipelineDiagram />,
+          "what-changes-the-score": <SwingsDiagram />,
         }}
+        faqTitle="Questions this page answers"
+        beforeFaq={primary ? (
+          <Closing
+            id="take-the-free-test"
+            title="Try the free test"
+            line="One front-facing photo in your browser: a 0–100 score with symmetry, proportions and golden-ratio subscores, the photo never uploaded."
+            action={<a className="ss-primary" href={primary.href}>{primary.label}</a>}
+          />
+        ) : null}
       >
+        <p>
+          <a className="ss-primary" href={primary.href}>{primary.label}</a>
+        </p>
         {rest.length ? (
           <p>
             {rest.map((c) => (
@@ -134,9 +146,6 @@ export default function Page({ content, config }: { content: PageContent; config
         <a href="/face-attractiveness-score/">what the result report includes</a> ·{" "}
         <a href="/facial-symmetry-test/">run the symmetry check on your own photo</a>
       </p>
-      {primary ? (
-        <Closing id="take-the-free-test" title={primary.label} action={<a className="ss-primary" href={primary.href}>{primary.label}</a>} />
-      ) : null}
     </PageShell>
   );
 }
