@@ -16,8 +16,8 @@
   ],
   "sections": [
     {
-      "id": "how-attractiveness-tests-work",
-      "title": "How an attractiveness test works",
+      "id": "how-the-test-reads-geometry",
+      "title": "How the test reads geometry from one photo",
       "body": "Every claim a test makes starts with face landmarks. The tool finds the positions of your features in the photo — the corners of the eyes, the brows, the base and tip of the nose, the corners of the mouth, the chin and the hairline, among others. From those points it runs three geometric checks, turns each check into a subscore, and combines the subscores into one number from 0 to 100. That is the whole mechanism: no upload to a server, no human judge, no opinion about your style. If the landmarks cannot be placed reliably — the head is turned, hair covers a brow or an eye, the photo is too soft — the tool gives retake guidance and asks for another photo, rather than scoring a face it could not read.",
       "items": [
         {
@@ -27,13 +27,17 @@
         {
           "title": "From subscores to the single number",
           "body": "The one 0–100 score is the three subscores brought together. Because it is a combination, a single number can never tell you which check moved it — that is what the subscore breakdown and the annotated photo are for. Read the drawings first and the number second; the number adds no claim the drawings did not show."
+        },
+        {
+          "title": "A worked example, input to checked output",
+          "body": "Say you take a photo at eye level, facing the lens, under soft room light, filters off, hair tucked back, and drop it into the free test on the homepage — nothing is uploaded; the landmarks are found in your browser. The tool finds the landmarks, draws the centre line and the paired points, places the three zone boundaries and marks the golden-ratio spacing. The checked output is a 0–100 score with three subscores — symmetry, proportions, golden ratio — and an annotated photo. Suppose the symmetry drawing marks one brow pair, the proportions drawing shows the middle third sitting slightly tall, and the spacing marks sit close to the classical gaps. Your reading is exactly that: one uneven brow pair in this photo, a tall middle zone in this photo, spacing near the classical proportion in this photo. Checking the conditions, you notice the shot was taken just after waking, with one brow raised — a photo condition explaining the difference before any conclusion about the face."
         }
       ]
     },
     {
       "id": "symmetry-proportions-golden-ratio",
-      "title": "Symmetry, proportions and the golden ratio, in plain words",
-      "body": "The three checks sound technical and are not. Here is what each one actually looks at.",
+      "title": "The three checks: symmetry, proportions, golden ratio",
+      "body": "The three checks sound technical and are not: each one looks at a different family of measurements, and all three read the same landmark set the tool placed on your photo. That is why the result shows them separately — a visitor can see which check is driving the number instead of guessing from the total.",
       "items": [
         {
           "title": "Symmetry: do the two halves match",
@@ -50,9 +54,9 @@
       ]
     },
     {
-      "id": "how-accurate-can-a-photo-score-be",
-      "title": "How accurate can a score from one photo be?",
-      "body": "Honest answer: the score is accurate to the geometry of the photo you gave it, and that geometry moves with the photo. The tool measures what is in the frame. Light changes how shadows fall and where edges appear to sit; a low or high camera angle changes the apparent proportions of the zones; a head tilt or a turned chin shifts the landmarks the whole score is built from; a smile moves the mouth corners and the lower third; filters can reshape or smooth the very points the tool reads. None of these is cheating or error — they are different inputs. The same face, photographed twice under different conditions, can fairly return two different scores. So can you trust the score? Trust it as a reading of the photo you supplied, take the subscore drawings with it, and treat any single number as one sample, not a verdict. If a result looks wrong for the photo you gave, that is usually the photo.",
+      "id": "can-a-number-be-trusted",
+      "title": "Can a number from one photo be trusted?",
+      "body": "Trust the score as a faithful reading of the geometry in the frame you supplied — and as that, nothing wider. The number is computed from fixed landmark positions rather than judged, so it is stable: the same photo always returns the same score, and no human opinion enters at any point. What one photo cannot settle is a face's score once and for all, because the geometry it measures moves with the photo; the next section lists exactly what moves it. The scope is stated plainly on every result page: the reading is for entertainment only, not a medical or psychological assessment, and it carries no advice of any kind. And a test that declines to score when it cannot read a photo — asking for a retake instead of returning a number built on misplaced points — is one whose numbers you can take at their word when it does return one.",
       "items": [
         {
           "title": "One photo, one sample",
@@ -60,18 +64,50 @@
         },
         {
           "title": "Hard photos get guidance, not scores",
-          "body": "When the landmarks cannot be placed reliably, the tool asks for a retake instead of returning a number it cannot stand behind. Treat that guidance as part of the accuracy story: the tool would rather give you nothing than a number built on misplaced points."
+          "body": "When the landmarks cannot be placed reliably, the tool asks for a retake instead of returning a number it cannot stand behind. Treat that guidance as part of the trust story: you only ever see a score the tool could actually read."
         }
       ]
     },
     {
-      "id": "what-a-score-cannot-tell-you",
-      "title": "What a score cannot tell you",
-      "body": "The test reads geometry only. It does not see your skin, your hair, your teeth, your grooming, or how you come across when you speak and smile in person. It does not know your expression from any other moment, and it cannot read personality, character or worth. The result pages on this site carry that framing plainly: the score is for entertainment only, and it is not a medical or psychological assessment. The checks are measured geometry — a marked symmetry pair, a short facial third, a spacing comparison — and nothing more. Even the details people debate in online face-rating communities stay measurements here: canthal tilt, for instance, appears only as the measured angle of the eye corners in the geometry, never as a clinical claim about what it means. A score cannot tell you to change anything, and it is not advice of any kind — cosmetic, surgical or otherwise."
+      "id": "what-changes-the-score",
+      "title": "What changes the score between two photos of the same face",
+      "body": "The test measures the photo, so two photos of the same face return two scores whenever the geometry differs between them. The usual swings, none of which is cheating or error — they are different inputs:",
+      "table": {
+        "caption": "What moves between two photos of the same face",
+        "columns": ["Change in the photo", "What moves in the geometry", "Which check it hits"],
+        "rows": [
+          { "cells": ["Light", "Shadows fall differently and edges appear to sit elsewhere, so the landmarks land in new places", "Symmetry and proportions"] },
+          { "cells": ["Camera angle", "A low or high angle changes the apparent height of the facial thirds", "Proportions"] },
+          { "cells": ["Head tilt or a turned chin", "The centre line and the paired points shift — the base the whole score is built from", "All three, symmetry most of all"] },
+          { "cells": ["Expression", "A smile moves the mouth corners and shortens the lower third", "Proportions and symmetry"] },
+          { "cells": ["Filters", "Reshaping and smoothing displace or soften the very points the tool reads", "All three"] }
+        ]
+      },
+      "items": [
+        {
+          "title": "Different photo, fair difference",
+          "body": "The same face, photographed twice under different conditions, can fairly return two different scores. If a result looks wrong for the photo you gave, that is usually the photo."
+        },
+        {
+          "title": "Retake, then compare the subscores",
+          "body": "The useful habit when two photos disagree: take a third under the fair conditions in the last section and compare subscores, not headline numbers. If the symmetry subscore moves whenever your head was slightly turned, the geometry moved with the photo — which tells you the reading was honest about its input, not that the face changed."
+        }
+      ]
     },
     {
-      "id": "getting-a-fair-reading",
-      "title": "Getting a fair reading from one photo",
+      "id": "what-the-test-never-rates",
+      "title": "What the test never rates",
+      "body": "The test reads geometry only. It does not see your skin, your hair, your teeth, your grooming, or how you come across when you speak and smile in person. It does not know your expression from any other moment, and it cannot read personality, character or worth. The result pages on this site carry that framing plainly: the score is for entertainment only, and it is not a medical or psychological assessment. The checks are measured geometry — a marked symmetry pair, a short facial third, a spacing comparison — and nothing more. Even the details people debate in online face-rating communities stay measurements here: canthal tilt, for instance, appears only as the measured angle of the eye corners in the geometry, never as a clinical claim about what it means. A score cannot tell you to change anything, and it is not advice of any kind — cosmetic, surgical or otherwise.",
+      "items": [
+        {
+          "title": "Not a ranking against other people",
+          "body": "The score is not a contest against other users. No database of other visitors' faces is consulted — their photos never reach a server in the first place — and the number comes from how your photo's geometry compares with classical proportional criteria, not from how it compares with anyone else's."
+        }
+      ]
+    },
+    {
+      "id": "how-to-take-the-photo",
+      "title": "How to take the photo it can read",
       "body": "Since the score is only as fair as the photo, give it a fair photo. These are the same conditions the photo tips on the homepage ask for, and each one removes a known swing.",
       "items": [
         {
@@ -95,15 +131,10 @@
           "body": "Keep hair, hands and anything else clear of your eyes, brows and mouth, with the whole face from hairline to chin in frame. Covered or cropped features are the most common reason a photo gets retake guidance."
         },
         {
-          "title": "A worked example, start to finish",
-          "body": "Say you take a photo at eye level, facing the lens, under soft room light, filters off, hair tucked back. You drop it into the free test on the homepage. The tool finds the landmarks, draws the centre line and the paired points, places the three zone boundaries and marks the golden-ratio spacing. The result comes back as a 0–100 score with three subscores and an annotated photo. Suppose the symmetry drawing marks one brow pair, the proportions drawing shows the middle third sitting slightly tall, and the spacing marks sit close to the classical gaps. Your reading is exactly that: one uneven brow pair in this photo, a tall middle zone in this photo, spacing that lands near the classical proportion in this photo. Then you check the conditions — and notice the shot was taken just after waking, with one brow raised. That is the input-to-output loop working as designed: a clear photo in, a clear reading out, and a photo condition to explain the difference before you draw any conclusion."
+          "title": "Shoot from a little way back",
+          "body": "A camera held very close to the face — a phone at selfie distance — stretches whatever sits nearest the lens and flattens what sits behind it, so the measured proportions are not the face's own. Hold the camera at arm's length or use the rear camera, and the zones arrive at the check undistorted."
         }
       ]
-    },
-    {
-      "id": "straight-answers-to-common-questions",
-      "title": "Straight answers to common questions",
-      "body": "The questions below are the ones this page has not already answered in full. For what the 0–100 bands themselves mean, read the [attractiveness scale](/attractiveness-scale/); for everything the result report includes, see the [face attractiveness score](/face-attractiveness-score/)."
     }
   ],
   "faq": [
@@ -121,7 +152,7 @@
     },
     {
       "question": "Where can I see what the score bands mean and what the report includes?",
-      "answer": "The attractiveness scale page walks through what the 0–100 bands mean and how the subscores combine, and the face attractiveness score page shows what the result report contains, subscore by subscore."
+      "answer": "The [attractiveness scale](/attractiveness-scale/) page walks through what the 0–100 bands mean and how the subscores combine, and the [face attractiveness score](/face-attractiveness-score/) page shows what the result report contains, subscore by subscore."
     }
   ]
 }
