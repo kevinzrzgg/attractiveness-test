@@ -1,45 +1,35 @@
 {
   "title": "Attractiveness Test Pricing: Face Analysis Report Plans",
-  "description": "See what a face analysis report costs on Attractiveness Test. One-time plans, no subscription, and exactly how many reports each one includes.",
+  "description": "The face analysis score on Attractiveness Test is free today. The written report plans are coming soon: see what each will include. Nothing is purchasable yet.",
   "h1": "Face Analysis Report Pricing",
-  "heroText": "The score on your photo is free. These plans are for people who want the full written face analysis report of their photo, kept to read again or share. The cards below show what each plan includes.",
+  "heroText": "The score on your photo is free today, with no account and no limit. The written face analysis report plans are coming soon: the cards below show what each will include, and none of them is purchasable yet.",
   "ctas": [
     {
       "label": "Score my face free first",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Get the Deep Report",
-      "href": "#plans",
-      "primary": false
-    },
-    {
-      "label": "Get 3 Reports",
-      "href": "#plans",
-      "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
-      "title": "Choose your plan",
-      "body": "Both plans are a single payment with no subscription, and each report analyses one photo.",
+      "title": "Free today; paid reports coming soon",
+      "body": "The score is free today and needs no account. The two paid plans below are not open yet, so nothing can be bought on this site today. When they open, they will be one-time payments with no subscription, and each report will analyse one photo.",
       "items": [
         {
           "title": "Deep Report",
-          "body": "For a first close look at one photo. Button: Get the Deep Report."
+          "body": "For a first close look at one photo. Coming soon — not purchasable yet."
         },
         {
           "title": "3 Reports",
-          "body": "For comparing several photos, such as different poses or profile pictures. Button: Get 3 Reports."
+          "body": "For comparing several photos, such as different poses or profile pictures. Coming soon — not purchasable yet."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "The two plans buy the same kind of report. Only the count and the price per report differ.",
+      "body": "The two plans cover the same kind of report, and both are coming soon, so no price is listed yet. When they open, only the count of reports will differ.",
       "table": {
         "caption": "Plan differences",
         "columns": [
@@ -51,8 +41,8 @@
           {
             "cells": [
               "Price",
-              "$7.99",
-              "$12.99"
+              "Coming soon",
+              "Coming soon"
             ],
             "status": "working",
             "recordKey": "price",
@@ -81,8 +71,8 @@
           {
             "cells": [
               "Price per report",
-              "$7.99",
-              "Included in the one $12.99 payment"
+              "Coming soon",
+              "Coming soon"
             ],
             "status": "working",
             "recordKey": "per-report",
@@ -101,7 +91,7 @@
   "faq": [
     {
       "question": "Is this a subscription?",
-      "answer": "No. Both plans are a single payment. You are charged once when you check out and nothing is charged again afterwards, so there is nothing to cancel."
+      "answer": "No. Paid reports are not open yet. When they open, both plans will be a single payment: you are charged once at checkout and nothing is charged again afterwards, so there is nothing to cancel."
     },
     {
       "question": "What is a report?",
@@ -113,7 +103,7 @@
     },
     {
       "question": "Do I need an account?",
-      "answer": "No account is needed to use the free tool on the home page. Checkout takes your payment details once and your report is delivered from there, so there is no recurring plan to manage."
+      "answer": "No account is needed to use the free tool on the home page. Paid reports are not open yet; when they open, checkout will take your payment details once and your report will be delivered from there, with no recurring plan to manage."
     }
   ],
   "schema": {

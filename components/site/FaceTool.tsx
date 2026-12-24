@@ -367,13 +367,16 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
                 <p>{ui.pricing.paidNote}</p>
                 <p>
                   <a
-                    className="ss-plan-cta"
-                    href="/api/pay/checkout?plan=deep-report"
+                    className="at-soon"
+                    aria-disabled="true"
                     data-shipsite-checkout
                     data-product="deep-report"
-                    data-shipsite-cta="paid"
                     data-tier="deep-report"
-                  >{ui.pricing.entryOffer}</a>
+                    data-shipsite-cta="paid"
+                    title={ui.pricing.comingSoon}
+                  >
+                    {ui.pricing.entryOffer}
+                  </a>
                 </p>
               </div>
             </div>

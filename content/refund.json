@@ -2,7 +2,7 @@
   "title": "Attractiveness Test Refund Policy",
   "description": "How refunds work for the paid face analysis reports on Attractiveness Test: what is refundable, what is not, and what to send when you ask.",
   "h1": "Refund Policy",
-  "heroText": "The free tool costs nothing and needs no refund. This page covers the paid reports you can order after a test, when you want a fuller report of the analysis than the free overlay gives. Every report is a one-time purchase: nothing renews and nothing is charged again.",
+  "heroText": "The free tool costs nothing and needs no refund. This page covers the paid reports, which are coming soon and cannot be ordered yet; it sets out how refunds will work when they open. Every report will be a one-time purchase: nothing renews and nothing is charged again.",
   "ctas": [
     {
       "label": "See report prices",
@@ -13,31 +13,31 @@
   "sections": [
     {
       "id": "what-you-can-buy",
-      "title": "What you can buy",
-      "body": "Two one-time options exist, and neither is a subscription. Prices and what each includes are listed on the [pricing page](/pricing/).",
+      "title": "The two paid plans",
+      "body": "Two one-time options are planned, and neither is a subscription. Both are coming soon and not purchasable yet; prices and what each includes are listed on the [pricing page](/pricing/).",
       "items": [
         {
           "title": "Deep Report",
-          "body": "$7.99 once. One report."
+          "body": "One report. Coming soon — not purchasable yet."
         },
         {
           "title": "3 Reports",
-          "body": "$12.99 once. Three reports."
+          "body": "Three reports. Coming soon — not purchasable yet."
         }
       ]
     },
     {
       "id": "when-we-refund",
       "title": "When we refund",
-      "body": "A report is a digital file, so the question is whether you received what you paid for. We refund in full when you did not.",
+      "body": "A report is delivered as a page on this site, so the question is whether you received what you paid for. We refund in full when you did not.",
       "items": [
         {
           "title": "Nothing arrived",
-          "body": "You were charged and no report reached you, or the link you received opens nothing."
+          "body": "You were charged and no report reached you, or the page your report lives on opens nothing."
         },
         {
           "title": "Report would not open",
-          "body": "The file is damaged or cannot be opened on a normal computer or phone."
+          "body": "The report page fails to load or cannot be opened on a normal computer or phone."
         },
         {
           "title": "Charged twice",
@@ -48,7 +48,7 @@
     {
       "id": "when-we-do-not",
       "title": "When we do not refund",
-      "body": "A report that arrived and opens is delivered. Its scores are an opinion from an automated analysis, for entertainment, and a result you disagree with is not a fault in the file.",
+      "body": "A report that arrived and opens is delivered. Its scores are an opinion from an automated analysis, for entertainment, and a result you disagree with is not a fault in the report.",
       "items": [
         {
           "title": "You changed your mind",

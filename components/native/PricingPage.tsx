@@ -30,7 +30,7 @@ export default function Page({ content, config }: { content: PageContent; config
           {PLANS.map((p) => (
             <article key={p.id} className="at-tier" data-featured={p.featured ? "" : undefined} data-shipsite-tier={p.id}>
               <h3>{p.name}</h3>
-              <p className="at-price">{p.priceLabel}</p>
+              {p.hrefFree ? <p className="at-price">{p.priceLabel}</p> : null}
               <p>{p.gain}</p>
               <ul>
                 {p.benefits.map((b) => (
@@ -42,16 +42,19 @@ export default function Page({ content, config }: { content: PageContent; config
                   {p.cta}
                 </a>
               ) : (
-                <a
-                  className="ss-plan-cta"
-                  href={`/api/pay/checkout?plan=${p.id}`}
-                  data-shipsite-checkout
-                  data-product={p.id}
-                  data-shipsite-cta="paid"
-                  data-tier={p.id}
-                >
-                  {p.cta}
-                </a>
+                <>
+                  <a
+                    className="at-soon"
+                    aria-disabled="true"
+                    data-shipsite-checkout
+                    data-product={p.id}
+                    data-tier={p.id}
+                    title={ui.pricing.comingSoon}
+                  >
+                    {p.cta}
+                  </a>
+                  <p className="at-fine">{ui.pricing.salesPaused}</p>
+                </>
               )}
               <p className="at-fine">{p.terms}</p>
             </article>
@@ -88,7 +91,7 @@ export default function Page({ content, config }: { content: PageContent; config
         </Section>
       ) : null}
       {billing ? <Faq items={content.faq} title={billing.title} lead={billing.body} /> : null}
-      <Closing id="back-to-tool" title="Start with the free test" line="The score on your photo costs nothing. Pay only if you want the full written report." action={<a className="ss-primary" href="/#tool">{content.ctas?.[0]?.label ?? "Score my face free"}</a>} />
+      <Closing id="back-to-tool" title="Start with the free test" line="The score on your photo costs nothing. The full written report is coming soon." action={<a className="ss-primary" href="/#tool">{content.ctas?.[0]?.label ?? "Score my face free"}</a>} />
     </PageShell>
   );
 }

@@ -103,7 +103,7 @@ const en: Omit<UiStrings, "language" | "t"> = {
     comingSoon: "Coming soon",
     salesPaused: "Deep Reports are not on sale yet. The free test is fully available and needs no account.",
     entryOffer: "Get Deep Report — $7.99 once",
-    paidNote: "Free gives the full test with no limit: a 0–100 score, the sub-scores, a short reading, and the drawing on your photo. Deep Report ($7.99 once) adds the written report of about 30 measurements. The 3-pack is $12.99 once for three of those reports. One-time payment. Nothing renews, so there is nothing to cancel. Full refund within 7 days.",
+    paidNote: "Free gives the full test with no limit: a 0–100 score, the sub-scores, a short reading, and the drawing on your photo. Deep Report, coming soon ($7.99 once), will add the written report of about 30 measurements. The 3-pack, also coming soon, is $12.99 once for three of those reports. One-time payment. Nothing renews, so there is nothing to cancel. Full refund within 7 days.",
   },
   chrome: { support: "Support", yourReport: "Your report", pricing: "Pricing", privacy: "Privacy", terms: "Terms", cookies: "Cookies", refunds: "Refunds", faceTests: "Face tests", copyright: "Attractiveness Test" },
 };

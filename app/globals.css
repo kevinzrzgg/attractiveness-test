@@ -166,6 +166,8 @@ img { max-width: 100%; }
 .ss-plan-cta:disabled { cursor: not-allowed; opacity: 1; }
 .at-offer { display: grid; gap: 10px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
 .at-offer .ss-plan-cta { justify-self: start; }
+.at-soon { display: inline-block; justify-self: start; padding: 8px 16px; border-radius: 999px; border: 2px dashed var(--teal); background: var(--surface-alt); color: var(--ink); font-weight: 700; }
+.at-tier[data-featured] .at-soon { background: rgba(255, 255, 255, 0.14); border-color: var(--amber); color: #fff; }
 table.at-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; background: #fff; }
 .at-table th, .at-table td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; }
 /* The label column keeps room for two-word terms ("Golden ratio") on one line at any width. */
