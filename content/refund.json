@@ -1,92 +1,88 @@
 {
-  "title": "Attractiveness Test Refund Policy",
-  "description": "How refunds work for the paid face analysis reports on Attractiveness Test: what is refundable, what is not, and what to send when you ask.",
+  "title": "Refund Policy – Attractiveness Test",
+  "description": "How refunds and cancellations work at Attractiveness Test: cancel your plan anytime, what happens to your access, and how to request a refund through the contact form.",
   "h1": "Refund Policy",
-  "heroText": "The free tool costs nothing and needs no refund. This page covers the paid reports you can order after a test, when you want a fuller report of the analysis than the free overlay gives. Every report is a one-time purchase: nothing renews and nothing is charged again.",
+  "heroText": "Plans on Attractiveness Test are recurring subscriptions and you can cancel anytime. This page explains what cancelling does, when a refund makes sense, and how to ask for one.",
   "ctas": [
     {
-      "label": "See report prices",
-      "href": "/pricing/",
+      "label": "Request a refund",
+      "href": "/contact/",
       "primary": true
+    },
+    {
+      "label": "See plan prices",
+      "href": "/pricing/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-you-can-buy",
-      "title": "What you can buy",
-      "body": "Two one-time options exist, and neither is a subscription. Prices and what each includes are listed on the [pricing page](/pricing/).",
+      "id": "plans-and-billing",
+      "title": "Plans and billing",
+      "body": "There are two paid plans, each billed monthly or yearly, and both renew until cancelled.",
       "items": [
         {
-          "title": "Deep Report",
-          "body": "$7.99 once. One report."
-        },
-        {
-          "title": "3 Reports",
-          "body": "$12.99 once. Three reports."
+          "title": "First-month offer",
+          "body": "New customers get their first month of Plus for $1, then $4.99/mo. The offer applies once, on the first billing cycle, and the plan keeps renewing at the regular price unless you cancel."
         }
-      ]
+      ],
+      "table": {
+        "caption": "Current plans",
+        "columns": [
+          "Plan",
+          "Monthly",
+          "Yearly"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Plus",
+              "$4.99 a month",
+              "$49 a year"
+            ],
+            "status": "working",
+            "recordKey": "plan-plus",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "Pro",
+              "$9.99 a month",
+              "$99 a year"
+            ],
+            "status": "working",
+            "recordKey": "plan-pro",
+            "observedAt": "2026-12-10"
+          }
+        ],
+        "lastCheckedAt": "2026-12-10"
+      }
+    },
+    {
+      "id": "cancelling",
+      "title": "Cancelling",
+      "body": "Cancel anytime from your account page. Cancelling stops all future charges immediately; your plan and its features stay active until the end of the period you already paid for, and no further renewal is taken. Cancelling alone does not return money for a period that has already started."
     },
     {
       "id": "when-we-refund",
       "title": "When we refund",
-      "body": "A report is a digital file, so the question is whether you received what you paid for. We refund in full when you did not.",
-      "items": [
-        {
-          "title": "Nothing arrived",
-          "body": "You were charged and no report reached you, or the link you received opens nothing."
-        },
-        {
-          "title": "Report would not open",
-          "body": "The file is damaged or cannot be opened on a normal computer or phone."
-        },
-        {
-          "title": "Charged twice",
-          "body": "One order produced two charges. The second charge is refunded."
-        }
-      ]
+      "body": "We refund a renewal charge made after you meant to cancel, a double charge, or a charge for a plan whose features were unavailable to you. We review each request against what the plan delivered. Requests go through the message form on the contact page."
     },
     {
-      "id": "when-we-do-not",
-      "title": "When we do not refund",
-      "body": "A report that arrived and opens is delivered. Its scores are an opinion from an automated analysis, for entertainment, and a result you disagree with is not a fault in the file.",
-      "items": [
-        {
-          "title": "You changed your mind",
-          "body": "A delivered report is not returned because you no longer want it, whether it covered one selfie or a set of dating profile photos."
-        },
-        {
-          "title": "The score was lower than hoped",
-          "body": "The attractiveness scale result is what it is; a low score is not a defect."
-        },
-        {
-          "title": "The photo was poor",
-          "body": "A tilted or blurred front-facing photo gives a weaker analysis. Retake the photo rather than ask for a refund, since the free score comes from the same picture."
-        }
-      ]
-    },
-    {
-      "id": "how-to-ask",
-      "title": "How to ask for a refund",
-      "body": "Write to us through the form on the [contact page](/contact/). A clear message lets us act on it without a second round of questions.",
-      "items": [
-        {
-          "title": "What to include",
-          "body": "The email address you paid with, the date of the charge, the amount, and whether you ordered one report or three."
-        },
-        {
-          "title": "Wrong result",
-          "body": "If the report analysed something other than the photo you uploaded, say so and describe what you expected instead."
-        },
-        {
-          "title": "How it is paid back",
-          "body": "Refunds go back to the same card or payment method you used. Your bank sets how long that takes."
-        }
-      ]
+      "id": "what-to-include",
+      "title": "What to include in a request",
+      "body": "So we can find the charge, tell us the account you signed in with, the date and amount of the charge as it appears on your payment statement, and what went wrong. Clear requests get answered fastest, and we reply through the same form."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy"
+    "name": "Refund Policy – Attractiveness Test",
+    "url": "https://attractivenesstest.space/refund/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Attractiveness Test",
+      "url": "https://attractivenesstest.space/"
+    }
   }
 }

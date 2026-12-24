@@ -1,125 +1,135 @@
 {
-  "title": "Face Measurements: What Gets Measured and How to Read It",
-  "description": "Which measurements a face score uses — eye spacing, face width-to-height, jaw angle, midface ratio — what each number means, and how the free test reads yours.",
-  "h1": "Face Measurements: What Is Measured on a Face Photo",
-  "heroText": "The face score reads four measurements from one front-facing photo: interocular distance, the face width-to-height ratio, the jaw angle and the midface ratio. Each one is a geometric comparison — a gap, a proportion, an angle — placed as points on your photo so you can see exactly where it was taken from. This page walks through what each measurement compares, how to read it, and how the four combine into the 0–100 rating.",
+  "title": "Face Measurements – What Each One Means | Attractiveness Test",
+  "description": "The face measurements behind a face score: facial thirds, eye-to-nose and nose-to-mouth ratios, canthal tilt and jawline angle, each explained plainly.",
+  "h1": "Face Measurements: What Each One Means",
+  "heroText": "Face measurements are the ratios and angles taken from points marked on a photo. Tools like ours detect those points automatically and compare what they measure against classical references. This page explains each measurement in plain words, so a score stops being a mystery number.",
   "ctas": [
     {
-      "label": "Measure my face",
+      "label": "Measure my face free",
       "href": "/",
       "primary": true
     },
     {
-      "label": "How the score is read",
-      "href": "/face-attractiveness-score/"
+      "label": "See how they combine into a score",
+      "href": "/face-attractiveness-score/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "the-four-measurements",
-      "title": "The four measurements, one at a time",
-      "body": "These are the four comparisons the tool computes from a front-facing photo. None of them requires you to hold a ruler or do arithmetic — each is drawn from the points the tool places on your face. Read them as descriptions of geometry, not verdicts.",
+      "id": "face-landmarks",
+      "title": "Face landmarks: the points everything starts from",
+      "body": "Every measurement begins with landmarks: marked points such as the corners of the eyes, the tip and base of the nose, the corners of the mouth, and the edges of the jaw and chin. Detected automatically from the photo, they turn a face into coordinates. The ratios and angles below are simply distances and directions between these points, which is why a clear, straight-on photo matters: tilt moves the points and distorts every number built on them."
+    },
+    {
+      "id": "facial-thirds",
+      "title": "Facial thirds",
+      "body": "The classic check divides the face vertically into three equal parts: hairline to brow, brow to base of the nose, and nose to chin. When the three parts are close to equal, the face reads as vertically balanced; when one third is noticeably longer, that imbalance is what proportion scores pick up. Facial thirds are one of the oldest references in portrait art, long before software measured them."
+    },
+    {
+      "id": "key-ratios",
+      "title": "The width ratios",
+      "body": "Two width comparisons carry most of the proportion check, and both are compared against the golden ratio of about 1.618 or its simple neighbours.",
       "items": [
         {
-          "title": "Interocular distance",
-          "body": "This one compares the gap between your eyes to the width of the eyes themselves. The points sit on the inner corners of each eye, and the measurement is the space between them. Read it as eye spacing: a face where that gap is generous relative to the eyes is wide-set, one where it is tight is close-set, and one where the gap roughly matches the eye width is what most reference proportions treat as balanced. Two faces with the same eye shape can read differently here, because the measurement is about spacing, not about the eyes."
+          "title": "Eye width to nose width",
+          "body": "The distance between the outer corners of both eyes, compared with the width of the nose at its base. Near the classic reference, the eyes and nose read as proportioned to each other."
         },
         {
-          "title": "Face width-to-height ratio",
-          "body": "This one compares how wide the face is across the cheekbones to how tall it is from the brow line down to the upper lip. Wide and short reads one way, narrow and long reads another, and the ratio puts a single figure on that shape. It is the measurement people usually mean when they talk about a face looking broad or elongated. Read it against the whole face, not against one feature: a strong jaw or high cheekbones change the ratio without any single feature being out of place."
-        },
-        {
-          "title": "Jaw angle",
-          "body": "This one measures the angle the jawline makes as it runs from near the ear down toward the chin. The points trace the jaw's edge on each side, and the measurement is how sharply that line turns. A sharper turn reads as a defined, angular jaw; a softer turn reads as a tapered, rounded one. Read it as a shape description rather than a quality judgment — both outcomes are simply different lower-face geometry, and the tool reports the angle it finds, not a preference."
-        },
-        {
-          "title": "Midface ratio",
-          "body": "This one compares the length of the middle of the face — roughly from the brow line down to the base of the nose — against the rest of the face's height. It is a proportion check on the middle zone: whether it takes up more of the face, less of it, or sits near what reference proportions treat as even. Read it alongside the face width-to-height ratio. One tells you how the face divides vertically into zones; the other tells you how width stands against height overall. Together they describe the face's proportions far better than either alone."
+          "title": "Nose width to mouth width",
+          "body": "The nose at its widest against the mouth at rest. A mouth close to one and a half times the nose width matches the classical ideal; a clear mismatch shows up as a lower proportion subscore."
         }
       ]
     },
     {
-      "id": "from-measurement-to-score",
-      "title": "How four measurements become one score",
-      "body": "The path from photo to number is short, and every step of it happens in your browser on your own device. Nothing is sent anywhere — the photo never leaves the device, so there is no upload and no stored copy.",
+      "id": "angles",
+      "title": "The angles",
+      "body": "Two angles describe the face's structure beyond straight ratios, and both are sensitive to photo angle, so measure them only from a straight-on shot.",
       "items": [
         {
-          "title": "Points are placed on your face",
-          "body": "The tool finds the face in the photo and places points on its landmarks: the corners of the eyes, the brows, the base of the nose, the edges of the jaw and the chin. These points are what all four measurements are taken from, which is why a photo where the landmarks can be found cleanly matters more than a flattering one."
+          "title": "Canthal tilt",
+          "body": "The direction of the eye line from the inner corner to the outer corner. A slight upward tilt is often read as alert and youthful; a downward tilt reads as softer. Neither is better, but raters notice the difference."
         },
         {
-          "title": "Measurements combine into subscores",
-          "body": "The four measurements feed two subscores: one for symmetry, built from how level and evenly placed the paired points are, and one for proportion, built from the spacing and ratio measurements above. The subscores are shown on the result alongside annotated drawings, so you can check each number against the points on your own photo rather than taking it on faith."
-        },
-        {
-          "title": "Subscores become the 0–100 rating",
-          "body": "The symmetry and proportion subscores combine into the single 0–100 rating the test is known for. The rating is the same number across the site's pages, and the [face attractiveness score guide](/face-attractiveness-score/) explains how to read that rating once you have it. If a photo is too turned, tilted or covered for the points to be placed reliably, the tool gives retake guidance instead of a score — you are asked for a photo the landmarks can be found on, not handed a number the geometry cannot support."
+          "title": "Jawline angle",
+          "body": "The angle the jaw makes from ear to chin. Sharper jawline angles read as more defined; rounder ones read as fuller. It is one of the most discussed measurements in face-rating communities."
         }
       ]
     },
     {
-      "id": "worked-example",
-      "title": "A worked example, from photo to reading",
-      "body": "Follow one photo through the whole path to see what a result actually looks like before you take your own.",
-      "items": [
-        {
-          "title": "The photo",
-          "body": "A front-facing portrait, head level, hair clear of the brows and eyes, even light, no glasses. The tool finds the face and places its points: both eye corners marked, the brow line drawn, the base of the nose marked, the jawline traced on each side down to the chin. Nothing needs retaking."
-        },
-        {
-          "title": "The measurements",
-          "body": "From those points the four readings come back. The interocular distance shows the gap between the eyes sitting close to the width of one eye — even spacing. The width-to-height ratio shows a face slightly taller than it is wide at the cheekbones. The jaw angle shows a moderately sharp turn on both sides, matching left to right. The midface ratio shows the middle zone taking up a little less than even share of the face height. Each reading appears drawn on the photo, so every number can be checked against visible points."
-        },
-        {
-          "title": "The reading",
-          "body": "The symmetry subscore is strong because the paired points — eye corners, jaw edges — sit level and evenly placed. The proportion subscore reflects the slightly long face and the compact midface. The two combine into a rating in the middle of the scale: nothing about the geometry stands out as uneven, and nothing stands out as unusually proportioned either. That is a typical, readable result — most faces land here, and the value is in the annotated drawings, not in hunting for a dramatic number."
-        }
-      ]
-    },
-    {
-      "id": "getting-clean-measurements",
-      "title": "Getting measurements the tool can trust",
-      "body": "The four measurements are only as good as the points they are taken from. These are the ordinary situations that distort or block a reading, and what to do about each.",
-      "items": [
-        {
-          "title": "Head turned or tilted",
-          "body": "A slight turn shifts one eye's corners further from the camera than the other's, and the symmetry subscore will faithfully report an unevenness that is really the camera angle. A lifted or lowered chin stretches or shortens the midface and changes the width-to-height ratio in the same way. Face the camera straight on, with the eyes level in the frame."
-        },
-        {
-          "title": "Covered landmarks",
-          "body": "Hair across a brow, glasses on the eyes or a hand near the face all sit exactly where the points need to go. When a landmark cannot be placed reliably, the tool returns retake guidance rather than guessing — so a blocked photo does not produce a wrong score, it produces an instruction to try another photo with the eyes, brows and jawline visible."
-        },
-        {
-          "title": "Distance and cropping",
-          "body": "A face that fills only a corner of the frame gives the landmark model too little to work with, and an extreme close-up can crop the jawline out entirely — which the jaw angle and midface ratio both need. Frame the whole head from the top of the forehead to the chin with a little margin around it."
-        }
-      ]
-    },
-    {
-      "id": "what-measurements-do-not-say",
-      "title": "What the measurements do not say",
-      "body": "The fixed disclaimer, stated plainly and once: the score measures geometry only. It is for entertainment. It is not a medical assessment and not a psychological assessment.",
-      "items": [
-        {
-          "title": "Geometry, not identity",
-          "body": "Interocular distance, face width-to-height ratio, jaw angle and midface ratio describe the shape of one photo's face. They say nothing about character, health, worth or how anyone actually looks in motion, in conversation or on a good day. The measurements are also not a defect list, and no reading is an instruction to change anything."
-        }
-      ]
-    },
-    {
-      "id": "measure-your-own-photo",
-      "title": "Measure your own photo",
-      "body": "The test is free, needs no account, and runs entirely in your browser on this site's [home page](/), where the tool lives. Choose a photo or take one with the camera, and the four measurements are drawn on your face in the result. For what the rating means once you have it, read the [face attractiveness score guide](/face-attractiveness-score/); if you want the spacing between features judged as a ratio rather than the four measurements here, the [golden ratio face test](/golden-ratio-face-test/) runs that as its own check."
+      "id": "using-measurements",
+      "title": "How to use these numbers",
+      "body": "Taken together, the measurements answer one question: how do the parts of this face relate to each other? They are most useful as a map of what a photo shows, not as a list of flaws to fix. Read the ratios, notice which ones sit near their references and which do not, and remember the result is for entertainment only. For the classical background behind each ratio, see the [golden ratio face test](/golden-ratio-face-test/), and for how they combine into a number, see [how the face attractiveness score is measured](/face-attractiveness-score/)."
     }
   ],
   "faq": [
     {
-      "question": "Do the measurements compare my face to other people's photos?",
-      "answer": "No. The readings come from the points placed on your own photo and how the four measurements combine into the subscores. Your photo is never used as a reference for anyone else, and nobody else's photo shapes your result."
+      "question": "Which face measurements matter most?",
+      "answer": "Facial thirds and the two width ratios carry the most weight in proportion scoring, because they describe the face's overall balance. The angles, canthal tilt and jawline angle, refine the picture but move scores less than the thirds and width ratios do."
     },
     {
-      "question": "Is one of the four measurements more important than the others?",
-      "answer": "No. Each measurement feeds the symmetry or proportion subscore, and no single one decides the rating on its own. A face can read balanced on eye spacing and still be long in proportion, or even in proportion with a soft jaw angle — the rating reflects the combination."
+      "question": "What is the ideal facial thirds ratio?",
+      "answer": "The classical ideal is three equal parts: hairline to brow, brow to nose base, and nose to chin each one third of face length. Real faces rarely match it exactly, and small deviations are normal rather than flaws."
+    },
+    {
+      "question": "Why is 1.618 used in face measurements?",
+      "answer": "The golden ratio of about 1.618 is a proportion classical artists treated as naturally harmonious, so face analysis borrowed it as a reference point. It is a convention, not a law of nature, and sitting far from it does not make a face unattractive."
+    },
+    {
+      "question": "Do glasses or facial hair change the measurements?",
+      "answer": "They can. Anything that hides or shifts a landmark, such as glasses frames, heavy fringe, or a beard covering the jawline, makes that region's measurement less reliable. For the cleanest reading, take a photo with the whole face clearly visible."
+    },
+    {
+      "question": "Can I measure these myself at home?",
+      "answer": "You can approximate the ratios by marking points on a straight-on photo with a ruler or an annotation app, but manual measuring is slow and prone to error. Our free test detects the landmarks automatically and labels each measured value on the photo."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Face Measurements: What Each One Means",
+        "description": "Facial thirds, eye-to-nose and nose-to-mouth ratios, canthal tilt and jawline angle, each explained in plain words.",
+        "author": {
+          "@type": "Organization",
+          "name": "Attractiveness Test"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Attractiveness Test"
+        },
+        "url": "https://attractivenesstest.space/face-measurements/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which face measurements matter most?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Facial thirds and the two width ratios carry the most weight in proportion scoring, because they describe the face's overall balance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the ideal facial thirds ratio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The classical ideal is three equal parts: hairline to brow, brow to nose base, and nose to chin each one third of face length."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is 1.618 used in face measurements?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The golden ratio is a proportion classical artists treated as naturally harmonious, so face analysis borrowed it as a reference point. It is a convention, not a law of nature."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

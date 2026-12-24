@@ -1,479 +1,666 @@
 {
-  "title": "Attractiveness Test",
-  "description": "Free attractiveness test: a 0–100 face rating from one photo, with symmetry and proportion subscores. No sign-up.",
+  "title": "Attractiveness Test – Free AI Face Score in Your Browser",
+  "description": "Upload or take a front-facing photo and get a free 0-100 attractiveness score with symmetry, proportion and golden ratio subscores. Your photo never leaves your device.",
   "brandName": "Attractiveness Test",
-  "domain": "attractiveness-test.shipsite-preview.dev",
+  "domain": "attractivenesstest.space",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "Attractiveness Test: Free Face Rating From One Photo, No Upload",
-      "description": "Free attractiveness test: a 0–100 face rating from one photo, with symmetry and proportion subscores. No sign-up.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "Attractiveness Test",
-      "role": "tool",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "9cf7050ab811f8fee19a37b317aad2f7df06a8be09678a859f71aabdf3180153",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:8538857d081f15b58c3752acae707bb59870f3b6021b3b8b205c6f028835ef5e",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-10"
-    },
-    {
-      "path": "/facial-symmetry-test/",
-      "contentKey": "facial-symmetry-test",
-      "title": "Attractiveness Test: Facial Symmetry Test, Free On Your Device",
-      "description": "Run a free facial symmetry test from one front-facing photo. Get a 0-100 symmetry score with the differences marked on your photo and a plain reason. Nothing is uploaded.",
-      "index": true,
-      "canonical": "/facial-symmetry-test/",
-      "navLabel": "Symmetry Test",
-      "role": "tool",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/facial-symmetry-test/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "ee55f33990b885f7c22e83150f55c0593c23ede61893248fa1df647305912769",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:43920f03c66b5fc307e7170e5fd76118def10ba5d2fc390cc5320ac785a0dc9e",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-10"
-    },
-    {
-      "path": "/golden-ratio-face-test/",
-      "contentKey": "golden-ratio-face-test",
-      "title": "Attractiveness Test: Golden Ratio Face Test, Free on Your Device",
-      "description": "Measure your face against the golden ratio from one front-facing photo. Get a 0-100 score with facial thirds, eye, nose and mouth ratios labelled on the picture. Free, on your device, no upload.",
-      "index": true,
-      "canonical": "/golden-ratio-face-test/",
-      "navLabel": "Golden Ratio Test",
-      "role": "tool",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/golden-ratio-face-test/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "da9184518e361370002ea17106059ba17ab1ad94c41666836c30b4330b26010c",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:140efb05cedc9a729c88adf8999258502b5e479689a2ae62be1039d0f00d546b",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-10"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Attractiveness Test Pricing: Face Analysis Report Plans",
-      "description": "See what a face analysis report costs on Attractiveness Test. One-time plans, no subscription, and exactly how many reports each one includes.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "b1c093b8897c255346d543991378f399b4a80412c28131cde915b39dd42b7ddf",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:ce77b79fdef372b4de786a2658771839730d102ae9448500208a4d5a6cd54453",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-10"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Attractiveness Test: Contact",
-      "description": "Write to Attractiveness Test about a result that looks wrong, a report or friend code, a payment, or your data. Say what to include so the message can be answered.",
-      "index": true,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "c79df174c1878b854e36baded4d64ca049a0b97e4b900c4f495923f273cf93a9",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:13fed8970bf24443f6c29d5508923b4ddfd71e1047afbfca6a647b5ee314127f",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-10"
-    },
-    {
-      "path": "/report/",
-      "contentKey": "report",
-      "title": "Attractiveness Test: Your Report",
-      "description": "Open the face analysis report you bought on Attractiveness Test, or redeem a friend code. See what the report covers and how to read its scores.",
-      "index": false,
-      "canonical": "/report/",
-      "navLabel": "Your Report",
-      "role": "feature",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/report/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "95b40073c66f736b439a363eb61cc691e93d8494018e7fc63ac69480d327585b",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:7c33abad0494cca9450cf62fc397bd92fff328c3fe2fcb389c3ad38366b0ae99",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-10"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Attractiveness Test: Privacy Policy",
-      "description": "What Attractiveness Test keeps: your photo never leaves your device, while order records, contact messages and friend codes are stored. Read what is kept and how to ask for removal.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:a3ffb764d3d10720625be7b663ab1ab0e78e46739edffa982d05d7cc32464fe6",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-10"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Attractiveness Test: Terms of Service",
-      "description": "The terms for using Attractiveness Test: scores are for entertainment only, one-time report purchases, friend codes, and what you may test. Read them before you use the tools or buy a report.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:275bc55bde2aaf4b4fed3d48f8113a81cd6761e369710f61077a7ba64b198804",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-10"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Attractiveness Test Cookie Policy",
-      "description": "Which cookies Attractiveness Test sets, what the payment processor sets at checkout, and why your front-facing photo is never part of either.",
-      "index": false,
-      "canonical": "/cookies/",
-      "navLabel": "Cookies",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:b41e8dfdb0115cb3944f5390dce6219c953c722f88be9ab1fe4496f02e1dc6e1",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-10"
-    },
-    {
-      "path": "/refund/",
-      "contentKey": "refund",
-      "title": "Attractiveness Test Refund Policy",
-      "description": "How refunds work for the paid face analysis reports on Attractiveness Test: what is refundable, what is not, and what to send when you ask.",
-      "index": false,
-      "canonical": "/refund/",
-      "navLabel": "Refunds",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:a7e014793320bc4b3355f505b3aff1c79a5de0270fc4d627607b73b1dc27f77c",
-      "verdict": "not_applicable",
-      "publicExposure": true,
-      "lastModified": "2026-12-10"
-    },
-    {
-      "path": "/about/",
-      "contentKey": "about",
-      "role": "about",
-      "title": "About the Attractiveness Test",
-      "description": "What the Attractiveness Test measures, how to read the face rating, and what it does not claim. Free, on your device, for entertainment only.",
-      "index": true,
-      "navLabel": "About",
-      "lastModified": "2026-12-11",
-      "canonical": "/about/"
-    },
-    {
-      "path": "/attractiveness-scale/",
-      "contentKey": "attractiveness-scale",
-      "role": "guide",
-      "title": "Attractiveness Scale: What the 0–100 Score Means",
-      "description": "What the attractiveness scale measures, how symmetry, proportions and the golden ratio become one 0–100 score, and what a low or high score does not mean.",
-      "index": true,
-      "navLabel": "Score scale",
-      "lastModified": "2026-12-11",
-      "canonical": "/attractiveness-scale/"
-    },
-    {
-      "path": "/face-attractiveness-score/",
-      "contentKey": "face-attractiveness-score",
-      "role": "guide",
-      "title": "Face Attractiveness Score: What It Means, and What Your Photo Gets",
-      "description": "A face attractiveness score is a 0–100 geometry reading of one photo. See why two shots of the same face can differ, then run the free in-browser test.",
-      "index": true,
-      "navLabel": "Face score",
-      "lastModified": "2026-12-12",
-      "canonical": "/face-attractiveness-score/"
-    },
-    {
-      "path": "/face-measurements/",
-      "contentKey": "face-measurements",
-      "role": "guide",
-      "title": "Face Measurements: What Gets Measured and How to Read It",
-      "description": "Which measurements a face score uses — eye spacing, face width-to-height, jaw angle, midface ratio — what each number means, and how the free test reads yours.",
-      "index": true,
-      "navLabel": "Face Measurements",
-      "lastModified": "2026-12-22",
-      "canonical": "/face-measurements/"
-    },
-    {
-      "path": "/what-is-an-attractiveness-test/",
-      "contentKey": "what-is-an-attractiveness-test",
-      "role": "guide",
-      "title": "What Is an Attractiveness Test? Can You Trust the Score?",
-      "description": "An attractiveness test explained: what its symmetry, proportion and golden-ratio checks actually measure, what swings a photo score, and what no score can tell.",
-      "index": true,
-      "navLabel": "How It Works",
-      "lastModified": "2026-12-23",
-      "canonical": "/what-is-an-attractiveness-test/"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Attractiveness Test – Free AI Face Score in Your Browser",
+    "description": "Free attractiveness test in your browser: one front-facing photo, a 0-100 score and symmetry, proportion and golden-ratio subscores. No sign-up, photo never uploaded.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Attractiveness Test",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "050ad93ba2abdb1287b15e270ba4e0acf9969dda139b3a726f7d538f57cab481",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:e4202d541f875da0f5f47e0cdf6cc1953b64f44a675ef00e4eb19c7974b3f83c",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Attractiveness Test Pricing – Plans from $4.99 a Month",
+    "description": "Free face scoring plus Plus and Pro plans with monthly deep reports and full result history. See what each plan costs and what it unlocks.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "ce91b77667215cfec209bea5f934dcb032526fb43f86801650b6b53b9fab1db8",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:edbc8149536e3f859757c1b9c5cef6f1e8a166d4716a813d6d8e70cef0b790f1",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/facial-symmetry-test/",
+    "contentKey": "facial-symmetry-test",
+    "title": "Facial Symmetry Test – Free Face Symmetry Score Online",
+    "description": "Upload one front-facing photo and get a free 0-100 face symmetry score in your browser, with the uneven spots marked and a plain-language reason. No sign-up.",
+    "index": true,
+    "canonical": "/facial-symmetry-test/",
+    "navLabel": "Symmetry Test",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/facial-symmetry-test/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c55a8e9ec57bbd023c2e2126eea6a5909bdbe4fc7ec4c7b83c07a077a8f14b6f",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:71150cd693ef4c8fad02afac7d8e8dfcfbf9dedf273bc0c992805d0a65ec0662",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/golden-ratio-face-test/",
+    "contentKey": "golden-ratio-face-test",
+    "title": "Golden Ratio Face Test – Free Facial Proportions Check",
+    "description": "Free golden ratio face test. Upload a front-facing photo and get a 0–100 score with facial thirds, eye and nose ratios marked on your photo. Runs in your browser.",
+    "index": true,
+    "canonical": "/golden-ratio-face-test/",
+    "navLabel": "Golden Ratio",
+    "role": "tool",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/golden-ratio-face-test/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "b07212f09160c85e5be887930f9f35f93f4e0156330d3cc31cbea5b27a4b0912",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:7ad2dcd0e309fb927d0c462d06e90ab94a71e0551ab68b9745562ba89ced24f8",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/attractiveness-scale/",
+    "contentKey": "attractiveness-scale",
+    "title": "The Attractiveness Scale – What 1 to 10 Scores Mean",
+    "description": "What do 1 to 10 really mean on the attractiveness scale? See each band explained, worked examples, and how a 0-100 face score maps onto the scale.",
+    "index": true,
+    "canonical": "/attractiveness-scale/",
+    "navLabel": "Attractiveness Scale",
+    "role": "article",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/attractiveness-scale/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "bb82bffc98e79c8e13edbd524de3054dd63e9d6ee8c9ed78acf20cc06633cd44",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:4e5376c04bedd4bf0b174e0e7590de6657449783a3653af5d68c6d0515b112fb",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/about/",
+    "contentKey": "about",
+    "title": "About Attractiveness Test – Who Runs This Site",
+    "description": "Attractiveness Test is an independent site run by its owner. It scores faces free in the browser and explains the numbers. What it does and does not do.",
+    "index": true,
+    "canonical": "/about/",
+    "navLabel": "About",
+    "role": "about",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/about/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "9af354627ca42c59c51faa0d9fd406f0c44016a7785b7c6e27001d81e810366d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:5b077cd9000be75f843d623439ec114a5130905a658cb76c70d7921596d29c0d",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Attractiveness Test – Message the Site",
+    "description": "Message the owner of Attractiveness Test about a result, a plan, billing or a privacy request. Use the form on this page; no email address needed.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "23a85058666ae0a5201c720b12b9cf08a9d1dc5db1d4572fec75f765e256bd06",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:dd5bab60e81a366fc976ccc931475ffaf1a707564387f0ad9308eeed9dcf2f32",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy – Attractiveness Test",
+    "description": "How Attractiveness Test handles your photo and data: face analysis runs in your browser, photos are never uploaded, and account and payment data follow this policy.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:1d7f7fff47247fe8a46371eb161d2f6882e20147f3c182217f0ae138819f6f37",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service – Attractiveness Test",
+    "description": "The terms that govern your use of Attractiveness Test: the free browser face tests, paid plans, acceptable use, and your rights over the photos you test.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:62d38b332e53bf8fd21e910d897a6af2ca755bc464741d4809d2aaa1d0270c62",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy – Attractiveness Test",
+    "description": "Which cookies Attractiveness Test uses: essential session and payment cookies only. No advertising or tracking cookies, and how to control them in your browser.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:d699c2c59ff9cd8d637efec1c82a59cec8da6e747c4794c93b7f8bb93bf3234e",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund Policy – Attractiveness Test",
+    "description": "How refunds and cancellations work at Attractiveness Test: cancel your plan anytime, what happens to your access, and how to request a refund through the contact form.",
+    "index": true,
+    "canonical": "/refund/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:c692412483ef09a52f2facf7a78bb0744ed0ab39cbc885c55a88aef7ed94b070",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/report/",
+    "contentKey": "report",
+    "title": "Your Face Report – Attractiveness Test",
+    "description": "Your saved face report: the overall score, the symmetry, proportion and golden ratio subscores, and every ratio drawn on your photo.",
+    "index": false,
+    "canonical": "/report/",
+    "navLabel": "My Report",
+    "role": "detail",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/report/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "c242c88d662bbab0338d117de936fb51aaffbe88e2c6fcec981456c91fddee6d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:a2ffb7eaa57056c24dfb1be993d1f764de5f78509724fd6948c8510d1a3f1b31",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/face-attractiveness-score/",
+    "contentKey": "face-attractiveness-score",
+    "title": "Face Attractiveness Score – How It Is Measured",
+    "description": "How a face attractiveness score is calculated: symmetry, facial proportions and golden-ratio subscores, measured from one photo and combined into 0-100.",
+    "index": true,
+    "canonical": "/face-attractiveness-score/",
+    "navLabel": "Face Score",
+    "role": "article",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/face-attractiveness-score/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "f933d4be50f896b5e5829171629cf58a201cf95b5debebc48d73f878c3f3523c",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:b72e859031be879df939ad0cf9b6b2d534f925d47e8fbe27820fc74242b0f444",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/face-measurements/",
+    "contentKey": "face-measurements",
+    "title": "Face Measurements – What Each One Means | Attractiveness Test",
+    "description": "The face measurements behind a face score: facial thirds, eye-to-nose and nose-to-mouth ratios, canthal tilt and jawline angle, each explained plainly.",
+    "index": true,
+    "canonical": "/face-measurements/",
+    "navLabel": "Measurements",
+    "role": "article",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/face-measurements/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "3038eb19713546ea85fcc10cd558366428ff2dd2f6bafa041cf458ac7bce2cc0",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:ab1e73939767d3fb1ab5054b527b3445319e566155ba54a3657e7558a2d92848",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/what-is-an-attractiveness-test/",
+    "contentKey": "what-is-an-attractiveness-test",
+    "title": "What Is an Attractiveness Test? A Plain-English Guide",
+    "description": "An attractiveness test scores a face from 0 to 100 using symmetry, facial proportions and golden-ratio measurements. Here is what it measures, and what it can't tell you.",
+    "index": true,
+    "canonical": "/what-is-an-attractiveness-test/",
+    "navLabel": "What Is It",
+    "role": "article",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/what-is-an-attractiveness-test/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "b7c70b03d20d52cb910032bbbd5b9b7ef0d40bee4e8ed82de6f5e483163af3a2",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:51b58e84aa17ce32f13f48a70e7b96082992f5d82ad0fc3e7d8306424bd6538b",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  },
+  {
+    "path": "/account/",
+    "contentKey": "account",
+    "title": "Your Account – Attractiveness Test",
+    "description": "Sign in to see your saved face reports and current plan, manage billing, or request deletion of your data.",
+    "index": false,
+    "canonical": "/account/",
+    "navLabel": "Account",
+    "role": "detail",
+    "routeArchetype": "account",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/account/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "13e312064c8ca9929008bba2561966fdf3cbb5128873c9e47cacaa04f5442201",
+    "requiredStates": [
+      "unauthenticated_redirect",
+      "loading",
+      "ready",
+      "error",
+      "session_expired"
+    ],
+    "requiredActions": [
+      "load_session_identity",
+      "navigate_account_sections",
+      "logout"
+    ],
+    "copyContractRef": "copy:5540d324b154b9242ccdcf781b5f9a0f5edc26943cc3bb9fa758896510f1d2fe",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-24"
+  }
+],
   "nav": [
-    {
-      "label": "Attractiveness Test",
-      "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    },
-    {
-      "label": "About",
-      "href": "/about/"
-    }
-  ],
+  {
+    "label": "Attractiveness Test",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  },
+  {
+    "label": "Sign in",
+    "href": "/account/"
+  }
+],
   "navGroups": [
-    {
-      "label": "Guides",
-      "items": [
-        {
-          "label": "Symmetry Test",
-          "href": "/facial-symmetry-test/"
-        },
-        {
-          "label": "Golden Ratio Test",
-          "href": "/golden-ratio-face-test/"
-        },
-        {
-          "label": "Face score",
-          "href": "/face-attractiveness-score/"
-        },
-        {
-          "label": "Face Measurements",
-          "href": "/face-measurements/"
-        }
-      ]
-    }
-  ],
+  {
+    "label": "Guides",
+    "items": [
+      {
+        "label": "Symmetry Test",
+        "href": "/facial-symmetry-test/"
+      },
+      {
+        "label": "Golden Ratio",
+        "href": "/golden-ratio-face-test/"
+      }
+    ]
+  }
+],
   "navMore": [],
   "design": {
-    "background": "#0d4f57",
-    "surface": "#f2f5f4",
-    "text": "#0b2b30",
-    "accent": "#f2f5f4",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#eae2e3",
+  "surface": "#ffffff",
+  "text": "#2a2430",
+  "accent": "#b02a56",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "",
-    "navigationModel": "",
-    "heroComposition": "",
-    "radiusFamily": "",
-    "buttonGeometry": "",
-    "surfaceTreatment": "",
-    "backgroundTexture": "",
-    "dataDisplay": "",
-    "iconLanguage": "",
-    "sectionSequence": [
-      "hero",
-      "tool",
-      "how-it-works-its-two-notes",
-      "photo-tips-one-photograph",
-      "photo-privacy-examples-table",
-      "go-deeper",
-      "faq",
-      "back-to-the-tool"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "",
-      "",
-      ""
-    ],
-    "typeScale": 1.5,
-    "headingWeight": 600,
-    "headingCase": "none",
-    "contentMeasure": 82,
-    "maxWidth": 1280,
-    "colors": {
-      "background": "#0d4f57",
-      "surface": "#f2f5f4",
-      "text": "#0b2b30",
-      "accent": "#f2f5f4",
-      "secondary": "#f4b840",
-      "gradient": {
-        "angle": 195,
-        "from": "#28636a",
-        "to": "#528186"
-      },
-      "font": "'Hanken Grotesk',system-ui,sans-serif",
-      "headingFont": "'Anybody','Hanken Grotesk',sans-serif"
+  "layoutArchetype": "One workbench card on a flat porcelain-rose field; below it",
+  "navigationModel": "Header: brand left; Symmetry Test, Golden Ratio and Pricing",
+  "heroComposition": "One compact display line that reads as the page's tool title",
+  "radiusFamily": "Workbench card, media and figure frames 16px; buttons and fi",
+  "buttonGeometry": "48px tall, flat raspberry fill, 10px corners, white label; n",
+  "surfaceTreatment": "Panels are flat white on the porcelain-rose ground, one tone",
+  "backgroundTexture": "None: a flat porcelain-rose field; the only drawn marks are",
+  "dataDisplay": "Scores as large tabular figures with subscore bars; ratios a",
+  "iconLanguage": "Single-weight 2px ink line, drawn only where a control needs",
+  "sectionSequence": [
+    "tool",
+    "short-answer",
+    "how-it-works",
+    "examples",
+    "photo-tips",
+    "uses",
+    "faq",
+    "back-to-the-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "the score digits count up once over ~600ms while the stage l",
+    "the measure strokes draw themselves across the photo when th",
+    "the working bar fills once; no looping pulse"
+  ],
+  "typeScale": 1.6,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 72,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#eae2e3",
+    "surface": "#ffffff",
+    "text": "#2a2430",
+    "accent": "#b02a56",
+    "secondary": "#2e5f56",
+    "gradient": {
+      "angle": 195,
+      "from": "#e3ccd2",
+      "to": "#d9abb9"
     },
-    "variantDefaults": {
-      "tool": "one porcelain workbench: face-shaped drop zone left with the",
-      "faq": "question in body-bold, answer in reading text, no boxes",
-      "cards": "titled paragraphs on the surface tone, no icons"
-    },
-    "aestheticDirection": "mirror-line workbench",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1.1,
-        "section": 1.3
-      },
-      "headingTracking": "-0.01em",
-      "displayFloorBoost": 1.05,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.6,
-        "distance": 0.8,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "The mirror line, drawn on your photo.",
-      "lede": "Get a free 0–100 rating with symmetry, proportion and golden-ratio subscores marked on your picture, on your device."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Hanken Grotesk', 'Segoe UI', sans-serif",
+    "headingFont": "Gloock, 'Playfair Display', serif"
   },
+  "variantDefaults": {
+    "hero": "one compact Gloock line, the page's tool title, nothing else",
+    "tool": "one white workbench card: upload column left, score deck rig",
+    "primary": "flat raspberry #b02a56 fill, white label, 48px tall, 10px co",
+    "upload": "full-width dashed 2px zone on the white card with a Choose f",
+    "cards": "titled paragraphs on the surface tone, no icons, no borders",
+    "faq": "question in body-bold, answer in reading text, no boxes",
+    "secondary": "transparent fill, 2px ink border, 48px tall, 10px corners; h",
+    "input": "text input: white fill, 2px #d8ccce border, 10px corners, 48",
+    "select": "dropdown: same body as the input with appearance:none and a",
+    "slider": "6px raspberry track with a white round thumb edged in raspbe"
+  },
+  "aestheticDirection": "tailor's measure — porcelain-rose studio light, ink annotati",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1,
+      "section": 1.15
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.9,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your photo never leaves your device.",
+    "lede": "Upload or take one front-facing photo and get a 0-100 score with symmetry, proportion and golden-ratio subscores, explained in plain language."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "one compact Gloock line carrying the approved headline, noth"
+      },
+      {
+        "type": "tool",
+        "variant": "score workbench: one white card, upload column left (dashed",
+        "capability": "overall-score"
+      },
+      {
+        "type": "prose",
+        "variant": "reading column, three short numbered steps at text size",
+        "source": "how-it-works"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "titled example result cards, each score deck and its measure",
+                "source": "examples"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "column photograph of the visitor's moment, one caption line,",
+                "source": "photo-tips"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "cards",
+        "variant": "titled paragraphs, no icons, no borders",
+        "source": "uses"
+      },
+      {
+        "type": "faq",
+        "variant": "question in body-bold, answer in reading text, no boxes",
+        "source": "faq"
+      },
+      {
+        "type": "actions",
+        "variant": "one filled raspberry button using the tool's own verb, ancho",
+        "source": "get-started"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
     "root": {
       "type": "shell",
       "children": [
@@ -482,115 +669,22 @@
         },
         {
           "type": "hero",
-          "variant": "两行标题加一句导语，别无他物",
-          "source": "how-it-works",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "镜线工作台：左脸形椭圆上传区，右结果位；结果为照片上的中线与琥珀标记、大数字、三条分项条",
-          "capability": "attractiveness-test"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "steps",
-                  "variant": "数字与正文同字号，每步右侧一条小的代码绘制示意线",
-                  "source": "how-it-works"
-                }
-              ]
-            },
-            {
-              "type": "aside",
-              "span": 4,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "两张无图标的短说明，瓷白面板",
-                  "source": "how-it-works"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "七条拍照建议，两栏无图标段落",
-                  "source": "photo-tips"
-                }
-              ]
-            },
-            {
-              "type": "aside",
-              "span": 4,
-              "children": [
-                {
-                  "type": "media",
-                  "source": "photo-tips"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "aside",
-              "span": 4,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "四条短说明，面板上以中线图案作唯一装饰",
-                  "source": "photo-privacy"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "table",
-                  "variant": "分数列为表格数字，琥珀色标出每个示例的最低分项",
-                  "source": "examples",
-                  "mobilePresentation": "cards"
-                },
-                {
-                  "type": "cards",
-                  "variant": "两条阅读建议",
-                  "source": "examples"
-                }
-              ]
-            }
-          ]
+          "variant": "one compact line naming plans, nothing decorative"
         },
         {
           "type": "cards",
-          "variant": "三条带链接的段落，不画成按钮墙",
-          "source": "go-deeper"
+          "variant": "three plan cards side by side at 1440: Free quieter and lowe",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "variant": "comparison table, ink header, tabular figures, the recommend",
+          "source": "comparison"
         },
         {
           "type": "faq",
-          "variant": "问题正文加粗，答案阅读体，无边框",
+          "variant": "collapsed questions, billing, cancelling and refunds, linked",
           "source": "faq"
-        },
-        {
-          "type": "actions",
-          "variant": "一个瓷白按钮「Test my photo」，页内锚回工具",
-          "source": "start-now"
         },
         {
           "type": "footer"
@@ -598,923 +692,1187 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/facial-symmetry-test/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "source": "how-it-works",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "同一工作台，预设为对称度：结果位只有中线、琥珀镜差点和一句原因",
-            "capability": "symmetry-test"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "steps",
-                    "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "aside",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "cards",
-                    "source": "reading-the-overlay"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "prose",
-            "source": "what-it-does-not-measure"
-          },
-          {
-            "type": "faq",
-            "source": "faq"
-          },
-          {
-            "type": "actions",
-            "source": "start-now"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/golden-ratio-face-test/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "source": "how-it-works",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "同一工作台，预设为黄金比例：结果位是带数值的比例尺段",
-            "capability": "golden-ratio-test"
-          },
-          {
-            "type": "steps",
-            "source": "how-it-works"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "三段说明，每段配一条代码绘制的比例尺",
-                    "source": "ratios"
-                  }
-                ]
-              },
-              {
-                "type": "aside",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "cards",
-                    "source": "reading-your-score"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "faq",
-            "source": "faq"
-          },
-          {
-            "type": "actions",
-            "source": "start-now"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "source": "plans",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "Deep Report 卡： $7.99 大字，1 report，每份 $7.99，实心主按钮",
-                    "source": "plans"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "table",
-            "variant": "推荐列淡琥珀底",
-            "source": "comparison"
-          },
-          {
-            "type": "faq",
-            "source": "faq"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "source": "what-to-write",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "cards",
-                    "source": "what-to-write"
-                  },
-                  {
-                    "type": "cards",
-                    "source": "what-happens-next"
-                  },
-                  {
-                    "type": "cards",
-                    "source": "not-helped-here"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/report/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "source": "open-your-report",
-            "emphasis": "lead"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "steps",
-                    "source": "open-your-report"
-                  },
-                  {
-                    "type": "cards",
-                    "source": "what-it-covers"
-                  }
-                ]
-              },
-              {
-                "type": "aside",
-                "span": 5,
-                "sticky": true,
-                "children": [
-                  {
-                    "type": "cards",
-                    "source": "friend-code"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "actions",
-            "source": "get-a-report"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "两行标题加一句导语，别无他物",
-            "source": "how-it-works",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "镜线工作台：左脸形椭圆上传区，右结果位；结果为照片上的中线与琥珀标记、大数字、三条分项条",
-            "capability": "attractiveness-test"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "steps",
-                    "variant": "数字与正文同字号，每步右侧一条小的代码绘制示意线",
-                    "source": "how-it-works"
-                  }
-                ]
-              },
-              {
-                "type": "aside",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "两张无图标的短说明，瓷白面板",
-                    "source": "how-it-works"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "七条拍照建议，两栏无图标段落",
-                    "source": "photo-tips"
-                  }
-                ]
-              },
-              {
-                "type": "aside",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "media",
-                    "source": "photo-tips"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "aside",
-                "span": 4,
-                "children": [
-                  {
-                    "type": "cards",
-                    "variant": "四条短说明，面板上以中线图案作唯一装饰",
-                    "source": "photo-privacy"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 8,
-                "children": [
-                  {
-                    "type": "table",
-                    "variant": "分数列为表格数字，琥珀色标出每个示例的最低分项",
-                    "source": "examples",
-                    "mobilePresentation": "cards"
-                  },
-                  {
-                    "type": "cards",
-                    "variant": "两条阅读建议",
-                    "source": "examples"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "cards",
-            "variant": "三条带链接的段落，不画成按钮墙",
-            "source": "go-deeper"
-          },
-          {
-            "type": "faq",
-            "variant": "问题正文加粗，答案阅读体，无边框",
-            "source": "faq"
-          },
-          {
-            "type": "actions",
-            "variant": "一个瓷白按钮「Test my photo」，页内锚回工具",
-            "source": "start-now"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
+  "/facial-symmetry-test/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact line naming the symmetry test"
+        },
+        {
+          "type": "tool",
+          "variant": "the same score workbench preset for symmetry; result deck sh",
+          "capability": "symmetry-score"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column",
+          "source": "how-it-works"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column with the score bands as a small drawn scale",
+          "source": "what-the-score-means"
+        },
+        {
+          "type": "actions",
+          "variant": "one filled raspberry button using the tool's own verb, ancho",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
+  "/golden-ratio-face-test/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact line naming the golden ratio test"
+        },
+        {
+          "type": "tool",
+          "variant": "the same score workbench preset for the golden ratio; result",
+          "capability": "golden-ratio-score"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column",
+          "source": "how-it-works"
+        },
+        {
+          "type": "dataGrid",
+          "variant": "each ratio with its measured value, optimal range and refere",
+          "source": "the-ratios"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column",
+          "source": "reading-your-score"
+        },
+        {
+          "type": "faq",
+          "variant": "questions in body-bold, answers in reading text",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/attractiveness-scale/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "editorial display line"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column, measure-limited",
+          "source": "where-it-comes-from"
+        },
+        {
+          "type": "dataGrid",
+          "variant": "band table drawn as a horizontal scale with tick marks",
+          "source": "score-bands"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column, honest caveats",
+          "source": "limits"
+        },
+        {
+          "type": "cards",
+          "variant": "titled worked examples, scores drawn in code",
+          "source": "examples"
+        },
+        {
+          "type": "actions",
+          "variant": "one text link into the tool, anchored"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/face-attractiveness-score/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "editorial display line"
+        },
+        {
+          "type": "cards",
+          "variant": "three titled paragraphs, one per subscore",
+          "source": "subscores"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column with the weighting drawn as proportional bars",
+          "source": "how-they-combine"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column, the measure strokes explained",
+          "source": "reading-the-overlay"
+        },
+        {
+          "type": "dataGrid",
+          "variant": "distribution table with tabular figures",
+          "source": "score-distribution"
+        },
+        {
+          "type": "actions",
+          "variant": "one text link into the tool, anchored"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/face-measurements/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "editorial display line"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column",
+          "source": "face-landmarks"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column with the thirds drawn as a diagram in code",
+          "source": "facial-thirds"
+        },
+        {
+          "type": "dataGrid",
+          "variant": "ratio table, ink header, reference ranges in tabular figures",
+          "source": "key-ratios"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column",
+          "source": "angles"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column, closes into the tool",
+          "source": "using-measurements"
+        },
+        {
+          "type": "actions",
+          "variant": "one text link into the tool, anchored"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/what-is-an-attractiveness-test/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "editorial display line"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column",
+          "source": "how-it-works"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "prose",
+              "variant": "reading column",
+              "source": "what-it-measures"
+            },
+            {
+              "type": "media",
+              "variant": "figure of the measure-stroke motif, attributed caption",
+              "source": "what-it-measures"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "reading column",
+          "source": "where-it-comes-from"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column",
+          "source": "limits"
+        },
+        {
+          "type": "prose",
+          "variant": "short close, hands back to the tool",
+          "source": "closing"
+        },
+        {
+          "type": "actions",
+          "variant": "one text link into the tool, anchored"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/report/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "dataGrid",
+                  "variant": "the report's key facts lead as data: overall score, three su",
+                  "source": "what-a-report-shows"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "reading column, saved results as a compact list",
+          "source": "your-history"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/account/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "dataGrid",
+                  "variant": "plan, remaining reports and saved results lead as data",
+                  "source": "what-you-find"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "reading column, privacy stated once",
+          "source": "photo-privacy"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/about/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one line naming the site, no page-name repetition"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column",
+          "source": "what-this-site-does"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column, the method made concrete",
+          "source": "how-it-works"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column",
+          "source": "limits"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column, contact linked in the sentence",
+          "source": "who-runs-it"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one line naming contact"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "reading column; the working message form sits at the eye's l",
+                  "source": "what-to-write-about"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "prose",
+                  "variant": "short checklist beside the form",
+                  "source": "what-to-include"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "variant": "quiet surface block, no FAQ repeating the above",
+          "source": "not-covered"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact Gloock line carrying the approved headline, noth"
+        },
+        {
+          "type": "tool",
+          "variant": "score workbench: one white card, upload column left (dashed",
+          "capability": "overall-score"
+        },
+        {
+          "type": "prose",
+          "variant": "reading column, three short numbered steps at text size",
+          "source": "how-it-works"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "cards",
+                  "variant": "titled example result cards, each score deck and its measure",
+                  "source": "examples"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "column photograph of the visitor's moment, one caption line,",
+                  "source": "photo-tips"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "cards",
+          "variant": "titled paragraphs, no icons, no borders",
+          "source": "uses"
+        },
+        {
+          "type": "faq",
+          "variant": "question in body-bold, answer in reading text, no boxes",
+          "source": "faq"
+        },
+        {
+          "type": "actions",
+          "variant": "one filled raspberry button using the tool's own verb, ancho",
+          "source": "get-started"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
   "capabilities": [],
   "toolSpecs": [
-    {
-      "id": "attractiveness-test",
-      "title": "Attractiveness Test",
-      "jtbd": "From one front-facing photo the visitor uploads or takes, detect the face on the device and return an overall 0-100 attractiveness score with a symmetry, a proportion and a golden-ratio subscore, drawn on the photo as an annotated overlay.",
-      "inputs": [
-        {
-          "id": "photo",
-          "kind": "file",
-          "label": "Your photo",
-          "placeholder": "Choose photo",
-          "required": true
+  {
+    "id": "overall-score",
+    "title": "Attractiveness Test",
+    "jtbd": "From one front-facing photo the visitor uploads or takes, detect the face on the device and return an overall 0-100 attractiveness score with a symmetry, a proportion and a golden-ratio subscore, drawn on the photo as an annotated overlay.",
+    "inputs": [
+      {
+        "id": "photo",
+        "kind": "file",
+        "label": "Front-facing photo",
+        "required": true,
+        "typical": {
+          "kind": "photo",
+          "profile": "a front-facing selfie, a 12 MP phone JPEG, 2-6 MB"
         }
-      ],
-      "output": {
-        "label": "Overall score with three subscores drawn on your photo",
-        "description": "In about 3 seconds: the photo with centre line, amber marks and distance lines; a large 0–100 figure with a one-line label; three subscore bars (Symmetry, Proportion, Golden ratio) with reasons; Save"
-      },
-      "acceptance": [
-        {
-          "id": "sample-portrait",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Symmetry"
-            },
-            {
-              "kind": "contains",
-              "value": "Proportion"
-            },
-            {
-              "kind": "contains",
-              "value": "Golden ratio"
-            }
-          ],
-          "actions": [
-            {
-              "do": "click",
-              "target": "[data-sample-photo]"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool]",
-              "attr": "data-state",
-              "value": "success",
-              "timeoutMs": 8000
-            }
-          ]
-        },
-        {
-          "id": "no-face",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "No face found"
-            }
-          ],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "photo",
-              "fixture": "image-png"
-            }
-          ],
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "The photo is read and analysed in the visitor's browser. Nothing is sent to a server."
-    },
-    {
-      "id": "symmetry-test",
-      "title": "Facial Symmetry Test",
-      "jtbd": "From one front-facing photo, measure left-right facial symmetry on the device and return a 0-100 symmetry score with the mirrored-difference landmarks highlighted on the photo and a plain-language reason for the score.",
-      "inputs": [
-        {
-          "id": "photo",
-          "kind": "file",
-          "label": "Your photo",
-          "placeholder": "Choose photo",
-          "required": true
-        }
-      ],
-      "output": {
-        "label": "Symmetry score with highlighted points and a reason",
-        "description": "Photo with centre line and amber marks on the most uneven pairs, a 0–100 figure, one reason sentence, Test another photo"
-      },
-      "acceptance": [
-        {
-          "id": "sample-symmetry",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Symmetry"
-            }
-          ],
-          "actions": [
-            {
-              "do": "click",
-              "target": "[data-sample-photo]"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool]",
-              "attr": "data-state",
-              "value": "success",
-              "timeoutMs": 8000
-            }
-          ]
-        },
-        {
-          "id": "no-face",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "No face found"
-            }
-          ],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "photo",
-              "fixture": "image-png"
-            }
-          ],
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Runs entirely in the visitor's browser; the photo is never uploaded."
-    },
-    {
-      "id": "golden-ratio-test",
-      "title": "Golden Ratio Face Test",
-      "jtbd": "From one front-facing photo, measure the face against the golden ratio on the device and return a 0-100 score with each ratio (facial thirds, eye width to nose width, nose to mouth) labelled on the photo.",
-      "inputs": [
-        {
-          "id": "photo",
-          "kind": "file",
-          "label": "Your photo",
-          "placeholder": "Choose photo",
-          "required": true
-        }
-      ],
-      "output": {
-        "label": "Golden ratio score with each ratio labelled on the photo",
-        "description": "Photo with labelled measurement lines and values, a 0–100 figure, Test another photo"
-      },
-      "acceptance": [
-        {
-          "id": "sample-ratio",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "Thirds"
-            }
-          ],
-          "actions": [
-            {
-              "do": "click",
-              "target": "[data-sample-photo]"
-            },
-            {
-              "do": "wait-for",
-              "target": "[data-tool]",
-              "attr": "data-state",
-              "value": "success",
-              "timeoutMs": 8000
-            }
-          ]
-        },
-        {
-          "id": "no-face",
-          "given": {},
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "No face found"
-            }
-          ],
-          "actions": [
-            {
-              "do": "upload",
-              "target": "photo",
-              "fixture": "image-png"
-            }
-          ],
-          "expectedState": "error"
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Runs entirely in the visitor's browser; the photo is never uploaded."
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "From one front-facing photo the visitor uploads or takes, detect the face on the device and return an overall 0-100 attractiveness score with a symmetry, a proportion and a golden-ratio subscore, drawn on the photo as an annotated overlay.",
-      "From one front-facing photo, measure left-right facial symmetry on the device and return a 0-100 symmetry score with the mirrored-difference landmarks highlighted on the photo and a plain-language reason for the score.",
-      "From one front-facing photo, measure the face against the golden ratio on the device and return a 0-100 score with each ratio (facial thirds, eye width to nose width, nose to mouth) labelled on the photo."
+      }
     ],
-    "requiresAuth": true,
-    "requiresBilling": true
+    "output": {
+      "label": "Your score",
+      "description": "Overall 0-100 score with symmetry, proportion and golden-ratio subscores and a verdict line, drawn as an annotated overlay on the visitor's photo."
+    },
+    "acceptance": [
+      {
+        "id": "score-success",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "/100"
+          },
+          {
+            "kind": "contains",
+            "value": "Symmetry"
+          },
+          {
+            "kind": "contains",
+            "value": "Proportion"
+          },
+          {
+            "kind": "contains",
+            "value": "Golden ratio"
+          }
+        ],
+        "files": {
+          "photo": {
+            "name": "face.jpg",
+            "mimeType": "image/jpeg",
+            "base64": "/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwcJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPDUzNDP/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAn/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPwB8/9k="
+          }
+        },
+        "expectedState": "success"
+      },
+      {
+        "id": "unreadable-file",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "couldn't read that file as an image"
+          }
+        ],
+        "files": {
+          "photo": {
+            "name": "broken.jpg",
+            "mimeType": "image/jpeg",
+            "base64": "bm90IGFuIGltYWdl"
+          }
+        },
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The photo is analysed on the visitor's device in the browser; it is never uploaded to a server. QA runs the core job with a real front-facing photo from the platform's library; the tiny acceptance JPE"
   },
+  {
+    "id": "symmetry-score",
+    "title": "Facial Symmetry Test",
+    "jtbd": "From one front-facing photo, measure left-right facial symmetry on the device and return a 0-100 symmetry score with the mirrored-difference landmarks highlighted on the photo and a plain-language reason for the score.",
+    "inputs": [
+      {
+        "id": "photo",
+        "kind": "file",
+        "label": "Front-facing photo",
+        "required": true,
+        "typical": {
+          "kind": "photo",
+          "profile": "a front-facing selfie, a 12 MP phone JPEG, 2-6 MB"
+        }
+      }
+    ],
+    "output": {
+      "label": "Your symmetry score",
+      "description": "0-100 symmetry score with mirrored-difference landmarks highlighted on the photo and a plain-language reason."
+    },
+    "acceptance": [
+      {
+        "id": "score-success",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "/100"
+          },
+          {
+            "kind": "contains",
+            "value": "Symmetry"
+          },
+          {
+            "kind": "contains",
+            "value": "reason"
+          },
+          {
+            "kind": "not-contains",
+            "value": "undefined"
+          }
+        ],
+        "files": {
+          "photo": {
+            "name": "face.jpg",
+            "mimeType": "image/jpeg",
+            "base64": "/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwcJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPDUzNDP/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAn/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPwB8/9k="
+          }
+        },
+        "expectedState": "success"
+      },
+      {
+        "id": "unreadable-file",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "couldn't read that file as an image"
+          }
+        ],
+        "files": {
+          "photo": {
+            "name": "broken.jpg",
+            "mimeType": "image/jpeg",
+            "base64": "bm90IGFuIGltYWdl"
+          }
+        },
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The photo is analysed on the visitor's device in the browser; it is never uploaded to a server. QA runs the core job with a real front-facing photo from the platform's library; the tiny acceptance JPE"
+  },
+  {
+    "id": "golden-ratio-score",
+    "title": "Golden Ratio Face Test",
+    "jtbd": "From one front-facing photo, measure the face against the golden ratio on the device and return a 0-100 score with each ratio (facial thirds, eye width to nose width, nose to mouth) labelled on the photo.",
+    "inputs": [
+      {
+        "id": "photo",
+        "kind": "file",
+        "label": "Front-facing photo",
+        "required": true,
+        "typical": {
+          "kind": "photo",
+          "profile": "a front-facing selfie, a 12 MP phone JPEG, 2-6 MB"
+        }
+      }
+    ],
+    "output": {
+      "label": "Your golden ratio score",
+      "description": "0-100 score with facial thirds, eye width to nose width and nose to mouth ratios labelled on the photo."
+    },
+    "acceptance": [
+      {
+        "id": "score-success",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "/100"
+          },
+          {
+            "kind": "contains",
+            "value": "Facial thirds"
+          },
+          {
+            "kind": "contains",
+            "value": "Eye width to nose width"
+          },
+          {
+            "kind": "contains",
+            "value": "Nose to mouth"
+          }
+        ],
+        "files": {
+          "photo": {
+            "name": "face.jpg",
+            "mimeType": "image/jpeg",
+            "base64": "/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwcJC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPDUzNDP/wAARCAABAAEDASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAn/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPwB8/9k="
+          }
+        },
+        "expectedState": "success"
+      },
+      {
+        "id": "unreadable-file",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "couldn't read that file as an image"
+          }
+        ],
+        "files": {
+          "photo": {
+            "name": "broken.jpg",
+            "mimeType": "image/jpeg",
+            "base64": "bm90IGFuIGltYWdl"
+          }
+        },
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The photo is analysed on the visitor's device in the browser; it is never uploaded to a server. QA runs the core job with a real front-facing photo from the platform's library; the tiny acceptance JPE"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["vision-analyze"],"toolPromises":["From one front-facing photo the visitor uploads or takes, detect the face on the device and return an overall 0-100 attractiveness score with a symmetry, a proportion and a golden-ratio subscore, drawn on the photo as an annotated overlay.","From one front-facing photo, measure left-right facial symmetry on the device and return a 0-100 symmetry score with the mirrored-difference landmarks highlighted on the photo and a plain-language reason for the score.","From one front-facing photo, measure the face against the golden ratio on the device and return a 0-100 score with each ratio (facial thirds, eye width to nose width, nose to mouth) labelled on the photo."],"requiresAuth":true,"requiresBilling":true},
   "publicSalesAllowed": true,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
   "demandSelectionHash": "7cba176b272c415acc754560db925626e52433a2ed7795744711ae8ab83d742e",
   "assetPlan": [
-    {
-      "path": "/images/photo-tips-daylight.jpg",
-      "subject": "A person taking a straight-on selfie in soft daylight by a window",
-      "purpose": "",
-      "alt": "A person holding a phone at eye level in front of a window, daylight lighting both sides of their face",
-      "source": "https://images.pexels.com/photos/7676433/pexels-photo-7676433.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/woman-in-tank-top-smiling-7676433/",
-      "license": "pexels-license",
-      "attribution": "Ivan S via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "photo-tips",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set at the column width in a 16px-radius frame with one short caption; cool-teal duotone-free, natural colour, quiet next to the seven tips",
-      "caption": "Window daylight lights both sides of the face, so the jaw outline is found on each side."
-    },
-    {
-      "path": "/images/entities/even-features-wide-set-eyes.svg",
-      "subject": "Even features, wide-set eyes",
-      "purpose": "",
-      "alt": "Even features, wide-set eyes",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Even features, wide-set eyes",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/chin-shifted-slightly-right.svg",
-      "subject": "Chin shifted slightly right",
-      "purpose": "",
-      "alt": "Chin shifted slightly right",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Chin shifted slightly right",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/head-tilted-in-the-photo.svg",
-      "subject": "Head tilted in the photo",
-      "purpose": "",
-      "alt": "Head tilted in the photo",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Head tilted in the photo",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/close-match-on-all-three-checks.svg",
-      "subject": "Close match on all three checks",
-      "purpose": "",
-      "alt": "Close match on all three checks",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Close match on all three checks",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/nose-slightly-off-centre.svg",
-      "subject": "Nose slightly off-centre",
-      "purpose": "",
-      "alt": "Nose slightly off-centre",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Nose slightly off-centre",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/heavy-shadow-on-one-cheek.svg",
-      "subject": "Heavy shadow on one cheek",
-      "purpose": "",
-      "alt": "Heavy shadow on one cheek",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Heavy shadow on one cheek",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/price.svg",
-      "subject": "Price",
-      "purpose": "",
-      "alt": "Price",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "price",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/reports.svg",
-      "subject": "Reports included",
-      "purpose": "",
-      "alt": "Reports included",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "reports",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/billing.svg",
-      "subject": "Billing",
-      "purpose": "",
-      "alt": "Billing",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "billing",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/per-report.svg",
-      "subject": "Price per report",
-      "purpose": "",
-      "alt": "Price per report",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "per-report",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{--background:#0d4f57;--surface:#f2f5f4;--surface-alt:#e3eae9;--text:#0b2b30;--text-on-ground:#e9f1f0;--accent:#f2f5f4;--on-accent:#0b2b30;--secondary:#f4b840;--on-secondary:#0b2b30;--line:#b9cfcd;--radius:16px;--radius-sm:10px}\nhtml{background:var(--background)}\nbody{font-family:'Hanken Grotesk',system-ui,sans-serif;color:var(--text);line-height:1.55}\nh1,h2,h3,.ss-display{font-family:'Anybody','Hanken Grotesk',sans-serif;font-weight:600;letter-spacing:-0.01em;font-variant-numeric:tabular-nums}\n.ss-header{background:var(--background);color:var(--text-on-ground)}\n.ss-hero{background:var(--background);color:var(--text-on-ground)}\n.ss-tool{background:var(--surface);border-radius:var(--radius)}\nbutton.ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-sm);min-height:48px}\nbutton.ss-primary[aria-disabled=\"true\"]{opacity:.55}\nbutton.ss-primary:hover{background:#dfe8e6}\nbutton.ss-primary:active{background:#cfddda}\nbutton.ss-primary:focus-visible{outline:2px solid var(--secondary);outline-offset:2px}\n.ss-drop{border:2px dashed var(--line);border-radius:999px / 118px}\n.ss-drop:hover{border-color:var(--text)}\n.ss-drop.dragover{border-color:var(--secondary);background:#fff8e6}\na{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}\na:focus-visible{outline:2px solid var(--secondary);outline-offset:2px}\n[data-state=success] [data-tool-output]{animation:arrive .5s cubic-bezier(.3,0,.2,1)}\n@keyframes arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}\n@media (prefers-reduced-motion:reduce){[data-state=success] [data-tool-output]{animation:none}}",
+  {
+    "path": "/images/photo-tips-daylight.jpg",
+    "subject": "A visitor takes a daylight selfie by a large window with their phone in the foreground",
+    "purpose": "",
+    "alt": "A woman smiling as she takes a selfie with her phone beside a bright window",
+    "source": "https://images.pexels.com/photos/7676433/pexels-photo-7676433.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/woman-in-tank-top-smiling-7676433/",
+    "license": "pexels-license",
+    "attribution": "Ivan S via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "photo-tips",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set at the photo-tips column's width in a 16px-corner frame on the white surface tone, one caption line under it and the credit in quiet small type; it is the p",
+    "caption": "Even window light and a straight-on angle — the two things that change a score most."
+  },
+  {
+    "path": "/images/entities/home-result-overall.svg",
+    "subject": "Overall score",
+    "purpose": "",
+    "alt": "Overall score",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "home-result-overall",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/home-result-symmetry.svg",
+    "subject": "Symmetry subscore",
+    "purpose": "",
+    "alt": "Symmetry subscore",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "home-result-symmetry",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/home-result-proportions.svg",
+    "subject": "Proportions subscore",
+    "purpose": "",
+    "alt": "Proportions subscore",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "home-result-proportions",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/home-result-golden.svg",
+    "subject": "Golden-ratio subscore",
+    "purpose": "",
+    "alt": "Golden-ratio subscore",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "home-result-golden",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/home-result-overlay.svg",
+    "subject": "Annotated overlay",
+    "purpose": "",
+    "alt": "Annotated overlay",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "home-result-overlay",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/home-result-reasons.svg",
+    "subject": "Plain-language reasons",
+    "purpose": "",
+    "alt": "Plain-language reasons",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "home-result-reasons",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-deep-reports.svg",
+    "subject": "Deep reports per month",
+    "purpose": "",
+    "alt": "Deep reports per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-deep-reports",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-history.svg",
+    "subject": "Result history",
+    "purpose": "",
+    "alt": "Result history",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-history",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-friend-codes.svg",
+    "subject": "Friend codes per report",
+    "purpose": "",
+    "alt": "Friend codes per report",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-friend-codes",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-intro.svg",
+    "subject": "First month offer",
+    "purpose": "",
+    "alt": "First month offer",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-intro",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-price.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/scale-band-1-2.svg",
+    "subject": "1–2",
+    "purpose": "",
+    "alt": "1–2",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "scale-band-1-2",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/scale-band-3-4.svg",
+    "subject": "3–4",
+    "purpose": "",
+    "alt": "3–4",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "scale-band-3-4",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/scale-band-9-10.svg",
+    "subject": "9–10",
+    "purpose": "",
+    "alt": "9–10",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "scale-band-9-10",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cookie-session.svg",
+    "subject": "Session",
+    "purpose": "",
+    "alt": "Session",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cookie-session",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cookie-checkout.svg",
+    "subject": "Checkout",
+    "purpose": "",
+    "alt": "Checkout",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cookie-checkout",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cookie-preferences.svg",
+    "subject": "Preferences",
+    "purpose": "",
+    "alt": "Preferences",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cookie-preferences",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-plus.svg",
+    "subject": "Plus",
+    "purpose": "",
+    "alt": "Plus",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-plus",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-pro.svg",
+    "subject": "Pro",
+    "purpose": "",
+    "alt": "Pro",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-pro",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#eae2e3;--surface:#ffffff;--surface-alt:#f6f1f2;--text:#2a2430;--text-quiet:#5d5560;--accent:#b02a56;--on-accent:#ffffff;--secondary:#2e5f56;--line:#d8ccce;--radius:16px;--radius-control:10px;} html{background:var(--background);} body{color:var(--text);font-family:'Hanken Grotesk','Segoe UI',sans-serif;line-height:1.6;} h1,h2,h3{font-family:Gloock,'Playfair Display',serif;font-weight:600;letter-spacing:-0.01em;text-wrap:balance;} a{color:var(--accent);text-underline-offset:2px;} :focus-visible{outline:2px solid var(--accent);outline-offset:2px;} .ss-primary{background:var(--accent);color:var(--on-accent);border-radius:var(--radius-control);min-height:48px;padding:0 28px;font-weight:600;} .ss-primary:hover{background:#9c2149;} .ss-primary:active{background:#8a1c40;} .ss-primary[aria-disabled=\"true\"]{background:var(--accent);opacity:.45;cursor:not-allowed;} .ss-secondary{background:transparent;color:var(--text);border:2px solid var(--text);border-radius:var(--radius-control);min-height:48px;padding:0 24px;font-weight:600;} .ss-secondary:hover{border-color:var(--accent);color:var(--accent);} .ss-drop{border:2px dashed var(--text-quiet);border-radius:var(--radius);background:var(--surface);} .ss-drop:hover,.ss-drop.is-over{border-color:var(--accent);border-style:solid;background:var(--surface-alt);} .ss-drop.is-over{transform:scale(1.01);} input,select,textarea{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius-control);min-height:48px;color:var(--text);} input:hover,select:hover{border-color:var(--text-quiet);} input:focus,select:focus{border-color:var(--accent);outline:none;} .at-score-deck .at-big{font-family:Gloock,serif;font-variant-numeric:tabular-nums;} .at-measure{stroke:var(--accent);stroke-width:1.5;} .at-tick{stroke:var(--accent);stroke-width:1.5;} .at-band{fill:var(--surface-alt);} @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "attractiveness-test",
-      "symmetry-test",
-      "golden-ratio-test"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Anybody:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "overall-score",
+    "symmetry-score",
+    "golden-ratio-score"
   ],
+  "authE2E": true,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Gloock&display=swap"],
   "ogImage": "/images/photo-tips-daylight.jpg",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Tests",
-      "links": [
-        {
-          "label": "Attractiveness Test",
-          "href": "/"
-        },
-        {
-          "label": "Facial Symmetry Test",
-          "href": "/facial-symmetry-test/"
-        },
-        {
-          "label": "Golden Ratio Face Test",
-          "href": "/golden-ratio-face-test/"
-        },
-        {
-          "label": "Score scale",
-          "href": "/attractiveness-scale/"
-        },
-        {
-          "label": "Face attractiveness score",
-          "href": "/face-attractiveness-score/"
-        },
-        {
-          "label": "Face Measurements",
-          "href": "/face-measurements/"
-        },
-        {
-          "label": "How It Works",
-          "href": "/what-is-an-attractiveness-test/"
-        }
-      ]
-    },
-    {
-      "title": "Reports",
-      "links": [
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        },
-        {
-          "label": "Your Report",
-          "href": "/report/"
-        }
-      ]
-    },
-    {
-      "title": "Support",
-      "links": [
-        {
-          "label": "About",
-          "href": "/about/"
-        },
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        },
-        {
-          "label": "Refund Policy",
-          "href": "/refund/"
-        }
-      ]
-    },
-    {
-      "title": "Legal",
-      "links": [
-        {
-          "label": "Privacy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookies",
-          "href": "/cookies/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "Attractiveness Test is an independent site run by its owner and is not affiliated with any other face-rating site or app. Scores describe facial geometry in one photo, for entertainment only; they are not medical or psychological advice.",
-  "attribution": false,
-  "contactEmail": "hello@attractivenesstest.space",
-  "analyticsTags": {
-    "ga4": "G-6YY8227H17",
-    "clarity": "zwspxosxvs",
-    "gtm": "GTM-NPCGK7Z2",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "attractivenesstest.space"
-    }
+  {
+    "title": "Test",
+    "links": [
+      {
+        "label": "Attractiveness Test",
+        "href": "/"
+      },
+      {
+        "label": "Symmetry Test",
+        "href": "/facial-symmetry-test/"
+      },
+      {
+        "label": "Golden Ratio Face Test",
+        "href": "/golden-ratio-face-test/"
+      },
+      {
+        "label": "My Report",
+        "href": "/report/"
+      }
+    ]
   },
-  "googleSiteVerification": "gCZoNMdyz_qBT11sl64ptq5RiVT2wReKGsJ1CcSbej8"
+  {
+    "title": "Guides",
+    "links": [
+      {
+        "label": "What Is an Attractiveness Test?",
+        "href": "/what-is-an-attractiveness-test/"
+      },
+      {
+        "label": "The Attractiveness Scale",
+        "href": "/attractiveness-scale/"
+      },
+      {
+        "label": "Face Attractiveness Score",
+        "href": "/face-attractiveness-score/"
+      },
+      {
+        "label": "Face Measurements",
+        "href": "/face-measurements/"
+      }
+    ]
+  },
+  {
+    "title": "Site",
+    "links": [
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Account",
+        "href": "/account/"
+      },
+      {
+        "label": "About",
+        "href": "/about/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Attractiveness Test is an independent site run by its owner and is not affiliated with any face-scoring app. Scores are for fun — not a medical or cosmetic assessment. Questions: support@attractivenesstest.space."
 }

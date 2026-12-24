@@ -1,58 +1,35 @@
 {
-  "title": "About the Attractiveness Test",
-  "description": "What the Attractiveness Test measures, how to read the face rating, and what it does not claim. Free, on your device, for entertainment only.",
-  "h1": "About the Attractiveness Test",
-  "heroText": "Attractiveness Test is a free, no-account browser test for one front-facing photo. It reads face landmarks on your device and returns a 0–100 face rating with symmetry, proportion and golden-ratio subscores. The photo is not sent to or stored by the site. Questions go to the [contact page](/contact/).",
-  "ctas": [
-    {
-      "label": "Run the test",
-      "href": "/",
-      "primary": true
-    },
-    {
-      "label": "Ask a question",
-      "href": "/contact/"
-    }
-  ],
+  "title": "About Attractiveness Test – Who Runs This Site",
+  "description": "Attractiveness Test is an independent site run by its owner. It scores faces free in the browser and explains the numbers. What it does and does not do.",
+  "h1": "About Attractiveness Test",
+  "heroText": "",
+  "ctas": [],
   "sections": [
     {
-      "id": "what-it-measures",
-      "title": "What it measures",
-      "body": "The attractiveness test takes one front-facing photo and measures three things from face landmarks on that photo, then combines them into one face rating. The [facial symmetry test](/facial-symmetry-test/) and the [golden ratio face test](/golden-ratio-face-test/) are the two live focused versions of the same test.",
-      "items": [
-        {
-          "title": "Facial symmetry",
-          "body": "How closely the left and right sides of the face match."
-        },
-        {
-          "title": "Facial proportions",
-          "body": "The proportions of the face, including the facial thirds."
-        },
-        {
-          "title": "Golden ratio",
-          "body": "The golden ratio, taken from those same landmarks."
-        }
-      ]
+      "id": "what-this-site-does",
+      "title": "What this site does",
+      "body": "Attractiveness Test is a free face scoring site. From one front-facing photo it returns a 0-100 attractiveness score with symmetry, proportion and golden-ratio subscores, drawn on your photo as an annotated overlay. The [symmetry test](/facial-symmetry-test/) and the [golden ratio face test](/golden-ratio-face-test/) run the same measurement one lens at a time."
     },
     {
-      "id": "how-to-read-the-result",
-      "title": "How to read the result",
-      "body": "You get one overall face rating from 0 to 100, plus a separate reason and marks on the photo for symmetry, for proportions, and for the golden ratio. The marks sit on the photo you added, so you can see which points the rating used."
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Face landmarks are detected and measured in your browser. Your photo is processed on your device and is not uploaded to us. If you buy a plan, the paid results and history live in your account, and payments are handled by a payment provider."
     },
     {
-      "id": "optional-report",
-      "title": "The optional report",
-      "body": "A deeper personal report is an optional one-time paid add-on for the same visitor after the free test. That offer is on the [pricing page](/pricing/)."
+      "id": "limits",
+      "title": "What it does not do",
+      "body": "The scores describe geometry in one photo. They are not a medical, psychological or professional assessment, and they do not measure character, health or how people respond to you in person. We are independent and not affiliated with any other face scoring app named on this site."
     },
     {
-      "id": "what-it-does-not-claim",
-      "title": "What it does not claim",
-      "body": "The test is for entertainment only. It is not a medical, psychological, or cosmetic assessment, and it does not give surgery or looks-coaching advice. It does not call itself the best test, and it cites no user counts or clinical proof."
-    },
-    {
-      "id": "what-it-is-for",
-      "title": "What it is for",
-      "body": "It is for that entertainment use of a face rating: one photo, a score, and the three reasons behind it. Run the live test on the [home page](/). How your photo is handled is on the [privacy page](/privacy/)."
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "An independent site run by its owner. Questions, corrections and deletion requests go through the [contact form](/contact/)."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "About Attractiveness Test",
+    "url": "https://attractivenesstest.space/about/"
+  }
 }

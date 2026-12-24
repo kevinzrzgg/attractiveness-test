@@ -14,6 +14,8 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-24 · 付费档（Plus/Pro/Deep Report）自本轮起可正常购买：实现方式改为站点服务器按测量向量确定性生成报告，不再依赖 LLM 密钥；早前「coming soon 禁用按钮」的决定随实现落地而失效。 — why: 站长指示「保留收费，换实现方式」（PRD v1 修订）；Waffo 拒审的原因（卖未上线的 Deep Report）已消除。 (from run_82b7d298-0bd-design)
+- 2026-12-24 · Paid reports (Deep Report, 3 Reports) are coming soon, not purchasable: paid CTAs render as disabled aria-disabled .at-soon buttons with data-shipsite-checkout but no href, and comparison-table price cells/FAQs say "Comi — why: Waffo store review rejected the site for selling the not-yet-available Deep Report while /report/ and the homepage FAQ said "not open yet"; owner request orq_r1dmytvo1c unified the copy to free-today/coming-soon. (from run_fc3f19fb-5c7)
 - 2026-12-10 · 首页 H1 必须原样用批准标题「Attractiveness Test: How Attractive Is My Face?」；工具工作态的照片只能是访客自己上传的那张，不用库图占位。 — why: 首稿 H1 去掉关键词被 render_draft 退回；工作/出分态误用了 photo-tips 的库图。 (from run_69913aac-3e7-design)
 
 ## Open issues

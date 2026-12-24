@@ -1,109 +1,142 @@
 {
-  "title": "Face Attractiveness Score: What It Means, and What Your Photo Gets",
-  "description": "A face attractiveness score is a 0–100 geometry reading of one photo. See why two shots of the same face can differ, then run the free in-browser test.",
-  "h1": "What a Face Attractiveness Score Is",
-  "heroText": "A face attractiveness score is a number this site puts on one front-facing photo. It describes the geometry of that picture, not a verdict on the person. The free test on this site runs in the browser and returns a 0–100 reading built from symmetry, proportion and the golden ratio. Nothing is uploaded.",
+  "title": "Face Attractiveness Score – How It Is Measured",
+  "description": "How a face attractiveness score is calculated: symmetry, facial proportions and golden-ratio subscores, measured from one photo and combined into 0-100.",
+  "h1": "Face Attractiveness Score: How It Is Measured",
+  "heroText": "A face attractiveness score is a number, usually 0-100, that summarizes measurements taken from a photo: how symmetric the face is, how its proportions relate to each other, and how close its ratios sit to the golden ratio. This page explains what those measurements are and how they combine into one score.",
   "ctas": [
     {
-      "label": "See your own score",
-      "href": "/#start-now",
+      "label": "Score my face free",
+      "href": "/",
       "primary": true
+    },
+    {
+      "label": "Learn the measurements behind it",
+      "href": "/face-measurements/",
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-a-face-attractiveness-score-is",
-      "title": "What a face attractiveness score is",
-      "body": "Treat the number as a description of one photograph. The test finds landmarks on the face in that frame, then compares those points with each other. The result is a face attractiveness score for that frame alone. It is not a rating of your personality, your health, or how people treat you in a room. It is for entertainment, not a medical or psychological assessment. The score is built from a handful of named distances — the guide to [face measurements](/face-measurements/) explains what each one measures and means.",
+      "id": "subscores",
+      "title": "The three subscores",
+      "body": "The overall score is built from three subscores, each measured from face landmarks detected in the photo. Each one is reported on the same 0-100 range, so you can see which measurement drives the total. The measurements themselves are explained on our [face measurements guide](/face-measurements/).",
       "items": [
         {
-          "title": "One photo, one reading",
-          "body": "The input is one front-facing picture. The output is one overall figure plus three drawings on that picture: left-right pairs, stacked zones, and gaps between features. If the marks do not match what you expected, question the photo, not a hidden formula. What the test does measure, and what moves the number between photos, is explained in [what an attractiveness test is](/what-is-an-attractiveness-test/)."
+          "title": "Symmetry",
+          "body": "Compares the left half of the face with the right half, landmark by landmark. The closer the mirror image, the higher the symmetry subscore."
         },
         {
-          "title": "Geometry, not styling",
-          "body": "Landmarks sit on eyes, brows, nose, mouth and jaw. A flash, a filter or a dim room can hide or invent edges, but the score is not a grade of makeup or lighting. When those edges cannot be found, the test asks for another photo instead of inventing points."
+          "title": "Proportion",
+          "body": "Checks how feature sizes relate: eye width against nose width, nose against mouth, face length against width. Balanced relations score higher."
         },
         {
-          "title": "What the bands are not",
-          "body": "This page does not list score bands or call one range average and another rare. A band chart answers a different question. For that chart, use the [attractiveness scale](/attractiveness-scale/)."
+          "title": "Golden ratio",
+          "body": "Compares those same proportions against the golden ratio of about 1.618, the reference classical artists used for ideal harmony."
         }
       ]
     },
     {
-      "id": "why-the-same-face-can-score-differently",
-      "title": "Why the same face can score differently",
-      "body": "Two photos of the same person are two sets of points. The face did not change between them. The camera angle, the expression and which landmarks the tool could place did. That is enough to move the score.",
+      "id": "how-they-combine",
+      "title": "How the total is calculated",
+      "body": "The total score weights the three subscores together, so no single measurement decides the result. A face with average symmetry but well-balanced proportions can outscore a more symmetric face with uneven proportions. Because the score describes the photo you give it, a clearer photo produces a steadier score across retakes.",
       "items": [
         {
-          "title": "A small turn of the head",
-          "body": "A centre line follows the midline the landmarks imply. Turn the chin a few degrees and one eye sits further from that line than the other, even though both eyes are the same size. The person is not less even. The camera saw one side more than the other."
+          "title": "What a higher score means",
+          "body": "A higher score means the measured relationships sit close to the references the tool checks against. It is a comparison, not a ranking of people."
         },
         {
-          "title": "Expression moves the mouth and brows",
-          "body": "A closed mouth and a slight smile place the mouth corners at different heights and different distances from the nose. Raised brows change the upper zone. Those are differences in the picture, not a second opinion about the face. Compare two readings only when the expression is close."
-        },
-        {
-          "title": "Which points could be placed",
-          "body": "Hair across a brow, a hand near the jaw, or a photo too soft to find an eye corner means those points are missing. One photo may still score from the points that were found. Another may stop and ask for a retake. A later photo is a new reading, not an update of the first."
-        },
-        {
-          "title": "Distance and crop",
-          "body": "A tight crop and a wider crop of the same pose can place the hairline and the chin differently in the frame. A crop that cuts the forehead changes the upper zone even when the middle and lower zones match. Leave a little room above the hairline and below the chin."
+          "title": "What the tool needs",
+          "body": "One front-facing photo with the whole face visible. Tilt, cropping, or obstructions such as glasses glare shift the landmarks and with them every subscore."
         }
       ]
     },
     {
-      "id": "a-photo-the-test-can-read",
-      "title": "A photo the test can read",
-      "body": "The test can read a photo when it can place the landmarks it needs. You do not prepare a special setup. You avoid the few things that hide those points.",
-      "items": [
-        {
-          "title": "Front, level, and uncovered",
-          "body": "Look straight at the lens and keep the head upright. Leave both eyes, both brows, the nose and the mouth clear of hair, hands and glare. A photo taken by someone else is easier to keep level than a high selfie."
-        },
-        {
-          "title": "Sharp enough to mark corners",
-          "body": "The corners of the eyes and the mouth have to be findable. A blurry thumbnail, a heavy beauty filter, or a shot through a window often fails that. Daylight from in front of you is enough. Everyday makeup is fine unless it covers an edge the tool has to find."
-        },
-        {
-          "title": "One face in the frame",
-          "body": "Use a picture of one person. A group shot, a photo of a photo, or a drawing is not what the landmarks are built for. If no face is found, take another picture."
-        }
-      ]
+      "id": "reading-the-overlay",
+      "title": "Reading the annotated photo",
+      "body": "The result is drawn on your photo as an overlay, so every point in the score has a visible source. The face landmarks used for measurement are marked, the mirrored-difference highlights show where the two halves diverge, and each checked ratio is labelled with its measured value beside the ideal range. If a region reads lower than you expected, the overlay shows which measurement pulled it there. You can run a free check without an account on the [home page tool](/) or try the dedicated [facial symmetry test](/facial-symmetry-test/)."
     },
     {
-      "id": "see-your-own-score",
-      "title": "See your own score",
-      "body": "The free test is on this site. Open the attractiveness test and use one front-facing photo. The browser calculates a 0–100 face attractiveness score from symmetry, proportion and the golden ratio, and draws those three checks on the picture. The photo stays on your device. There is no account, no upload, and no charge for that reading.",
-      "items": [
-        {
-          "title": "What you get back",
-          "body": "You see the photo with the marks, one overall figure, and the three checks named beside it. If a pair looks off, look at the turn of the head. If a zone looks tall, look at the crop and the expression. The figure summarises those drawings for that photo."
-        },
-        {
-          "title": "If you want one check only",
-          "body": "The same photo can be read as left-right pairs on the [facial symmetry test](/facial-symmetry-test/), or as feature gaps on the [golden ratio face test](/golden-ratio-face-test/). Those pages run in the browser too. They show one part of the overall score on its own."
-        },
-        {
-          "title": "A second photo is a second score",
-          "body": "Run the test again whenever you like. Keep the head facing the lens and the expression close if you want the two figures to be comparable. If they still differ, the marks on each photo are the explanation. Nothing is stored on a server."
-        }
-      ]
+      "id": "score-distribution",
+      "title": "Where most scores fall",
+      "body": "Measured faces cluster toward the middle of the range. Extreme lows usually trace back to a photo problem, such as a tilted head or a face half out of frame, and extreme highs are uncommon because perfect symmetry and textbook proportions barely exist in real faces. If your first score surprises you, retake the photo straight-on before reading anything into it. The score is for entertainment only and says nothing about you as a person."
     }
   ],
   "faq": [
     {
-      "question": "Is a face attractiveness score a judgment of me?",
-      "answer": "No. It describes the geometry of one photo. It is for entertainment. It is not a medical or psychological assessment, and it does not say how other people see you."
+      "question": "Will the same photo always get the same score?",
+      "answer": "Yes. The score is computed from the photo itself, so the same image produces the same numbers every time. Different photos of the same face can differ, because each photo captures the landmarks slightly differently."
     },
     {
-      "question": "Why did a second photo of me score differently?",
-      "answer": "A small turn, a different expression, a tighter crop, or landmarks the tool could not place all move the drawings. The later photo does not correct the earlier one. Each is its own reading."
+      "question": "What is a good face attractiveness score?",
+      "answer": "Most measured faces land in the middle of the 0-100 range, so anything near or above that midpoint is in line with the general population. The score compares your photo's measurements against references, not against other people's worth."
     },
     {
-      "question": "Does the photo leave my device?",
-      "answer": "No. The free test runs in your browser. The picture is not uploaded, and there is no account to attach it to."
+      "question": "Does the score measure beauty?",
+      "answer": "It measures symmetry, proportions, and closeness to the golden ratio, which are the components beauty conventions pay attention to. Expression, style, and personality, which matter greatly to how attractive someone reads, are not in the photo's measurements."
+    },
+    {
+      "question": "Is my photo stored anywhere?",
+      "answer": "No. The face is detected and measured on your own device, and the photo is not uploaded or saved. Once you close the page, the analysis is gone unless you choose to keep the annotated result yourself."
+    },
+    {
+      "question": "How does the 0-100 score relate to the 1-10 scale?",
+      "answer": "Each number on the everyday 1-10 scale covers roughly ten points of the 0-100 score, so a 65 is a 7 and a 48 is a 5. We explain that mapping band by band on our attractiveness scale page."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Face Attractiveness Score: How It Is Measured",
+        "description": "How symmetry, proportion and golden-ratio subscores combine into a 0-100 face attractiveness score from one photo.",
+        "author": {
+          "@type": "Organization",
+          "name": "Attractiveness Test"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Attractiveness Test"
+        },
+        "url": "https://attractivenesstest.space/face-attractiveness-score/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will the same photo always get the same score?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The score is computed from the photo itself, so the same image produces the same numbers every time."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is a good face attractiveness score?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Most measured faces land in the middle of the 0-100 range, so anything near or above that midpoint is in line with the general population."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the score measure beauty?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It measures symmetry, proportions, and closeness to the golden ratio. Expression, style, and personality are not in the photo's measurements."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my photo stored anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The face is detected and measured on your own device, and the photo is not uploaded or saved."
+            }
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -1,77 +1,78 @@
 {
-  "title": "Attractiveness Test: Terms of Service",
-  "description": "The terms for using Attractiveness Test: scores are for entertainment only, one-time report purchases, friend codes, and what you may test. Read them before you use the tools or buy a report.",
+  "title": "Terms of Service – Attractiveness Test",
+  "description": "The terms that govern your use of Attractiveness Test: the free browser face tests, paid plans, acceptable use, and your rights over the photos you test.",
   "h1": "Terms of Service",
-  "heroText": "These terms govern your use of Attractiveness Test, a site run independently by its owner. By using the tools or buying a report you accept them. They were last updated on 10 December 2026.",
-  "ctas": [],
+  "heroText": "These terms govern your use of Attractiveness Test, an independent site run by its owner at attractivenesstest.space. By using the site or buying a plan you agree to them.",
+  "ctas": [
+    {
+      "label": "Back to the free test",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "using-the-tools",
-      "title": "Using the free tools",
-      "body": "The tools are free and need no account.",
+      "id": "what-the-service-is",
+      "title": "What the service is",
+      "body": "Attractiveness Test offers free face tests that run in your browser: an overall face score, a facial symmetry test, and a golden ratio face test. Each returns a score and an annotated photo from a front-facing photo you provide.",
       "items": [
         {
-          "title": "For entertainment only",
-          "body": "Scores describe proportions as a computer measures them. They are not medical, psychological or professional advice, and they are not a judgement of how you look to other people."
+          "title": "Entertainment only",
+          "body": "Scores are estimates produced by automated facial analysis and are provided for entertainment only. They are not beauty verdicts, medical assessments, or identity verification."
         },
         {
-          "title": "Photos you may use",
-          "body": "Only test a photo you took or have permission to use, normally of yourself. Do not test photos of people who have not agreed."
-        },
-        {
-          "title": "Results as they come",
-          "body": "Lighting, pose and camera lenses change a measurement. The site does not promise any particular score or that two photos of one face will score alike."
+          "title": "No guarantee of results",
+          "body": "Photo quality, lighting and head position affect every score. We do not promise a specific score, a specific annotation, or that a photo can be measured at all."
         }
       ]
     },
     {
-      "id": "reports-and-codes",
-      "title": "Reports and friend codes",
-      "body": "Paid reports are one-time purchases, with prices shown on the [pricing page](/pricing/).",
+      "id": "your-photos",
+      "title": "Your photos",
+      "body": "You keep all rights to the photos you test. Free tests detect and measure your face in your own browser, so the photo stays on your device and is not sent to us. Do not upload photos of other people without their permission, and do not use the service to harass or rank anyone.",
       "items": [
         {
-          "title": "One order, one report",
-          "body": "Each report option states how many reports it includes. A report is delivered as a page on this site, not as a file or a printed document."
-        },
-        {
-          "title": "Friend codes",
-          "body": "A code from an order can be given to someone else and unlocks one report when it is redeemed. A code cannot be exchanged for money."
-        },
+          "title": "Paid plans and saved results",
+          "body": "Paid plans save your result history so you can compare results over time. Saved results are yours; you can ask us to delete them through the contact page."
+        }
+      ]
+    },
+    {
+      "id": "accounts-and-billing",
+      "title": "Accounts and billing",
+      "body": "A paid plan is a recurring subscription, billed monthly or yearly, and it renews until you cancel. Prices and what each plan includes are shown on the pricing page and apply at the moment you subscribe. Cancelling stops future charges; your plan stays active to the end of the period you already paid for.",
+      "items": [
         {
           "title": "Refunds",
-          "body": "Refunds follow the [refund policy](/refund/), which also says when a purchase cannot be returned."
+          "body": "Refunds follow the refund policy on this site. Request one through the contact form."
         }
       ]
     },
     {
-      "id": "limits-and-changes",
-      "title": "Limits of responsibility and changes",
-      "body": "The site is provided as it is, and it is independent.",
-      "items": [
-        {
-          "title": "No liability for decisions",
-          "body": "The site is not liable for decisions made on the basis of a score, or for interruptions caused by browsers or devices it cannot run on."
-        },
-        {
-          "title": "Independence",
-          "body": "Attractiveness Test is not affiliated with any other face-rating site or app whose name may appear for comparison."
-        },
-        {
-          "title": "Changes to these terms",
-          "body": "These terms may change; the date at the top shows the current version. Continuing to use the site after a change means you accept it. Questions go through the [contact page](/contact/)."
-        }
-      ]
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the site lawfully and for yourself. Do not attempt to break the measurement models, resell results as a service, scrape the site, or present a score as a professional assessment. We may suspend accounts that abuse the service."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "The service is provided as is, without warranties. To the extent the law allows, we are not liable for indirect or consequential loss arising from your use of the site or any score it gives you. Nothing here limits liability that cannot be limited by law."
+    },
+    {
+      "id": "changes-and-contact",
+      "title": "Changes and contact",
+      "body": "We may update these terms as the service changes; the current version always lives on this page. Questions about the terms go through the message form on our contact page, where you can tell us what happened and which account or result it concerns."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Service",
-    "url": "https://site.example/terms/",
+    "name": "Terms of Service – Attractiveness Test",
+    "url": "https://attractivenesstest.space/terms/",
     "publisher": {
       "@type": "Organization",
       "name": "Attractiveness Test",
-      "url": "https://site.example/"
+      "url": "https://attractivenesstest.space/"
     }
   }
 }

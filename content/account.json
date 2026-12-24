@@ -1,0 +1,64 @@
+{
+  "title": "Your Account – Attractiveness Test",
+  "description": "Sign in to see your saved face reports and current plan, manage billing, or request deletion of your data.",
+  "h1": "Your Account",
+  "heroText": "Sign in to see the reports you have saved and the plan you are on. Everything tied to your account is managed from this page.",
+  "ctas": [
+    {
+      "label": "Sign in",
+      "href": "/account/",
+      "primary": true,
+      "action": "google_login"
+    },
+    {
+      "label": "View plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-you-find",
+      "title": "Inside your account",
+      "body": "Your account keeps two things: your saved reports and your plan.",
+      "items": [
+        {
+          "title": "Saved reports",
+          "body": "Every report you choose to keep, listed with its date and scores, so you can compare results over time."
+        },
+        {
+          "title": "Your plan",
+          "body": "The plan you are currently on, what it includes each month, and when the next billing date falls."
+        }
+      ]
+    },
+    {
+      "id": "plan-and-billing",
+      "title": "Plan and billing",
+      "body": "Upgrade, switch or cancel any time from your account. Refunds follow the [refund policy](/refund/). If a charge looks wrong or something on the page does not work, write to us through the [contact form](/contact/) and include the email you signed up with.",
+      "items": [
+        {
+          "title": "Cancelling",
+          "body": "Cancelling stops the next charge. You keep access to paid features until the end of the period you already paid for."
+        }
+      ]
+    },
+    {
+      "id": "photo-privacy",
+      "title": "Your photos",
+      "body": "The test runs on your device: photos you analyse are never uploaded to a server. Only a report you explicitly save is tied to your account, and you can delete any saved report from this page.",
+      "items": [
+        {
+          "title": "Deletion requests",
+          "body": "Want everything removed? Send a deletion request through the [contact form](/contact/) and include the email on the account."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Your Account",
+    "url": "https://attractivenesstest.space/account/"
+  }
+}

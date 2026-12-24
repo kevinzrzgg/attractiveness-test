@@ -1,59 +1,87 @@
 {
-  "title": "Attractiveness Test Cookie Policy",
-  "description": "Which cookies Attractiveness Test sets, what the payment processor sets at checkout, and why your front-facing photo is never part of either.",
+  "title": "Cookie Policy – Attractiveness Test",
+  "description": "Which cookies Attractiveness Test uses: essential session and payment cookies only. No advertising or tracking cookies, and how to control them in your browser.",
   "h1": "Cookie Policy",
-  "heroText": "This page explains which cookies Attractiveness Test uses and what each one is for. In short: the site sets only what a working visit needs, the payment processor sets its own when you buy a report, and your front-facing photo is never sent to a server, so no cookie ever carries it.",
+  "heroText": "Attractiveness Test keeps cookies to a minimum: the ones the site needs to work and to take payments. We use no advertising or cross-site tracking cookies.",
   "ctas": [
     {
-      "label": "Read the Privacy Policy",
+      "label": "Read the privacy policy",
       "href": "/privacy/",
-      "primary": true
+      "primary": false
     }
   ],
   "sections": [
     {
-      "id": "what-cookies-are",
-      "title": "What a cookie is",
-      "body": "A cookie is a small text file a website asks your browser to store. It lets the site recognise your browser on a later visit or during a single session. You can block or delete cookies in your browser settings at any time.",
-      "items": [
-        {
-          "title": "First-party cookies",
-          "body": "Set by the site you are visiting. Ours are limited to the ones listed below."
-        },
-        {
-          "title": "Third-party cookies",
-          "body": "Set by another company's service the site uses. Here that is only the payment processor at checkout."
-        }
-      ]
-    },
-    {
       "id": "cookies-we-use",
-      "title": "Cookies this site uses",
-      "body": "The face analysis runs in your browser, on your device. Nothing about a photo or a score is stored in a cookie.",
-      "items": [
-        {
-          "title": "Essential session cookies",
-          "body": "If you sign in to reach a report you bought, one keeps that session open. Without it you would have to sign in again on every page."
-        },
-        {
-          "title": "Payment processor cookies",
-          "body": "When you buy a report, the payment processor sets its own cookies to keep the checkout safe and remember your fraud checks. These follow the processor's own cookie policy, not ours."
-        },
-        {
-          "title": "What we do not set",
-          "body": "The site sells reports, not attention: it sets no advertising cookies and no cross-site tracking cookies."
-        }
-      ]
+      "title": "Cookies we use",
+      "body": "This site sets only the categories below.",
+      "table": {
+        "caption": "Cookies on Attractiveness Test",
+        "columns": [
+          "Category",
+          "Purpose",
+          "Set by"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Session",
+              "Keeps you signed in to your account and your saved results",
+              "Attractiveness Test"
+            ],
+            "status": "working",
+            "recordKey": "cookie-session",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "Checkout",
+              "Keeps your payment session secure while you subscribe to a plan",
+              "Our payment provider"
+            ],
+            "status": "working",
+            "recordKey": "cookie-checkout",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "Preferences",
+              "Remembers small choices such as a closed notice",
+              "Attractiveness Test"
+            ],
+            "status": "working",
+            "recordKey": "cookie-preferences",
+            "observedAt": "2026-12-10"
+          }
+        ],
+        "lastCheckedAt": "2026-12-10"
+      }
     },
     {
-      "id": "your-choices",
-      "title": "Your choices",
-      "body": "Every browser lets you refuse or delete cookies. If you block the session cookie, reaching a bought report and checkout may stop working, while the free tool keeps running. The details of what we store are in the [Privacy Policy](/privacy/), and the rules for using the site are in the [Terms of Service](/terms/). If a cookie here does something this page does not describe, tell us through the form on the [contact page](/contact/)."
+      "id": "what-we-do-not-use",
+      "title": "What we do not use",
+      "body": "No advertising cookies, no cross-site trackers, and no third-party analytics that follow you around the web. The free face tests need no cookie at all: the measurement runs in your browser and nothing is stored server-side."
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing cookies",
+      "body": "Your browser controls cookies: you can block or delete them in its settings. Blocking the session cookie signs you out of your account and the checkout cookie can interrupt a subscription purchase, so keep those two if you plan to sign in or buy. Deleting cookies does not affect your saved results, which belong to your account."
+    },
+    {
+      "id": "questions",
+      "title": "Questions",
+      "body": "If something on this page is unclear, write to us through the message form on the contact page and tell us which cookie behaviour you saw and on which page."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Cookie Policy"
+    "name": "Cookie Policy – Attractiveness Test",
+    "url": "https://attractivenesstest.space/cookies/",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Attractiveness Test",
+      "url": "https://attractivenesstest.space/"
+    }
   }
 }
