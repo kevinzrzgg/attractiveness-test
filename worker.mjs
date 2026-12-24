@@ -47,6 +47,13 @@ const MEASUREMENT_CONNECT_HOSTS = [
   "https://*.analytics.google.com", "https://www.google.com",
 ];
 
+// The face tool's own hosts (lib/face/landmarker.ts): the MediaPipe WASM
+// runtime loads from jsDelivr (script + fetch), the face_landmarker model is
+// fetched from Google's model storage. Without them in script-src the tool
+// dies on the enforced CSP with data-state="error" and no task_start,
+// task_complete or export can ever be recorded (run_1d011c29-118, 2026-12-24).
+const FACE_TOOL_HOSTS = ["https://cdn.jsdelivr.net", "https://storage.googleapis.com"];
+
 /** `policy` with the measurement hosts (plus `extraHosts`: the site's own Plausible and ad hosts from csp.json) in its connect-src and script-src. */
 export function withMeasurementHosts(policy, extraHosts = []) {
   const parts = String(policy ?? "").split(";").map((part) => part.trim()).filter(Boolean);
@@ -276,7 +283,7 @@ export default {
       const hashes = manifest?.routes?.[routeKey];
       if (Array.isArray(hashes)) {
         const hosts = Array.isArray(manifest.hosts) ? manifest.hosts : [];
-        const scriptSrc = ["script-src 'self' 'wasm-unsafe-eval' blob:", ...hosts, ...hashes.map((hash) => `'${hash}'`)].join(" ");
+        const scriptSrc = ["script-src 'self' 'wasm-unsafe-eval' blob:", ...hosts, ...FACE_TOOL_HOSTS, ...hashes.map((hash) => `'${hash}'`)].join(" ");
         headers.set("Content-Security-Policy", `${headers.get("Content-Security-Policy")}; ${scriptSrc}; worker-src 'self' blob:`);
       } else if (manifest) {
         console.warn(`csp-route-unmapped:${routeKey} — withholding script-src (fail-open)`);
@@ -290,7 +297,7 @@ export default {
     if ((headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
       const policy = headers.get("Content-Security-Policy") ?? "";
       const manifest = await loadCspManifest(env, request.url);
-      headers.set("Content-Security-Policy", withMeasurementHosts(policy, Array.isArray(manifest?.hosts) ? manifest.hosts : []));
+      headers.set("Content-Security-Policy", withMeasurementHosts(policy, [...(Array.isArray(manifest?.hosts) ? manifest.hosts : []), ...FACE_TOOL_HOSTS]));
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
