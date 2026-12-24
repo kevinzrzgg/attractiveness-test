@@ -56,8 +56,19 @@ export function withMeasurementHosts(policy, extraHosts = []) {
     let at = named(directive);
     if (at < 0) {
       // No default-src either: spell the directive out so the measurement hosts
-      // are allowed even when the rest of the header only names base-uri.
-      parts.push(fallback < 0 ? directive : `${directive} ${parts[fallback].split(/\s+/).slice(1).join(" ")}`.trim());
+      // are allowed even when the rest of the header only names base-uri. When
+      // this fallback CREATES script-src (the enforced manifest above did not
+      // run), 'self' and 'unsafe-inline' must ride along: a script-src naming
+      // only the measurement hosts would block every first-party chunk and
+      // inline bootstrap script — strictly more broken than no directive at
+      // all (attractiveness-test production, 2026-12-24). 'unsafe-inline' is
+      // the sanctioned fallback here because the per-route hashes the enforced
+      // header uses are exactly what is missing in this fail-open case; when
+      // the enforced header did set script-src, its hashes and 'self' are kept
+      // and browsers ignore the redundant 'unsafe-inline' beside hashes.
+      parts.push(fallback < 0
+        ? `${directive} ${directive === "script-src" ? "'self' 'unsafe-inline'" : "'self'"}`
+        : `${directive} ${parts[fallback].split(/\s+/).slice(1).join(" ")}`.trim());
       at = parts.length - 1;
     }
     const [name, ...sources] = parts[at].split(/\s+/);
