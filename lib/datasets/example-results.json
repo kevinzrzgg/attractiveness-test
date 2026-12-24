@@ -1,0 +1,48 @@
+{
+  "generatedBy": "checks/compute-example.mjs",
+  "note": "Scores produced by the real browser tool on the site's own sample photos.",
+  "samples": [
+    {
+      "src": "/images/sample-face.jpg",
+      "label": "Sample: daylight selfie",
+      "alt": "The site's sample daylight selfie photo, scored by the test",
+      "overall": 45,
+      "band": "Below average",
+      "subs": [
+        {
+          "label": "Symmetry",
+          "value": 40
+        },
+        {
+          "label": "Proportion",
+          "value": 66
+        },
+        {
+          "label": "Golden ratio",
+          "value": 30
+        }
+      ]
+    },
+    {
+      "src": "/images/sample-face-2.jpg",
+      "label": "Sample: second portrait",
+      "alt": "The site's second sample portrait photo, scored by the test",
+      "overall": 55,
+      "band": "Average",
+      "subs": [
+        {
+          "label": "Symmetry",
+          "value": 72
+        },
+        {
+          "label": "Proportion",
+          "value": 64
+        },
+        {
+          "label": "Golden ratio",
+          "value": 24
+        }
+      ]
+    }
+  ]
+}

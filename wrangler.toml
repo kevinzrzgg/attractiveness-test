@@ -46,10 +46,17 @@ SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_6f60a179-dc5"
 WAFFO_STORE_ID = "STO_2FHDvwjCQDBTpw6pQnnIgY"
 # This site's verified Waffo TEST products (store STO_2FHDvwjCQDBTpw6pQnnIgY, tagged
-# shipsite_project_id=prj_6f60a179-dc5, $7.99 once / $12.99 once). Live products are
-# registered in the live store only at go-live, so [env.production.vars] gets its own ids then.
-WAFFO_PRODUCT_DEEP_REPORT = "PROD_24uj1Fio79cTyRdLSSdlkb"
-WAFFO_PRODUCT_REPORTS_3_PACK = "PROD_7166ZhABy5cNi1swSMQUi4"
+# shipsite_project_id=prj_6f60a179-dc5): Pro $4.99/mo + $2 first-month coupon, Pro $49/yr,
+# Studio $9.99/mo, Studio $99/yr, Deep Report $7.99 once, 3 Report Pack $12.99 once.
+# Live versions of these products are registered only at go-live, so [env.production.vars]
+# gets its own ids then.
+WAFFO_PRODUCT_PRO = "PROD_6qWKMNaveuJlL2L3bwFY3V"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_3dd3ncieFuZXtPUIJpzIfI"
+WAFFO_PRODUCT_STUDIO = "PROD_3VtC9MZ70S1qF91A1BEnxi"
+WAFFO_PRODUCT_STUDIO_ANNUAL = "PROD_6lvvOwZU7QhcFXC4OVrub8"
+WAFFO_PRODUCT_DEEP_REPORT = "PROD_6tpPo26MQLzd5sdYRHFuR6"
+WAFFO_PRODUCT_REPORTS_3_PACK = "PROD_3FEDBexahBhiKXESlnB2ff"
+WAFFO_COUPON_PRO_INTRO = "CPN_6ZZISNa2wNzeum81ek1sq8"
 
 [env.production]
 name = "attractiveness-test"

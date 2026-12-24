@@ -1,47 +1,37 @@
 {
-  "title": "Attractiveness Test Pricing – Plans from $4.99 a Month",
-  "description": "Free face scoring plus Plus and Pro plans with monthly deep reports and full result history. See what each plan costs and what it unlocks.",
+  "title": "Attractiveness Test Pricing – Plans from $2 for Your First Month",
+  "description": "Free face scoring in your browser. Plus is $4.99 a month for 5 deep report credits monthly, or $49 a year; Pro is $9.99 a month for 20 credits, or $99 a year.",
   "h1": "Attractiveness Test pricing",
-  "heroText": "Attractiveness Test plans are for anyone who wants more than the free browser test: recurring deep reports, a full result history and friend codes to share a report. The prices on this page are the only ones the site charges, and the free test stays free on every plan.",
+  "heroText": "The face score, symmetry test and golden ratio test stay free. Paying adds deep reports: a written walkthrough of every measurement on your photo. Plus starts at $2 for your first month, Pro at $9.99 a month, and both tiers have a yearly price. The prices on this page are the only ones the site charges.",
   "ctas": [
     {
-      "label": "Get Plus for $1",
-      "href": "/account/",
+      "label": "Start Plus — $2 first month, then $4.99 a month",
+      "href": "/api/pay/checkout?plan=pro",
       "primary": true,
       "action": "checkout",
       "product": "plus",
-      "provider": "stripe"
+      "offer": "plus-intro",
+      "provider": "waffo"
     },
     {
-      "label": "Get Plus yearly",
-      "href": "/account/",
-      "primary": false,
-      "action": "checkout",
-      "product": "plus_yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro",
-      "href": "/account/",
+      "label": "Get Pro — $9.99 a month",
+      "href": "/api/pay/checkout?plan=studio",
       "primary": false,
       "action": "checkout",
       "product": "pro",
-      "provider": "stripe"
+      "provider": "waffo"
     },
     {
-      "label": "Get Pro yearly",
-      "href": "/account/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro_yearly",
-      "provider": "stripe"
+      "label": "Take the free test",
+      "href": "/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Choose a plan below. Every paid plan keeps the free browser test working exactly as it does today.",
+      "body": "Choose a plan below. Every plan keeps the free browser test working exactly as it does today.",
       "items": [
         {
           "title": "Free – $0",
@@ -49,19 +39,19 @@
         },
         {
           "title": "Plus – $4.99 a month",
-          "body": "For regular users. 5 deep reports per month, all result history saved, and friend codes are not included. Your first month for $1 — then $4.99/mo. New customers only."
+          "body": "For regular users. 5 deep report credits are added every month, and all result history is saved. The $2 first month is for new customers; from the second month the plan renews at $4.99 a month until you cancel."
         },
         {
-          "title": "Plus yearly – $4.08 a month",
-          "body": "The same 5 deep reports per month and full history, at $49 billed yearly. Save 18% against paying monthly."
+          "title": "Plus yearly – $49 a year",
+          "body": "The same Plus at $4.08 a month equivalent: 60 deep report credits are added on each yearly payment and all result history is saved. Save 18% against paying monthly."
         },
         {
           "title": "Pro – $9.99 a month",
-          "body": "For heavy users and creators. 20 deep reports per month, all result history saved, and 2 friend codes per report to share a result privately."
+          "body": "For heavy users and creators. 20 deep report credits are added every month, all result history is saved, and 2 friend codes a month let a friend open a report free. Everything in Plus is included."
         },
         {
-          "title": "Pro yearly – $8.25 a month",
-          "body": "The same 20 deep reports and 2 friend codes per report, at $99 billed yearly. Save 17% against paying monthly."
+          "title": "Pro yearly – $99 a year",
+          "body": "The same Pro at $8.25 a month equivalent: 240 deep report credits and 24 friend codes are added on each yearly payment. Save 17% against paying monthly."
         }
       ]
     },
@@ -82,6 +72,7 @@
       "table": {
         "caption": "Attractiveness Test plans compared",
         "columns": [
+          "Plan",
           "Free",
           "Plus",
           "Pro"
@@ -89,53 +80,58 @@
         "rows": [
           {
             "cells": [
-              "Deep reports per month",
+              "Deep report credits per payment",
               "0",
-              "5"
+              "5 a month (60 on yearly)",
+              "20 a month (240 on yearly)"
             ],
             "status": "working",
             "recordKey": "plan-deep-reports",
-            "observedAt": "2026-12-10"
+            "observedAt": "2026-12-24"
           },
           {
             "cells": [
               "Result history",
               "not saved",
+              "all saved",
               "all saved"
             ],
             "status": "working",
             "recordKey": "plan-history",
-            "observedAt": "2026-12-10"
+            "observedAt": "2026-12-24"
           },
           {
             "cells": [
-              "Friend codes per report",
+              "Friend codes",
               "0",
-              "0"
+              "0",
+              "2 a month"
             ],
             "status": "working",
             "recordKey": "plan-friend-codes",
-            "observedAt": "2026-12-10"
+            "observedAt": "2026-12-24"
           },
           {
             "cells": [
               "First month offer",
               "–",
-              "$1 for new customers"
+              "$2 for new customers",
+              "–"
             ],
             "status": "working",
             "recordKey": "plan-intro",
-            "observedAt": "2026-12-10"
+            "observedAt": "2026-12-24"
           },
           {
             "cells": [
               "Price",
               "$0",
-              "$4.99/mo or $49/yr"
+              "$4.99/mo or $49/yr",
+              "$9.99/mo or $99/yr"
             ],
             "status": "working",
             "recordKey": "plan-price",
-            "observedAt": "2026-12-10"
+            "observedAt": "2026-12-24"
           }
         ]
       }
@@ -143,21 +139,25 @@
     {
       "id": "faq",
       "title": "Billing questions",
-      "body": "Four answers most buyers ask before they pay. Anything else, message us through the contact page."
+      "body": "Five answers most buyers ask before they pay. Anything else, message us through the contact page."
     }
   ],
   "faq": [
     {
       "question": "What is a deep report?",
-      "answer": "A deep report is the paid version of a result: your face score broken down with the symmetry, proportion and golden ratio subscores explained on an annotated photo. The free test gives you the score in the browser; the deep report is what the paid plans add each month."
+      "answer": "A deep report is the paid version of a result: your face score broken down with the symmetry, proportion and golden ratio subscores explained on an annotated photo. The free test gives you the score in the browser; deep report credits are what the paid plans add."
     },
     {
-      "question": "How does the $1 first month work?",
-      "answer": "New customers pay $1 for their first month of Plus, then $4.99 a month from the second month. It is a real charge that recurs unless you cancel, and it applies only to your first month."
+      "question": "How does the $2 first month work?",
+      "answer": "New customers pay $2 for their first month of Plus, then $4.99 a month from the second month. It is a real charge that recurs unless you cancel, and it applies only to your first month of your first subscription."
+    },
+    {
+      "question": "What happens to unused credits?",
+      "answer": "Credits are added to your account on every payment: 5 a month on Plus, 20 a month on Pro — 60 and 240 on the yearly plans, added on each yearly payment. They stay available while your account is open, so a month you do not use is not lost."
     },
     {
       "question": "Can I cancel any time?",
-      "answer": "Yes. Cancel from [your account](/account/) and the plan stops renewing at the end of the period you already paid for. Nothing else changes: the free browser test keeps working."
+      "answer": "Yes. Message us through the [contact page](/contact/) and we cancel the subscription the same day: it stops renewing at the end of the period you already paid for, and credits you have not used stay on the account. Nothing else changes: the free browser test keeps working."
     },
     {
       "question": "Do you offer refunds?",

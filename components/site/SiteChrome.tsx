@@ -30,7 +30,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
     .filter((t) => t.id !== "attractiveness-test")
     .map((t) => ({ label: (t as { navLabel?: string; title: string }).navLabel ?? (t as { title: string }).title, href: (t as { route?: string }).route ?? "" }))
     .filter((l) => l.href);
-  const guides = ["/attractiveness-scale/", "/face-measurements/", "/what-is-an-attractiveness-test/"];
+  const guides = ["/face-attractiveness-score/", "/face-measurements/", "/what-is-an-attractiveness-test/"];
   const faceTests = [
     ...siblings,
     ...(config.routes ?? [])
@@ -52,7 +52,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         </Link>
       }
       links={navLinks(nav.filter((l) => l.href !== "/pricing/"), pathname)}
-      group={{ label: ui.chrome.faceTests, links: navLinks(faceTests, pathname) }}
+      group={{ label: ui.chrome.guides, links: navLinks(faceTests, pathname) }}
       actions={
         <>
           <AccountArea />
@@ -64,13 +64,6 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
     />
   );
 }
-
-const LEGAL: LinkLike[] = [
-  { label: "Privacy Policy", href: "/privacy/" },
-  { label: "Terms of Service", href: "/terms/" },
-  { label: "Cookie Policy", href: "/cookies/" },
-  { label: "Refund Policy", href: "/refund/" },
-];
 
 export function SiteFooter({ config }: { config: SiteConfig }) {
   const ui = uiStringsFor("en");
@@ -90,13 +83,6 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
               </>
             ) : null}
           </p>
-          <ul className="at-footer-legal">
-            {LEGAL.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href}>{l.label}</Link>
-              </li>
-            ))}
-          </ul>
           <p>© {new Date().getFullYear()} {ui.chrome.copyright}</p>
         </>
       }

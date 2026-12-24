@@ -2,9 +2,10 @@ import type { PageContent } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { PageShell } from "@/components/site/SiteChrome";
-import { Faq, BackToTool, paragraphs } from "@/components/site/PageBits";
+import { Faq, paragraphs } from "@/components/site/PageBits";
 import { Section, Closing } from "@/components/Layout";
 import { PLANS } from "@/lib/pricing";
+import { BillingToggle } from "@/components/native/PricingBilling";
 import { WeekResults } from "@/components/site/WeekResults";
 
 const ui = uiStringsFor("en");
@@ -18,19 +19,22 @@ export default function Page({ content, config }: { content: PageContent; config
   return (
     <PageShell config={config}>
       <Section id="plans" title={content.h1} level={1} lead={content.heroText}>
-        <p className="at-fine">Page last updated <time dateTime="2026-12-13">13 December 2026</time></p>
+        <p className="at-fine">Page last updated <time dateTime="2026-12-24">24 December 2026</time></p>
         {plans ? paragraphs(plans.body) : null}
-        <p className="at-fine" data-shipsite-offer-terms>{ui.pricing.paidNote}</p>
         <p className="at-fine" data-shipsite-refund-cancel>
-          Both paid plans are a one-time payment, so nothing renews and there is nothing to cancel. A full refund is given when the report never arrives, will not open, or you were charged twice.{" "}
+          Pro and Studio renew until you cancel; cancelling stops the next charge and keeps the credits you have not used. The Credit Pack is a one-time payment with nothing to cancel. A full refund is given when a report never arrives, will not open, or you were charged twice.{" "}
           <a href="/refund/">Read the refund policy</a>.
         </p>
+        <BillingToggle />
         <WeekResults />
         <div className="at-plans ss-cards">
           {PLANS.map((p) => (
-            <article key={p.id} className="at-tier" data-featured={p.featured ? "" : undefined} data-shipsite-tier={p.id}>
+            <article key={p.id} className="at-tier" data-period={p.period} data-featured={p.featured ? "" : undefined} data-shipsite-tier={p.id}>
               <h3>{p.name}</h3>
-              <p className="at-price">{p.priceLabel}</p>
+              <p className="at-price">
+                <span className="at-price-num">{p.priceLabel}</span>
+                {p.per ? <span className="at-price-per"> {p.per}</span> : null}
+              </p>
               <p>{p.gain}</p>
               <ul>
                 {p.benefits.map((b) => (
@@ -38,7 +42,7 @@ export default function Page({ content, config }: { content: PageContent; config
                 ))}
               </ul>
               {p.hrefFree ? (
-                <a className="ss-primary at-secondary" href={p.hrefFree}>
+                <a className="ss-secondary" href={p.hrefFree}>
                   {p.cta}
                 </a>
               ) : (
@@ -48,6 +52,8 @@ export default function Page({ content, config }: { content: PageContent; config
                   data-shipsite-checkout
                   data-product={p.id}
                   data-shipsite-cta="paid"
+                  data-shipsite-moment="page"
+                  data-shipsite-offer={p.offer?.id ?? p.id}
                   data-tier={p.id}
                 >
                   {p.cta}
@@ -88,7 +94,7 @@ export default function Page({ content, config }: { content: PageContent; config
         </Section>
       ) : null}
       {billing ? <Faq items={content.faq} title={billing.title} lead={billing.body} /> : null}
-      <Closing id="back-to-tool" title="Start with the free test" line="The score on your photo costs nothing. Pay only if you want the full written report." action={<a className="ss-primary" href="/#tool">{content.ctas?.[0]?.label ?? "Score my face free"}</a>} />
+      <Closing id="back-to-tool" title="Start with the free test" line="The score on your photo costs nothing. Pay only if you want every measurement explained." action={<a className="ss-primary" href="/#tool">{ui.report.tryFree}</a>} />
     </PageShell>
   );
 }

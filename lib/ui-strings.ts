@@ -12,10 +12,13 @@ export type UiStrings = {
   dropHint: string;
   sample: string;
   sampleLoading: string;
+  exampleTag: string;
+  exampleNote: string;
   start: string;
   startNotReady: string;
   startHint: string;
   working: string;
+  resultIdle: string;
   loadingModel: string;
   detecting: string;
   measuring: string;
@@ -36,6 +39,8 @@ export type UiStrings = {
   symmetryNote: string;
   proportionNote: string;
   goldenNote: string;
+  thirdsLabel: string;
+  thirdsZones: { upper: string; middle: string; lower: string };
   tiltWarning: string;
   yawWarning: string;
   goodPosing: string;
@@ -47,9 +52,10 @@ export type UiStrings = {
   skipToContent: string;
   footerNote?: string;
   contact: { emailLabel: string; messageLabel: string; send: string; sending: string; sent: string; failed: string; invalid: string };
-  pricing: { comingSoon: string; salesPaused: string; entryOffer: string; paidNote: string };
+  pricing: { comingSoon: string; entryOffer: string; entryTerms: string; resultTitle: string; resultBullets: string[]; freeKeeps: string; paidNote: string };
   report: { codeLabel: string; redeem: string; loading: string; notFound: string; alreadyUsed: string; signIn: string; signOut: string; remaining: (n: number) => string; noReports: string; redeemed: string; enterCode: string; notYet: string; tryFree: string };
-  chrome: { support: string; yourReport: string; pricing: string; privacy: string; terms: string; cookies: string; refunds: string; faceTests: string; copyright: string };
+  chrome: { support: string; yourReport: string; pricing: string; privacy: string; terms: string; cookies: string; refunds: string; faceTests: string; guides: string; copyright: string };
+  account: { loading: string; signInError: string; signInLead: string; accountLabel: string; planLabel: string; quotaLabel: string; savedLabel: string; noSaved: string; manage: string; viewPlans: string };
 };
 
 const en: Omit<UiStrings, "language" | "t"> = {
@@ -60,10 +66,13 @@ const en: Omit<UiStrings, "language" | "t"> = {
   dropHint: "Front-facing, one face, good light. JPG or PNG up to {mb} MB. It never leaves this device.",
   sample: "Try the sample photo",
   sampleLoading: "Loading the sample photo",
+  exampleTag: "Sample",
+  exampleNote: "Real runs of this test on its sample photos — try one yourself above.",
   start: "Rate my face",
   startNotReady: "Add your photo first",
   startHint: "Add a photo to start",
   working: "Working",
+  resultIdle: "Your score, the sub-scores and the drawing on your photo land here once the test runs.",
   loadingModel: "Loading the face model (about 14 MB, once)",
   detecting: "Finding the face and its 478 points",
   measuring: "Measuring symmetry and proportion",
@@ -74,7 +83,7 @@ const en: Omit<UiStrings, "language" | "t"> = {
   noFaceChecks: ["One face, large enough to fill a good part of the frame", "Eyes looking straight at the camera", "Even light on both sides of the face, nothing covering it"],
   noFaceNext: "Pick a different photo, or see how the result looks with the sample photo.",
   outOf: "out of 100",
-  names: { "Face length: width": "Face length: width", "Mouth: nose": "Mouth width: nose width", "Eye gap: eye width": "Gap between the eyes: eye width", "Lip to chin: nose to lip": "Lip to chin: nose to lip", brows: "Brows", "eye corners": "Eye corners", eyelids: "Eyelids", cheeks: "Cheeks", jawline: "Jawline", "mouth corners": "Mouth corners", nostrils: "Nostrils" },
+  names: { "Face length: width": "Face length: width", "Nose to mouth width": "Nose to mouth width", "Eye width to nose width": "Eye width to nose width", "Lip to chin: nose to lip": "Lip to chin: nose to lip", brows: "Brows", "eye corners": "Eye corners", eyelids: "Eyelids", cheeks: "Cheeks", jawline: "Jawline", "mouth corners": "Mouth corners", nostrils: "Nostrils" },
   symmetry: "Symmetry",
   proportion: "Proportion",
   golden: "Golden ratio",
@@ -82,7 +91,9 @@ const en: Omit<UiStrings, "language" | "t"> = {
   drawnOnPhoto: "Drawn on your photo", legendCentre: "The amber line is your face's centre.", legendPairs: "Teal pairs match well; coral pairs differ most.", against: "against", leftRight: (name, l, r) => `${name}: left ${l}%, right ${r}%`,
   symmetryNote: "How closely the left and right halves of your face mirror each other.",
   proportionNote: "How the lengths of your face's three zones compare.",
-  goldenNote: "How close four of your face's distances sit to 1.618.",
+  goldenNote: "How close your proportions sit to the golden ratio references.",
+  thirdsLabel: "Facial thirds",
+  thirdsZones: { upper: "upper", middle: "middle", lower: "lower" },
   tiltWarning: "Your head is tilted in this photo, which lowers the symmetry score. A straight-on shot reads fairer.",
   yawWarning: "Your face is turned away from the camera, which lowers the score. A front-facing shot reads fairer.",
   goodPosing: "Your face is square to the camera, so this reading is a fair one.",
@@ -90,7 +101,7 @@ const en: Omit<UiStrings, "language" | "t"> = {
   downloadPhoto: "Download this photo",
   errors: {
     noFace: "No face found. Use a front-facing photo with one face and good light.",
-    unreadable: "This file could not be opened as a picture. Try a JPG or PNG.",
+    unreadable: "We couldn't read that file as an image. Try a JPG or PNG photo.",
     tooLarge: "This picture is over {mb} MB. Choose a smaller one.",
     modelUnavailable: "The face model could not load. Check your connection and try again.",
   },
@@ -101,11 +112,15 @@ const en: Omit<UiStrings, "language" | "t"> = {
   report: { codeLabel: "Friend code", redeem: "Open the report", loading: "Opening", notFound: "No report matches this code. Check it and try again.", alreadyUsed: "This code has already been used.", signIn: "Sign in with Google to open your reports", signOut: "Sign out", remaining: (n) => `${n} ${n === 1 ? "report" : "reports"} left on this account`, noReports: "This account has no reports yet.", redeemed: "Code redeemed.", enterCode: "Enter a friend code first.", notYet: "Deep Reports and friend codes are not open yet: the site launches free first, and every face test on it needs no account. When paid reports open, they will appear on this page.", tryFree: "Take the free test" },
   pricing: {
     comingSoon: "Coming soon",
-    salesPaused: "Deep Reports are not on sale yet. The free test is fully available and needs no account.",
-    entryOffer: "Get Deep Report — $7.99 once",
-    paidNote: "Free gives the full test with no limit: a 0–100 score, the sub-scores, a short reading, and the drawing on your photo. Deep Report ($7.99 once) adds the written report of about 30 measurements. The 3-pack is $12.99 once for three of those reports. One-time payment. Nothing renews, so there is nothing to cancel. Full refund within 7 days.",
+    entryOffer: "Start Pro — $2 for your first month",
+    entryTerms: "Then $4.99 a month. Cancel anytime.",
+    resultTitle: "Want every measurement explained?",
+    resultBullets: ["5 deep report credits every month", "Your first month is $2, then $4.99 a month", "Full result history saved to your account"],
+    freeKeeps: "The score on screen stays free — the plan is only for the written reports.",
+    paidNote: "Free keeps the full test with no limit: a 0–100 score, the sub-scores, a short reading, and the drawing on your photo. Pro adds deep report credits — $2 for your first month, then $4.99 a month for 5 credits monthly; Studio gives 20 a month plus friend codes. A Credit Pack is $12.99 once for 3 reports that never expire.",
   },
-  chrome: { support: "Support", yourReport: "Your report", pricing: "Pricing", privacy: "Privacy", terms: "Terms", cookies: "Cookies", refunds: "Refunds", faceTests: "Face tests", copyright: "Attractiveness Test" },
+  chrome: { support: "Support", yourReport: "Your report", pricing: "Pricing", privacy: "Privacy", terms: "Terms", cookies: "Cookies", refunds: "Refunds", faceTests: "Face tests", guides: "Guides", copyright: "Attractiveness Test" },
+  account: { loading: "Checking your account", signInError: "Your account could not be checked. Refresh the page and try again.", signInLead: "Sign in to see your plan, your report credits and your saved reports.", accountLabel: "Account", planLabel: "Plan", quotaLabel: "Report credits left", savedLabel: "Saved reports", noSaved: "None yet — reports you buy appear here", manage: "Manage subscription", viewPlans: "View plans" },
 };
 
 export function uiStringsFor(language: string): UiStrings {

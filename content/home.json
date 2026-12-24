@@ -1,7 +1,7 @@
 {
   "title": "Attractiveness Test – Free AI Face Score in Your Browser",
   "description": "Free attractiveness test in your browser: one front-facing photo, a 0-100 score and symmetry, proportion and golden-ratio subscores. No sign-up, photo never uploaded.",
-  "h1": "Free Attractiveness Test",
+  "h1": "Attractiveness Test: How Attractive Is My Face?",
   "heroText": "Score your face in seconds. Upload or take one front-facing photo and the test returns an overall score from 0 to 100, plus subscores for facial symmetry, facial proportions and the golden ratio. Everything runs in your browser: your photo is measured on your device and never uploaded, and there is no sign-up. When you want one measurement in more detail, [the symmetry test](/facial-symmetry-test/) and [the golden ratio face test](/golden-ratio-face-test/) each go deeper on a single reading.",
   "ctas": [
     {
@@ -174,7 +174,7 @@
     {
       "id": "get-started",
       "title": "Ready when you are",
-      "body": "One photo is all it takes. [Score my face now](/)"
+      "body": "One photo is all it takes. [Score my face now](#tool)"
     }
   ],
   "faq": [

@@ -86,19 +86,30 @@ export function BackToTool({ title, line, actionLabel, toolId = "tool", href, id
   return <Closing id={id} title={title} line={line} action={<a className="ss-primary" href={href ?? "#" + toolId}>{actionLabel}</a>} />;
 }
 
-export function Faq({ items = [], title = "Questions people ask", lead }: { items?: Array<{ question: string; answer: string }>; title?: string; lead?: string }) {
+export function Faq({ items = [], title = "Questions people ask", lead, plain }: { items?: Array<{ question: string; answer: string }>; title?: string; lead?: string; plain?: boolean }) {
   if (items.length === 0) return null;
   return (
     <Section id="faq" title={title}>
       {lead ? <p className="at-faq-lead">{rich(lead)}</p> : null}
-      <div className="at-faq">
-        {items.map((f, i) => (
-          <details key={i}>
-            <summary>{f.question}</summary>
-            <p>{rich(f.answer)}</p>
-          </details>
-        ))}
-      </div>
+      {plain ? (
+        <div className="at-faq-plain">
+          {items.map((f, i) => (
+            <div key={i}>
+              <h3>{f.question}</h3>
+              <p>{rich(f.answer)}</p>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="at-faq">
+          {items.map((f, i) => (
+            <details key={i}>
+              <summary>{f.question}</summary>
+              <p>{rich(f.answer)}</p>
+            </details>
+          ))}
+        </div>
+      )}
     </Section>
   );
 }

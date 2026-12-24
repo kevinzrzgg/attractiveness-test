@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState, type DragEvent } from "react";
 import { PrimaryAction } from "@/components/Layout";
+import GuideFace from "@/components/site/GuideFace";
+import { OfferCard } from "@/components/Paywall";
+import { ENTRY_OFFER } from "@/lib/pricing";
 import { analysePhoto } from "@/lib/face/analyse";
 import { track } from "@/lib/shipsite-events";
 import { worstPairs, RATIO_DECIMALS, type FaceMeasure, type Landmarks } from "@/lib/face/measure";
@@ -57,7 +60,7 @@ function Overlay({ points, m, mode }: { points: Landmarks; m: FaceMeasure; mode:
     const all = [...m.pairs];
     return all.map((p, i) => ({ p, i })).filter(({ p }) => worst.includes(p)).map(({ p, i }) => ({ p, ab: pairs[i] ?? [0, 0], n: names[i] ?? "" }));
   };
-  const ratioLines: Array<[number, number]> = [[10, 152], [234, 454], [8, 168], [70, 334], [61, 291], [48, 278], [2, 152], [10, 8]];
+
   return (
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       {/* centre line: roll-corrected face axis */}
@@ -74,10 +77,12 @@ function Overlay({ points, m, mode }: { points: Landmarks; m: FaceMeasure; mode:
           )
         : null}
       {mode !== "symmetry"
-        ? m.ratios.map((r, i) => {
-            const ab = ratioLines[i];
-            return ab ? line(ab[0], ab[1], r.deviation < 0.3 ? "#f4b840" : "#ff7a6b", 0.45, "3 2", `r${i}`) : null;
-          })
+        ? m.ratios.map((r, i) => (
+            <g key={`r${i}`}>
+              {line(r.a[0], r.a[1], r.deviation < 0.3 ? "#f4b840" : "#ff7a6b", 0.45, "3 2", `ra${i}`)}
+              {line(r.b[0], r.b[1], r.deviation < 0.3 ? "#f4b840" : "#ff7a6b", 0.45, "3 2", `rb${i}`)}
+            </g>
+          ))
         : null}
       {mode !== "golden"
         ? [10, 168, 8, 152].map((pt, i) => (i < 3 ? line(pt, [168, 8, 152][i], "#ffffff", 0.2, "1 2", `t${i}`) : null))
@@ -213,11 +218,11 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
     setError(null);
   }
 
-  /** The start button: runs a photo that is ready, or asks for one. */
+  /** The start button: runs a photo that is ready, or asks for one. After a no-face
+   * reading it opens the picker again — re-running the same photo reads the same way. */
   async function start() {
     if (phase === "success") return reset();
-    const ready = !!analyseUrl.current && (phase === "idle" || phase === "guidance");
-    if (!ready) return inputRef.current?.click();
+    if (phase === "guidance" || !analyseUrl.current) return inputRef.current?.click();
     const prepared = downscaleJob.current ? await downscaleJob.current : null;
     const url = prepared ?? analyseUrl.current;
     if (!url) return inputRef.current?.click();
@@ -274,8 +279,8 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
               aria-label={ui.choosePhotoVerb}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
             >
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0d4f57" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="12" cy="12" r="3.2" /><path d="M12 9.5V6M10.4 7.4 12 6l1.6 1.4" /></svg>
-              <span style={{ fontWeight: 600 }}>{ui.choosePhoto}</span>
+              <GuideFace />
+              <span className="at-invite">{ui.choosePhoto}</span>
               <p className="at-hint">{ui.dropHint}</p>
             </div>
           )}
@@ -298,6 +303,7 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
             <PrimaryAction
               data-jtbd-action="start"
               disabled={phase === "working"}
+              aria-disabled={phase === "guidance" || (phase === "idle" && !src) ? "true" : undefined}
               onClick={() => void start()}
               hint={phase !== "success" && !src ? ui.startHint : undefined}
             >
@@ -309,6 +315,11 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
           </div>
         </div>
         <div className="ss-tool-part" data-tool-output={phase === "success" || phase === "guidance" ? "" : undefined} aria-live="polite">
+          {phase === "idle" ? (
+            <div className="at-waiting">
+              <p>{ui.resultIdle}</p>
+            </div>
+          ) : null}
           {phase === "working" ? (
             <div className="at-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={ui.working}>
               <span>{stage}</span>
@@ -341,8 +352,16 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
                 {m.roll > 4 ? <li>{ui.tiltWarning}</li> : null}
                 {m.yaw > 0.5 ? <li>{ui.yawWarning}</li> : null}
                 {m.roll <= 4 && m.yaw <= 0.5 ? <li>{ui.goodPosing}</li> : null}
+                {mode === "golden" ? (
+                  <li>
+                    {ui.thirdsLabel}:{" "}
+                    {m.thirds
+                      .map((t) => `${ui.thirdsZones[t.name as keyof typeof ui.thirdsZones]} ${Math.round((t.length / m.thirds.reduce((s, x) => s + x.length, 0)) * 100)}%`)
+                      .join(", ")}
+                  </li>
+                ) : null}
                 {mode !== "symmetry" && points
-                  ? m.ratios.slice(0, 3).map((r) => (
+                  ? m.ratios.map((r) => (
                       <li key={r.id}>
                         {ui.names[r.label] ?? r.label}: <b>{r.value.toFixed(RATIO_DECIMALS)}</b> {ui.against} {r.target}
                       </li>
@@ -363,19 +382,13 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
                   {ui.downloadPhoto}
                 </a>
               </p>
-              <div className="at-offer" data-shipsite-paywall="result">
-                <p>{ui.pricing.paidNote}</p>
-                <p>
-                  <a
-                    className="ss-plan-cta"
-                    href="/api/pay/checkout?plan=deep-report"
-                    data-shipsite-checkout
-                    data-product="deep-report"
-                    data-shipsite-cta="paid"
-                    data-tier="deep-report"
-                  >{ui.pricing.entryOffer}</a>
-                </p>
-              </div>
+              <OfferCard
+                moment="result"
+                offer={{ id: ENTRY_OFFER.id, tierId: ENTRY_OFFER.tierId, button: ui.pricing.entryOffer, terms: ui.pricing.entryTerms, href: ENTRY_OFFER.href }}
+                title={ui.pricing.resultTitle}
+                bullets={ui.pricing.resultBullets}
+                workaround={ui.pricing.freeKeeps}
+              />
             </div>
           ) : null}
         </div>

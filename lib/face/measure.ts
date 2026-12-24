@@ -115,10 +115,12 @@ export function measureFace(points: Landmarks): FaceMeasure {
 
   // Golden ratios.
   const eyeWidth = (dist(p[33], p[133]) + dist(p[362], p[263])) / 2;
+  const noseWidth = dist(p[48], p[278]);
   const ratios: Ratio[] = [
     ratio("face", "Face length: width", [10, 152], [234, 454], dist(p[10], p[152]) / width, GOLDEN),
-    ratio("mouth", "Mouth: nose", [61, 291], [48, 278], dist(p[61], p[291]) / dist(p[48], p[278]), GOLDEN),
-    ratio("eyes", "Eye gap: eye width", [133, 362], [33, 133], dist(p[133], p[362]) / eyeWidth, 1),
+    ratio("mouth", "Nose to mouth width", [61, 291], [48, 278], dist(p[61], p[291]) / noseWidth, GOLDEN),
+    // Neoclassical canon: the nose's base width matches one eye's width, so this pair reads against 1, not 1.618.
+    ratio("eyes", "Eye width to nose width", [33, 133], [48, 278], eyeWidth / noseWidth, 1),
     ratio("lip", "Lip to chin: nose to lip", [17, 152], [2, 17], dist(p[17], p[152]) / dist(p[2], p[17]), GOLDEN),
   ];
   const ratioScore = (1 - ratios.reduce((s, r) => s + r.deviation, 0) / ratios.length) * 100;

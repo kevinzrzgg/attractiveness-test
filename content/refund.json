@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "First-month offer",
-          "body": "New customers get their first month of Plus for $1, then $4.99/mo. The offer applies once, on the first billing cycle, and the plan keeps renewing at the regular price unless you cancel."
+          "body": "New customers get their first month of Pro for $2, then $4.99/mo. The offer applies once, on the first billing cycle of your first subscription, and the plan keeps renewing at the regular price unless you cancel."
         }
       ],
       "table": {
@@ -36,26 +36,26 @@
         "rows": [
           {
             "cells": [
-              "Plus",
+              "Pro",
               "$4.99 a month",
               "$49 a year"
             ],
             "status": "working",
             "recordKey": "plan-plus",
-            "observedAt": "2026-12-10"
+            "observedAt": "2026-12-24"
           },
           {
             "cells": [
-              "Pro",
+              "Studio",
               "$9.99 a month",
               "$99 a year"
             ],
             "status": "working",
             "recordKey": "plan-pro",
-            "observedAt": "2026-12-10"
+            "observedAt": "2026-12-24"
           }
         ],
-        "lastCheckedAt": "2026-12-10"
+        "lastCheckedAt": "2026-12-24"
       }
     },
     {

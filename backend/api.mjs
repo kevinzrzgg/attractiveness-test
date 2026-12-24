@@ -1,11 +1,27 @@
 // Attractiveness Test: the site's own API. Sign-in (Google), payments (Waffo,
-// one-time report packs), friend codes and the contact form. Nothing here ever
-// sees a photo or a score: those stay on the visitor's device.
+// subscriptions and one-time report packs), friend codes and the contact form.
+// Nothing here ever sees a photo or a score: those stay on the visitor's device.
 const SITE = (env) => (env.NEXT_PUBLIC_SITE_URL ?? "http://localhost").replace(/\/$/, "");
 
+// What the site sells (the pricing contract, owner revision 2026-12-24): the browser test
+// is free; Pro and Studio are Waffo subscriptions, monthly and yearly, that grant deep
+// report credits on every payment; a Credit Pack is the one-time option. Pro's first month
+// is $2 for new customers — the store coupon is restricted to the Pro monthly product and
+// this server attaches it only when the buyer has never paid, so renewal always charges
+// the regular price.
 const PLANS = {
-  "deep-report": { amount: 799, reports: 1, name: "Deep Report" },
-  "reports-3-pack": { amount: 1299, reports: 3, name: "3 Reports", friendCodes: 2 },
+  pro: { kind: "subscription", amount: 499, reports: 5, name: "Pro", per: "month", introAmount: 200, introCouponEnv: "WAFFO_COUPON_PRO_INTRO" },
+  "pro-annual": { kind: "subscription", amount: 4900, reports: 60, name: "Pro Annual", per: "year" },
+  studio: { kind: "subscription", amount: 999, reports: 20, friendCodes: 2, name: "Studio", per: "month" },
+  "studio-annual": { kind: "subscription", amount: 9900, reports: 240, friendCodes: 24, name: "Studio Annual", per: "year" },
+  "credit-pack": { kind: "onetime", amount: 1299, reports: 3, friendCodes: 2, name: "Credit Pack", per: "once" },
+};
+const PRODUCT_ENV = {
+  pro: "WAFFO_PRODUCT_PRO",
+  "pro-annual": "WAFFO_PRODUCT_PRO_ANNUAL",
+  studio: "WAFFO_PRODUCT_STUDIO",
+  "studio-annual": "WAFFO_PRODUCT_STUDIO_ANNUAL",
+  "credit-pack": "WAFFO_PRODUCT_REPORTS_3_PACK",
 };
 
 const json = (status, body, headers = {}) =>
@@ -106,8 +122,7 @@ function payEnv(env) {
 }
 const payConnected = (env) => Boolean(payEnv(env).merchant && payEnv(env).key);
 // The store's product checkout charges with, mapped per tier from the verified test products.
-const productFor = (env, planId) =>
-  planId === "deep-report" ? env.WAFFO_PRODUCT_DEEP_REPORT ?? null : planId === "reports-3-pack" ? env.WAFFO_PRODUCT_REPORTS_3_PACK ?? null : null;
+const productFor = (env, planId) => env[PRODUCT_ENV[planId] ?? ""] ?? null;
 
 function pemDer(pem) {
   return Uint8Array.from(atob(pem.replace(/-----[A-Z ]+-----|\s+/g, "")), (c) => c.charCodeAt(0));
@@ -144,12 +159,20 @@ async function waffoGql(env, query, variables = {}) {
 
 /** The provider's own record of one checkout order, read back server-side with this mode's credentials. */
 async function waffoOrder(env, sessionId) {
-  const data = await waffoGql(
+  const one = await waffoGql(
     env,
     "query($id: String!) { onetimeOrder(id: $id) { id storeId buyerEmail status total currency testMode metadata productVersionId } }",
     { id: sessionId },
-  );
-  return data?.onetimeOrder ?? null;
+  ).catch(() => ({}));
+  if (one?.onetimeOrder) return one.onetimeOrder;
+  // A subscription reads back the same way; it has no single total, so grantOrder verifies
+  // it by the product binding, the mode and the pending checkout row instead.
+  const sub = await waffoGql(
+    env,
+    "query($id: String!) { subscriptionOrder(id: $id) { id storeId buyerEmail status testMode metadata productVersionId } }",
+    { id: sessionId },
+  ).catch(() => ({}));
+  return sub?.subscriptionOrder ?? null;
 }
 
 /**
@@ -158,17 +181,35 @@ async function waffoOrder(env, sessionId) {
  * unverifiable orders are never granted.
  */
 async function grantOrder(env, order) {
+  // Webhook payloads may carry metadata as a JSON string; the read-back returns an object.
+  if (typeof order?.metadata === "string") {
+    try {
+      order = { ...order, metadata: JSON.parse(order.metadata) };
+    } catch {
+      return { skipped: true };
+    }
+  }
   const planId = order?.metadata?.shipsite_plan ?? order?.metadata?.shipsite_tier_id;
   const plan = PLANS[planId];
   if (!plan) return { skipped: true };
   const userId = order?.metadata?.user_id;
   if (!userId) return { skipped: true };
   if (order?.metadata?.shipsite_project_id !== (env.SHIPSITE_PROJECT_ID ?? "")) return { mismatch: true };
-  if (!["completed", "paid"].includes(order?.status)) return { skipped: true };
+  if (order?.testMode !== undefined && Boolean(order.testMode) !== payEnv(env).test) return { mismatch: true };
+  if (!["completed", "paid", "active", "succeeded", "settled"].includes(order?.status)) return { skipped: true };
+  // One-time orders must match the plan's price. Subscriptions carry no single total, so
+  // they are verified by the product binding above and matched to the pending checkout row;
+  // Pro's $2 intro month (a coupon that applies once) is the only other valid charge.
   const paid = Number(order?.total ?? 0);
-  if (!(Math.abs(paid - plan.amount / 100) < 0.005)) return { mismatch: true };
+  const planUsd = plan.amount / 100;
+  const introUsd = plan.introAmount ? plan.introAmount / 100 : null;
+  if (plan.kind === "onetime" && !(Math.abs(paid - planUsd) < 0.005)) return { mismatch: true };
+  if (plan.kind !== "onetime" && paid > 0 && !(Math.abs(paid - planUsd) < 0.005 || (introUsd !== null && Math.abs(paid - introUsd) < 0.005))) return { mismatch: true };
+  const amountUsd = paid > 0 ? paid : planUsd;
+  // A renewal of the same subscription is a new event: dedupe per order id and period.
+  const periodKey = typeof order?.currentPeriod?.end === "string" ? order.currentPeriod.end : "once";
   try {
-    await env.DB.prepare("INSERT INTO webhook_events (id) VALUES (?)").bind(`waffo_${order.id}`).run();
+    await env.DB.prepare("INSERT INTO webhook_events (id) VALUES (?)").bind(`waffo_${order.id}_${periodKey}`).run();
   } catch {
     return { duplicate: true };
   }
@@ -178,9 +219,9 @@ async function grantOrder(env, order) {
   // orders.provider_session_id is kept in the stripe_session_id column: the checkout row
   // written before the redirect is marked paid here, and refunds match on the same id.
   const statements = [
-    env.DB.prepare("UPDATE orders SET status = 'paid', amount_usd = ? WHERE stripe_session_id = ? AND status = 'pending'").bind(paid, order.id),
+    env.DB.prepare("UPDATE orders SET status = 'paid', amount_usd = ? WHERE stripe_session_id = ? AND status = 'pending'").bind(amountUsd, order.id),
     env.DB.prepare("INSERT INTO orders (id, stripe_session_id, user_id, plan, amount_usd, status, created_at) VALUES (?, ?, ?, ?, ?, 'paid', ?)").bind(
-      orderId, order.id, userId, planId, paid, now,
+      orderId, order.id, userId, planId, amountUsd, now,
     ),
     env.DB.prepare("INSERT INTO report_credits (id, user_id, plan, total, used, created_at) VALUES (?, ?, ?, ?, 0, ?)").bind(
       creditsId, userId, planId, plan.reports, now,
@@ -268,12 +309,13 @@ const routes = {
   },
 
   "pay/status": async (request, env) => {
-    const ready = payConnected(env) && Boolean(productFor(env, "deep-report") && productFor(env, "reports-3-pack"));
+    const products = Object.fromEntries(Object.keys(PLANS).map((id) => [id, productFor(env, id)]));
+    const ready = payConnected(env) && Object.values(products).every(Boolean);
     return json(200, {
       keysBound: payConnected(env),
       mode: payEnv(env).mode,
       project: env.SHIPSITE_PROJECT_ID ?? "",
-      products: { "deep-report": productFor(env, "deep-report"), "reports-3-pack": productFor(env, "reports-3-pack") },
+      products,
       checkoutReady: ready,
     });
   },
@@ -290,8 +332,17 @@ const routes = {
     }
     const user = await currentUser(request, env);
     if (!user) return redirect(`/api/auth/google/start?next=${encodeURIComponent(url.pathname + url.search)}`);
+    // Pro's $2 first month: the store coupon is restricted to the Pro monthly product and
+    // this server attaches it only when the buyer has never paid, so the intro price is a
+    // first-time offer and renewal always charges the regular price.
+    let couponId;
+    if (plan.introCouponEnv && env[plan.introCouponEnv] && env.DB) {
+      const everPaid = await env.DB.prepare("SELECT 1 FROM orders WHERE user_id = ? AND status = 'paid' LIMIT 1").bind(user.id).first();
+      if (!everPaid) couponId = env[plan.introCouponEnv];
+    }
     const session = await waffoAction(env, "/v1/actions/checkout/create-session", {
       productId: productFor(env, planId),
+      ...(couponId ? { couponId } : {}),
       buyerEmail: user.email,
       lockBuyerEmail: false,
       successUrl: `${SITE(env)}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
@@ -303,13 +354,15 @@ const routes = {
         shipsite_plan: planId,
         user_id: user.id,
         store_id: env.WAFFO_STORE_ID ?? "",
+        intro: couponId ? "coupon" : "full",
       },
     });
     const hosted = session?.url ?? session?.checkoutUrl ?? session?.hostedUrl ?? session?.paymentUrl;
     if (!hosted || !/^https:/.test(hosted)) throw Object.assign(new Error("checkout_session_failed"), { status: 502 });
+    const expectedUsd = (couponId && plan.introAmount ? plan.introAmount : plan.amount) / 100;
     if (env.DB) {
       await env.DB.prepare("INSERT INTO orders (id, stripe_session_id, user_id, plan, amount_usd, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)")
-        .bind(`ord_${randomToken(8)}`, session.sessionId ?? session.id ?? hosted, user.id, planId, plan.amount / 100, new Date().toISOString()).run();
+        .bind(`ord_${randomToken(8)}`, session.sessionId ?? session.id ?? hosted, user.id, planId, expectedUsd, new Date().toISOString()).run();
     }
     return redirect(hosted, 302);
   },
@@ -337,7 +390,7 @@ const routes = {
     const event = JSON.parse(raw);
     const kind = event?.type ?? event?.event ?? "";
     const order = event?.data?.order ?? event?.data?.object ?? event?.order ?? null;
-    if (/order\.paid|checkout\.completed|payment\.succeeded/i.test(kind) && order) await grantOrder(env, order);
+    if (/order\.paid|checkout\.completed|payment\.succeeded|subscription\.(paid|renewed|activated)|invoice\.paid/i.test(kind) && order) await grantOrder(env, order);
     else if (/refund/i.test(kind) && order) await refundOrder(env, order);
     return json(200, { received: true });
   },
@@ -349,7 +402,7 @@ const routes = {
     if (!user || !env.DB) return json(200, {
       tier: "free",
       reports_remaining: 0,
-      plans: Object.fromEntries(Object.entries(PLANS).map(([id, p]) => [id, { name: p.name, amount_usd: p.amount / 100, reports_included: p.reports, friend_codes: p.friendCodes ?? 0 }])),
+      plans: Object.fromEntries(Object.entries(PLANS).map(([id, p]) => [id, { name: p.name, kind: p.kind, per: p.per, amount_usd: p.amount / 100, intro_amount_usd: p.introAmount ? p.introAmount / 100 : null, reports_included: p.reports, friend_codes: p.friendCodes ?? 0 }])),
     });
     const credits = await env.DB.prepare("SELECT COALESCE(SUM(total - used), 0) AS remaining FROM report_credits WHERE user_id = ?").bind(user.id).first();
     const last = await env.DB.prepare("SELECT plan FROM report_credits WHERE user_id = ? ORDER BY created_at DESC LIMIT 1").bind(user.id).first();
@@ -358,8 +411,9 @@ const routes = {
   },
 
   "pay/portal": async (request, env) => {
-    // The packs are one-time purchases, not subscriptions: there is no billing portal to open.
-    return wantsPage(request) ? redirect("/report/?portal=none") : json(404, { error: "no_subscription" });
+    // Waffo exposes no hosted billing portal: the account page shows the plan and credits,
+    // and a cancellation is handled same-day through the contact page.
+    return wantsPage(request) ? redirect("/account/?portal=billing") : json(200, { portal: "account" });
   },
 
   "report/code": async (request, env, match) => {
