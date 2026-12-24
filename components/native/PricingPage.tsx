@@ -5,6 +5,7 @@ import { PageShell } from "@/components/site/SiteChrome";
 import { Faq, BackToTool, paragraphs } from "@/components/site/PageBits";
 import { Section, Closing } from "@/components/Layout";
 import { PLANS } from "@/lib/pricing";
+import PlanCards from "@/components/native/PlanCards";
 import { WeekResults } from "@/components/site/WeekResults";
 
 const ui = uiStringsFor("en");
@@ -18,45 +19,15 @@ export default function Page({ content, config }: { content: PageContent; config
   return (
     <PageShell config={config}>
       <Section id="plans" title={content.h1} level={1} lead={content.heroText}>
-        <p className="at-fine">Page last updated <time dateTime="2026-12-13">13 December 2026</time></p>
+        <p className="at-fine">Page last updated <time dateTime="2026-12-24">24 December 2026</time></p>
         {plans ? paragraphs(plans.body) : null}
         <p className="at-fine" data-shipsite-offer-terms>{ui.pricing.paidNote}</p>
         <p className="at-fine" data-shipsite-refund-cancel>
-          Both paid plans are a one-time payment, so nothing renews and there is nothing to cancel. A full refund is given when the report never arrives, will not open, or you were charged twice.{" "}
+          Pro and Studio are subscriptions with monthly or annual billing that renew until you cancel, and the Credit Pack is a single payment. A full refund is given when a report never arrives, will not open, or you were charged twice.{" "}
           <a href="/refund/">Read the refund policy</a>.
         </p>
         <WeekResults />
-        <div className="at-plans ss-cards">
-          {PLANS.map((p) => (
-            <article key={p.id} className="at-tier" data-featured={p.featured ? "" : undefined} data-shipsite-tier={p.id}>
-              <h3>{p.name}</h3>
-              <p className="at-price">{p.priceLabel}</p>
-              <p>{p.gain}</p>
-              <ul>
-                {p.benefits.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-              {p.hrefFree ? (
-                <a className="ss-primary at-secondary" href={p.hrefFree}>
-                  {p.cta}
-                </a>
-              ) : (
-                <a
-                  className="ss-plan-cta"
-                  href={`/api/pay/checkout?plan=${p.id}`}
-                  data-shipsite-checkout
-                  data-product={p.id}
-                  data-shipsite-cta="paid"
-                  data-tier={p.id}
-                >
-                  {p.cta}
-                </a>
-              )}
-              <p className="at-fine">{p.terms}</p>
-            </article>
-          ))}
-        </div>
+        <PlanCards plans={PLANS} />
       </Section>
       {table ? (
         <Section id="comparison" title={comparison.title} band>

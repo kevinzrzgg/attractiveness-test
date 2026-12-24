@@ -1,8 +1,8 @@
 {
   "title": "Attractiveness Test Pricing: Face Analysis Report Plans",
-  "description": "See what a face analysis report costs on Attractiveness Test. One-time plans, no subscription, and exactly how many reports each one includes.",
+  "description": "See what a face analysis report costs on Attractiveness Test. Free test, Pro and Studio subscriptions with monthly or annual billing, and a one-time Credit Pack.",
   "h1": "Face Analysis Report Pricing",
-  "heroText": "The score on your photo is free. These plans are for people who want the full written face analysis report of their photo, kept to read again or share. The cards below show what each plan includes.",
+  "heroText": "The score on your photo is free. Pro and Studio add the full written Deep Report of your photo every month, and the Credit Pack buys three reports once. Pro and Studio each come with monthly and annual billing; annual works out cheaper per report.",
   "ctas": [
     {
       "label": "Score my face free first",
@@ -10,12 +10,12 @@
       "primary": true
     },
     {
-      "label": "Get the Deep Report",
+      "label": "See Pro and Studio",
       "href": "#plans",
       "primary": false
     },
     {
-      "label": "Get 3 Reports",
+      "label": "Get the Credit Pack",
       "href": "#plans",
       "primary": false
     }
@@ -24,72 +24,114 @@
     {
       "id": "plans",
       "title": "Choose your plan",
-      "body": "Both plans are a single payment with no subscription, and each report analyses one photo.",
+      "body": "Pro and Studio are subscriptions: you pick monthly or annual billing, and every month (or year) includes Deep Reports you can run on any photo. The Credit Pack is a single payment for three reports that never expire. The free test stays free, with no account and no cap.",
       "items": [
         {
-          "title": "Deep Report",
-          "body": "For a first close look at one photo. Button: Get the Deep Report."
+          "title": "Free",
+          "body": "The full test on any photo, in your browser. Button: Take the free test."
         },
         {
-          "title": "3 Reports",
-          "body": "For comparing several photos, such as different poses or profile pictures. Button: Get 3 Reports."
+          "title": "Pro",
+          "body": "3 Deep Reports every month. First month $2, then $7.99 a month, or $59.99 a year. Button: Start Pro."
+        },
+        {
+          "title": "Studio",
+          "body": "15 Deep Reports and 2 friend codes every month, for regular testers and studios. $19.99 a month, or $149.99 a year. Button: Start Studio."
+        },
+        {
+          "title": "Credit Pack",
+          "body": "3 Deep Reports in one $12.99 payment, with 2 friend codes. No subscription. Button: Get the Credit Pack."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "The two plans buy the same kind of report. Only the count and the price per report differ.",
+      "body": "Every paid plan buys the same kind of Deep Report. Only how many you get, how often, and what you pay differ.",
       "table": {
         "caption": "Plan differences",
         "columns": [
           "Feature",
-          "Deep Report",
-          "3 Reports"
+          "Free",
+          "Pro",
+          "Studio",
+          "Credit Pack"
         ],
         "rows": [
           {
             "cells": [
-              "Price",
-              "$7.99",
-              "$12.99"
+              "Monthly price",
+              "$0",
+              "$2 first month, then $7.99",
+              "$19.99",
+              "—"
             ],
             "status": "working",
             "recordKey": "price",
-            "observedAt": "2026-12-10"
+            "observedAt": "2026-12-24"
           },
           {
             "cells": [
-              "Reports included",
-              "1",
-              "3"
+              "Annual price",
+              "—",
+              "$59.99 a year",
+              "$149.99 a year",
+              "—"
+            ],
+            "status": "working",
+            "recordKey": "price-annual",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Free test scores",
+              "Unlimited",
+              "Unlimited",
+              "Unlimited",
+              "Unlimited"
+            ],
+            "status": "working",
+            "recordKey": "scores",
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Deep Reports included",
+              "0",
+              "3 every month",
+              "15 every month",
+              "3, never expire"
             ],
             "status": "working",
             "recordKey": "reports",
-            "observedAt": "2026-12-10"
+            "observedAt": "2026-12-24"
+          },
+          {
+            "cells": [
+              "Friend codes",
+              "—",
+              "—",
+              "2 every month",
+              "2 once"
+            ],
+            "status": "working",
+            "recordKey": "friend-codes",
+            "observedAt": "2026-12-24"
           },
           {
             "cells": [
               "Billing",
-              "Pay once",
+              "No account",
+              "Monthly or annual, renews until cancelled",
+              "Monthly or annual, renews until cancelled",
               "Pay once"
             ],
             "status": "working",
             "recordKey": "billing",
-            "observedAt": "2026-12-10"
-          },
-          {
-            "cells": [
-              "Price per report",
-              "$7.99",
-              "Included in the one $12.99 payment"
-            ],
-            "status": "working",
-            "recordKey": "per-report",
-            "observedAt": "2026-12-10"
+            "observedAt": "2026-12-24"
           }
         ],
-        "lastCheckedAt": "2026-12-10"
+        "lastCheckedAt": "2026-12-24"
       }
     },
     {
@@ -101,11 +143,15 @@
   "faq": [
     {
       "question": "Is this a subscription?",
-      "answer": "No. Both plans are a single payment. You are charged once when you check out and nothing is charged again afterwards, so there is nothing to cancel."
+      "answer": "Pro and Studio are subscriptions. You choose monthly or annual billing, each period includes its Deep Reports, and it renews until you cancel it from your account. The Credit Pack is a single payment of $12.99 with nothing to renew, and the free test stays free with no account."
+    },
+    {
+      "question": "What does Pro's first month cost?",
+      "answer": "$2 for your first month, then $7.99 every month after that. The $2 first month is for new subscribers only; renewal returns to the regular $7.99 monthly price. If you prefer to pay yearly, Pro is $59.99 every 12 months, about $5.00 a month."
     },
     {
       "question": "What is a report?",
-      "answer": "A report is the full written face analysis of one photo: the scores for that face, each explained in plain language. The 3 Reports plan lets you run the same analysis on three different photos, for example a selfie and two dating profile photos."
+      "answer": "A report is the full written face analysis of one photo: the scores for that face, each explained in plain language. Pro includes 3 reports every month, Studio includes 15, and the Credit Pack includes 3 you can spread over any photos, for example a selfie and two dating profile photos."
     },
     {
       "question": "Can I get a refund?",
@@ -113,7 +159,7 @@
     },
     {
       "question": "Do I need an account?",
-      "answer": "No account is needed to use the free tool on the home page. Checkout takes your payment details once and your report is delivered from there, so there is no recurring plan to manage."
+      "answer": "No account is needed to use the free tool on the home page. The paid plans are delivered to the account you sign in with at checkout, so your reports stay with you and a subscription can be cancelled from that account."
     }
   ],
   "schema": {

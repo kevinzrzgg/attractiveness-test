@@ -213,6 +213,13 @@ a.ss-primary, .at-card a.ss-primary { display: inline-flex; text-decoration: non
 [data-shipsite-tier-state="paused"] { font-weight: 600; }
 .at-tier[data-featured] .at-fine { color: #dfeae8; }
 .at-tier[data-featured] [data-shipsite-tier-state] { color: #fff; }
+
+  /* The monthly/annual billing switch on /pricing (owner, 2026-12-24). */
+  .at-billing { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line, rgba(24, 40, 38, 0.25)); border-radius: 999px; background: #fff; margin: 0 auto 16px; }
+  .at-billing button { border: 0; background: transparent; color: var(--ink); font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 999px; cursor: pointer; }
+  .at-billing button[aria-pressed="true"] { background: var(--teal); color: #fff; }
+  .at-billing .at-save { margin-left: 6px; font-size: 0.75rem; font-weight: 700; background: var(--amber); color: #fff; padding: 2px 8px; border-radius: 999px; }
+  .at-per { font-size: 1.1rem; font-weight: 500; }
 [data-shipsite-tier-state="paused"] { font-weight: 600; }
 .at-faq-lead { max-width: var(--ss-measure, 80ch); margin: 0 0 12px; }
 

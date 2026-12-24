@@ -4,8 +4,12 @@
 const SITE = (env) => (env.NEXT_PUBLIC_SITE_URL ?? "http://localhost").replace(/\/$/, "");
 
 const PLANS = {
-  "deep-report": { amount: 799, reports: 1, name: "Deep Report" },
-  "reports-3-pack": { amount: 1299, reports: 3, name: "3 Reports", friendCodes: 2 },
+  // Pro's first month is $2 for new subscribers (offer pro-first-month-2); renewal returns to $7.99.
+  "pro-monthly": { amount: 799, introAmount: 200, introOffer: "pro-first-month-2", reports: 3, name: "Pro monthly", subscription: true },
+  "pro-annual": { amount: 5999, reports: 36, name: "Pro annual", subscription: true },
+  "studio-monthly": { amount: 1999, reports: 15, friendCodes: 2, name: "Studio monthly", subscription: true },
+  "studio-annual": { amount: 14999, reports: 180, friendCodes: 24, name: "Studio annual", subscription: true },
+  "credit-pack": { amount: 1299, reports: 3, friendCodes: 2, name: "Credit Pack" },
 };
 
 const json = (status, body, headers = {}) =>
@@ -107,7 +111,13 @@ function payEnv(env) {
 const payConnected = (env) => Boolean(payEnv(env).merchant && payEnv(env).key);
 // The store's product checkout charges with, mapped per tier from the verified test products.
 const productFor = (env, planId) =>
-  planId === "deep-report" ? env.WAFFO_PRODUCT_DEEP_REPORT ?? null : planId === "reports-3-pack" ? env.WAFFO_PRODUCT_REPORTS_3_PACK ?? null : null;
+  ({
+    "pro-monthly": env.WAFFO_PRODUCT_PRO,
+    "pro-annual": env.WAFFO_PRODUCT_PRO_ANNUAL,
+    "studio-monthly": env.WAFFO_PRODUCT_STUDIO,
+    "studio-annual": env.WAFFO_PRODUCT_STUDIO_ANNUAL,
+    "credit-pack": env.WAFFO_PRODUCT_CREDIT_PACK,
+  })[planId] ?? null;
 
 function pemDer(pem) {
   return Uint8Array.from(atob(pem.replace(/-----[A-Z ]+-----|\s+/g, "")), (c) => c.charCodeAt(0));
@@ -149,7 +159,16 @@ async function waffoOrder(env, sessionId) {
     "query($id: String!) { onetimeOrder(id: $id) { id storeId buyerEmail status total currency testMode metadata productVersionId } }",
     { id: sessionId },
   );
-  return data?.onetimeOrder ?? null;
+  const one = data?.onetimeOrder ?? null;
+  if (one) return one;
+  // Subscriptions have no `total`; their first-cycle amount sits on the price snapshot.
+  const sub = await waffoGql(
+    env,
+    "query($id: String!) { subscriptionOrder(id: $id) { id storeId buyerEmail status currency testMode metadata productVersionId priceSnapshot { total } } }",
+    { id: sessionId },
+  ).catch(() => ({}));
+  const so = sub?.subscriptionOrder ?? null;
+  return so ? { ...so, total: so.priceSnapshot?.total ?? null } : null;
 }
 
 /**
@@ -164,9 +183,12 @@ async function grantOrder(env, order) {
   const userId = order?.metadata?.user_id;
   if (!userId) return { skipped: true };
   if (order?.metadata?.shipsite_project_id !== (env.SHIPSITE_PROJECT_ID ?? "")) return { mismatch: true };
-  if (!["completed", "paid"].includes(order?.status)) return { skipped: true };
+  if (!["completed", "paid", "active"].includes(order?.status)) return { skipped: true };
   const paid = Number(order?.total ?? 0);
-  if (!(Math.abs(paid - plan.amount / 100) < 0.005)) return { mismatch: true };
+  // The intro offer charges plan.introAmount for the first cycle; the checkout metadata marks it.
+  const intro = plan.introAmount && order?.metadata?.shipsite_offer === plan.introOffer ? plan.introAmount : null;
+  const accepted = [plan.amount / 100, ...(intro != null ? [intro / 100] : [])];
+  if (!accepted.some((a) => Math.abs(paid - a) < 0.005)) return { mismatch: true };
   try {
     await env.DB.prepare("INSERT INTO webhook_events (id) VALUES (?)").bind(`waffo_${order.id}`).run();
   } catch {
@@ -268,12 +290,13 @@ const routes = {
   },
 
   "pay/status": async (request, env) => {
-    const ready = payConnected(env) && Boolean(productFor(env, "deep-report") && productFor(env, "reports-3-pack"));
+    const ids = ["pro-monthly", "pro-annual", "studio-monthly", "studio-annual", "credit-pack"];
+    const ready = payConnected(env) && ids.every((id) => Boolean(productFor(env, id)));
     return json(200, {
       keysBound: payConnected(env),
       mode: payEnv(env).mode,
       project: env.SHIPSITE_PROJECT_ID ?? "",
-      products: { "deep-report": productFor(env, "deep-report"), "reports-3-pack": productFor(env, "reports-3-pack") },
+      products: Object.fromEntries(ids.map((id) => [id, productFor(env, id)])),
       checkoutReady: ready,
     });
   },
@@ -303,6 +326,7 @@ const routes = {
         shipsite_plan: planId,
         user_id: user.id,
         store_id: env.WAFFO_STORE_ID ?? "",
+        ...(url.searchParams.get("offer") === plan.introOffer && plan.introOffer ? { shipsite_offer: plan.introOffer } : {}),
       },
     });
     const hosted = session?.url ?? session?.checkoutUrl ?? session?.hostedUrl ?? session?.paymentUrl;
@@ -349,7 +373,7 @@ const routes = {
     if (!user || !env.DB) return json(200, {
       tier: "free",
       reports_remaining: 0,
-      plans: Object.fromEntries(Object.entries(PLANS).map(([id, p]) => [id, { name: p.name, amount_usd: p.amount / 100, reports_included: p.reports, friend_codes: p.friendCodes ?? 0 }])),
+      plans: Object.fromEntries(Object.entries(PLANS).map(([id, p]) => [id, { name: p.name, amount_usd: p.amount / 100, ...(p.introAmount ? { intro_amount_usd: p.introAmount / 100, intro_offer: p.introOffer } : {}), reports_included: p.reports, friend_codes: p.friendCodes ?? 0 }])),
     });
     const credits = await env.DB.prepare("SELECT COALESCE(SUM(total - used), 0) AS remaining FROM report_credits WHERE user_id = ?").bind(user.id).first();
     const last = await env.DB.prepare("SELECT plan FROM report_credits WHERE user_id = ? ORDER BY created_at DESC LIMIT 1").bind(user.id).first();

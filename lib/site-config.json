@@ -217,7 +217,7 @@
       "path": "/terms/",
       "contentKey": "terms",
       "title": "Attractiveness Test: Terms of Service",
-      "description": "The terms for using Attractiveness Test: scores are for entertainment only, one-time report purchases, friend codes, and what you may test. Read them before you use the tools or buy a report.",
+      "description": "The terms for using Attractiveness Test: scores are for entertainment only, report plans and one-time credit packs, friend codes, and what you may test. Read them before you use the tools or buy a report.",
       "index": false,
       "canonical": "/terms/",
       "navLabel": "Terms",
@@ -741,7 +741,7 @@
                 "children": [
                   {
                     "type": "cards",
-                    "variant": "Deep Report 卡： $7.99 大字，1 report，每份 $7.99，实心主按钮",
+                    "variant": "Pro card: $2 first month, then $7.99, filled primary button",
                     "source": "plans"
                   }
                 ]

@@ -2,7 +2,7 @@
   "title": "Attractiveness Test Refund Policy",
   "description": "How refunds work for the paid face analysis reports on Attractiveness Test: what is refundable, what is not, and what to send when you ask.",
   "h1": "Refund Policy",
-  "heroText": "The free tool costs nothing and needs no refund. This page covers the paid reports you can order after a test, when you want a fuller report of the analysis than the free overlay gives. Every report is a one-time purchase: nothing renews and nothing is charged again.",
+  "heroText": "The free tool costs nothing and needs no refund. This page covers the paid plans: Pro and Studio subscriptions that add the full written Deep Report every month, and the one-time Credit Pack. Pro and Studio renew until you cancel; the Credit Pack never renews.",
   "ctas": [
     {
       "label": "See report prices",
@@ -14,15 +14,23 @@
     {
       "id": "what-you-can-buy",
       "title": "What you can buy",
-      "body": "Two one-time options exist, and neither is a subscription. Prices and what each includes are listed on the [pricing page](/pricing/).",
+      "body": "Four plans exist: the free test, the Pro and Studio subscriptions, and the one-time Credit Pack. Pro and Studio renew until you cancel; the Credit Pack never renews. Prices and what each includes are listed on the [pricing page](/pricing/).",
       "items": [
         {
-          "title": "Deep Report",
-          "body": "$7.99 once. One report."
+          "title": "Free",
+          "body": "$0. The full score, landmark overlay and explanations, in your browser."
         },
         {
-          "title": "3 Reports",
-          "body": "$12.99 once. Three reports."
+          "title": "Pro",
+          "body": "$2 for your first month, then $7.99 a month — or $59.99 a year. 3 Deep Reports every month."
+        },
+        {
+          "title": "Studio",
+          "body": "$19.99 a month, or $149.99 a year. 15 Deep Reports and 2 friend codes every month."
+        },
+        {
+          "title": "Credit Pack",
+          "body": "$12.99 once. Three reports that never expire."
         }
       ]
     },
@@ -71,7 +79,7 @@
       "items": [
         {
           "title": "What to include",
-          "body": "The email address you paid with, the date of the charge, the amount, and whether you ordered one report or three."
+          "body": "The email address you paid with, the date of the charge, the amount, and which plan you bought."
         },
         {
           "title": "Wrong result",

@@ -27,11 +27,11 @@
     {
       "id": "reports-and-codes",
       "title": "Reports and friend codes",
-      "body": "Paid reports are one-time purchases, with prices shown on the [pricing page](/pricing/).",
+      "body": "Pro and Studio are subscriptions that renew each month or year until you cancel; the Credit Pack is a single payment. Prices are shown on the [pricing page](/pricing/).",
       "items": [
         {
-          "title": "One order, one report",
-          "body": "Each report option states how many reports it includes. A report is delivered as a page on this site, not as a file or a printed document."
+          "title": "Reports and renewals",
+          "body": "Each plan states how many reports it includes per billing period, and whether it renews. A report is delivered as a page on this site, not as a file or a printed document. Unused report credits from a cancelled subscription are not refunded."
         },
         {
           "title": "Friend codes",
