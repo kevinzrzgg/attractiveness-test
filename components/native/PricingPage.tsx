@@ -1,62 +1,63 @@
 import type { PageContent } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
-import { uiStringsFor } from "@/lib/ui-strings";
 import { PageShell } from "@/components/site/SiteChrome";
-import { Faq, BackToTool, paragraphs } from "@/components/site/PageBits";
-import { Section, Closing } from "@/components/Layout";
+import { Faq, paragraphs } from "@/components/site/PageBits";
+import { Plans, PlanCard, Section, Closing } from "@/components/Layout";
 import { PLANS } from "@/lib/pricing";
 import { WeekResults } from "@/components/site/WeekResults";
-
-const ui = uiStringsFor("en");
 
 export default function Page({ content, config }: { content: PageContent; config: SiteConfig }) {
   const byId = Object.fromEntries(content.sections.map((s) => [s.id, s]));
   const plans = byId.plans;
   const comparison = byId.comparison;
   const table = comparison?.table;
-  const billing = content.sections.find((s) => s.id === "faq");
+  const faq = byId.faq;
+  const updated = (content as { updated?: string }).updated ?? "2026-12-25";
+  const updatedLabel = new Date(`${updated}T00:00:00Z`).toLocaleDateString("en-GB", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" });
   return (
     <PageShell config={config}>
       <Section id="plans" title={content.h1} level={1} lead={content.heroText}>
-        <p className="at-fine">Page last updated <time dateTime="2026-12-13">13 December 2026</time></p>
+        <p className="at-fine">Page last updated <time dateTime={updated}>{updatedLabel}</time></p>
         {plans ? paragraphs(plans.body) : null}
-        <p className="at-fine" data-shipsite-offer-terms>{ui.pricing.paidNote}</p>
         <p className="at-fine" data-shipsite-refund-cancel>
-          Both paid plans are a one-time payment, so nothing renews and there is nothing to cancel. A full refund is given when the report never arrives, will not open, or you were charged twice.{" "}
+          Pro and Studio renew until you cancel — cancel anytime in your account and no further charge is made. A full refund is given when a report never arrives, will not open, or you were charged twice.{" "}
           <a href="/refund/">Read the refund policy</a>.
         </p>
         <WeekResults />
-        <div className="at-plans ss-cards">
-          {PLANS.map((p) => (
-            <article key={p.id} className="at-tier" data-featured={p.featured ? "" : undefined} data-shipsite-tier={p.id}>
-              <h3>{p.name}</h3>
-              <p className="at-price">{p.priceLabel}</p>
-              <p>{p.gain}</p>
-              <ul>
-                {p.benefits.map((b) => (
-                  <li key={b}>{b}</li>
-                ))}
-              </ul>
-              {p.hrefFree ? (
-                <a className="ss-primary at-secondary" href={p.hrefFree}>
-                  {p.cta}
-                </a>
-              ) : (
-                <a
-                  className="ss-plan-cta"
-                  href={`/api/pay/checkout?plan=${p.id}`}
-                  data-shipsite-checkout
-                  data-product={p.id}
-                  data-shipsite-cta="paid"
-                  data-tier={p.id}
-                >
-                  {p.cta}
-                </a>
-              )}
-              <p className="at-fine">{p.terms}</p>
-            </article>
-          ))}
-        </div>
+        <Plans
+          periods={{ month: "Monthly", year: "Yearly — save 37%" }}
+          defaultPeriod="month"
+        >
+          {PLANS.flatMap((plan) =>
+            plan.variants.map((variant) => (
+              <PlanCard
+                key={variant.id}
+                name={plan.name}
+                price={variant.priceLabel}
+                period={variant.per}
+                terms={variant.terms}
+                features={plan.benefits}
+                featured={variant.featured}
+                billing={variant.billing === "once" ? undefined : variant.billing}
+                action={
+                  <a
+                    className={plan.tier === "free" ? "ss-primary at-secondary" : "ss-plan-cta"}
+                    href={variant.href}
+                    data-shipsite-checkout={plan.tier === "free" ? undefined : true}
+                    data-product={plan.tier === "free" ? undefined : variant.id}
+                    data-shipsite-cta={plan.tier === "free" ? undefined : "paid"}
+                    data-tier={plan.tier === "free" ? undefined : plan.tier}
+                    data-shipsite-offer={variant.id === "pro-monthly" ? "pro-first-month-2" : undefined}
+                  >
+                    {variant.cta}
+                  </a>
+                }
+              >
+                {plan.tier === "free" ? null : <p className="at-fine" data-shipsite-gain>{plan.gain}</p>}
+              </PlanCard>
+            ))
+          )}
+        </Plans>
       </Section>
       {table ? (
         <Section id="comparison" title={comparison.title} band>
@@ -87,7 +88,7 @@ export default function Page({ content, config }: { content: PageContent; config
           </div>
         </Section>
       ) : null}
-      {billing ? <Faq items={content.faq} title={billing.title} lead={billing.body} /> : null}
+      {faq ? <Faq items={content.faq} title={faq.title} lead={faq.body} /> : null}
       <Closing id="back-to-tool" title="Start with the free test" line="The score on your photo costs nothing. Pay only if you want the full written report." action={<a className="ss-primary" href="/#tool">{content.ctas?.[0]?.label ?? "Score my face free"}</a>} />
     </PageShell>
   );

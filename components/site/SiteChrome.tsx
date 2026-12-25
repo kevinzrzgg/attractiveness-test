@@ -30,7 +30,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
     .filter((t) => t.id !== "attractiveness-test")
     .map((t) => ({ label: (t as { navLabel?: string; title: string }).navLabel ?? (t as { title: string }).title, href: (t as { route?: string }).route ?? "" }))
     .filter((l) => l.href);
-  const guides = ["/attractiveness-scale/", "/face-measurements/", "/what-is-an-attractiveness-test/"];
+  const guides = ["/attractiveness-scale/", "/face-measurements/", "/facial-proportions/", "/what-is-an-attractiveness-test/"];
   const faceTests = [
     ...siblings,
     ...(config.routes ?? [])

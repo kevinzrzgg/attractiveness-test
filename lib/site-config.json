@@ -351,6 +351,17 @@
       "navLabel": "How It Works",
       "lastModified": "2026-12-23",
       "canonical": "/what-is-an-attractiveness-test/"
+    },
+    {
+      "path": "/facial-proportions/",
+      "contentKey": "facial-proportions",
+      "role": "guide",
+      "title": "Facial Proportions and Attractiveness: What Moves the Score",
+      "description": "Which facial proportions change an attractiveness score: facial thirds, golden ratio checks and a worked example from three measurements on your photo.",
+      "index": true,
+      "navLabel": "Facial Proportions",
+      "lastModified": "2026-12-25",
+      "canonical": "/facial-proportions/"
     }
   ],
   "nav": [
@@ -386,6 +397,10 @@
         {
           "label": "Face Measurements",
           "href": "/face-measurements/"
+        },
+        {
+          "label": "Facial Proportions",
+          "href": "/facial-proportions/"
         }
       ]
     }
@@ -1449,6 +1464,10 @@
         {
           "label": "Face Measurements",
           "href": "/face-measurements/"
+        },
+        {
+          "label": "Facial Proportions",
+          "href": "/facial-proportions/"
         },
         {
           "label": "How It Works",

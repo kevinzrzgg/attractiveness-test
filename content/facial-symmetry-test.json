@@ -98,7 +98,7 @@
     {
       "id": "subscore-vs-proportion",
       "title": "Symmetry subscore vs proportion subscore",
-      "body": "The full face rating on the [home page](/) is built from three readings, and this page carries the first of them.",
+      "body": "The full face rating on the [home page](/) is built from three readings, and this page carries the first of them. The second is the proportion reading, and the [facial proportions guide](/facial-proportions/) explains which proportion checks it runs and what they move.",
       "items": [
         { "title": "Symmetry subscore", "text": "Compares your face with itself: left against right across the centre line." },
         { "title": "Proportion subscore", "text": "Compares your features with each other — the vertical thirds of the face and the balance of its two sides." },

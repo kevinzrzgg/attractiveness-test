@@ -1,0 +1,133 @@
+{
+  "title": "Facial Proportions and Attractiveness: What Moves the Score",
+  "description": "Which facial proportions change an attractiveness score: facial thirds, golden ratio checks and a worked example from three measurements on your photo.",
+  "h1": "Facial Proportions and Attractiveness: Which Ones Move the Score",
+  "heroText": "The test reads four proportion checks from one front-facing photo: the facial thirds, face length against width, eye spacing against nose width, and the gap from the base of the nose to the mouth. Together they form the proportion subscore, and that subscore feeds the overall attractiveness score. Nothing about your skin, hair or expression enters the number. It is for entertainment only — not a medical assessment and not a verdict on whether you are beautiful. Below is a worked example that follows three measurements from a photo to a checked result, so you can run the same reading on your own face.",
+  "ctas": [
+    {
+      "label": "Check my proportions",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Run the golden ratio check",
+      "href": "/golden-ratio-face-test/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "which-proportions-the-test-reads",
+      "title": "The four proportion checks, and what they move",
+      "body": "Every proportion check is a distance compared against another distance on the same face. None of them looks at a feature on its own — a nose is never judged without the eyes and mouth around it. All four feed the proportion subscore, and the proportion subscore is one of the inputs to the overall attractiveness score. That means a proportion that is far off the usual balance nudges the overall score through the subscore, and never through anything else.",
+      "items": [
+        {
+          "title": "The facial thirds",
+          "body": "The face is read in three horizontal zones from the hairline to the chin: hairline to the brows, brows to the base of the nose, and base of the nose to the chin. The check asks whether the three zones are close to equal in height. A zone that runs noticeably tall or short is the kind of shift the proportion subscore responds to."
+        },
+        {
+          "title": "Face length against width",
+          "body": "The second check compares the height of the face, hairline to chin, with its width across the cheekbones. It is the same idea as the thirds one level up: the face as a whole, not one feature, judged against a balanced ratio. A face that reads long and narrow, or short and wide, on this comparison moves the subscore more than any single feature does."
+        },
+        {
+          "title": "Eye spacing against nose width",
+          "body": "Here the check compares the gap between the inner corners of the eyes with the width of the nose at its base. Balanced spacing is roughly one nose-width between the eyes. Wider or tighter than that, and the check registers it — again as a relationship between two distances, not as a comment on your eyes or your nose separately."
+        },
+        {
+          "title": "Nose to mouth",
+          "body": "The last check reads the vertical gap from the base of the nose to the top of the upper lip, against the surrounding lower-face landmarks. It is the smallest of the four comparisons and the one most affected by a photo taken at the wrong angle, which is why the photo advice later on this page matters before you read anything into it."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: three measurements from one photo",
+      "body": "Follow one run end to end, using the site's own example photo rather than an invented face. The example photo is a real, front-facing photo you can load into the tool and edit, so you can reproduce every step below on it before trying your own. Each measurement is a comparison of two distances the landmarks give you — no ruler, no manual measuring.",
+      "items": [
+        {
+          "title": "Load the example photo",
+          "body": "Open the test and load the example photo instead of uploading your own. The tool places landmark points on the face: the hairline, the brows, the inner and outer corners of each eye, the base of the nose, the corners and top of the lips, and the chin. Those points are the raw material for every measurement that follows. If a point cannot be placed reliably, the tool asks for a different photo rather than guessing — so a clean placement is your sign the example is readable."
+        },
+        {
+          "title": "Measurement one: the thirds",
+          "body": "From the landmarks, the tool draws the two zone boundaries — one across the brows, one across the base of the nose — and reads the three zone heights from hairline to chin. On the example photo, the boundaries land where you would place them by eye: on the brows and under the nose, with the three zones close to even and no single zone dominating. That is the thirds check passing at a glance, and it is exactly what the proportion subscore rewards."
+        },
+        {
+          "title": "Measurement two: length against width",
+          "body": "Next, the tool compares the hairline-to-chin distance with the width across the cheekbones. On the example photo the face is a little longer than it is wide, in the balance the check looks for — not stretched, not compressed. If this measurement had come back extremely long or extremely flat, it would be the largest single mover of the proportion subscore, because it describes the whole face rather than one region."
+        },
+        {
+          "title": "Measurement three: eye spacing against nose width",
+          "body": "Finally, the tool reads the gap between the inner corners of the eyes and the width of the nose at its base. On the example photo the two distances come out close to equal: about one nose-width between the eyes. That is the balanced reading. Had the eye gap come out clearly wider than the nose, or clearly tighter, the subscore would register it as a spacing proportion off balance."
+        },
+        {
+          "title": "Cross-check with the specialist tests",
+          "body": "The same three measurements are what the golden ratio check reads on its own. To see the spacing comparisons drawn feature by feature, without the other checks, run the same photo through the [golden ratio face test](/golden-ratio-face-test/). The symmetry check is a different job — it pairs left with right instead of comparing distances — and the [facial symmetry test](/facial-symmetry-test/) draws that pairing on the same photo. Running both on one photo is the fastest way to see the difference between the two kinds of reading."
+        }
+      ]
+    },
+    {
+      "id": "what-the-score-is-not",
+      "title": "What the proportion score is not",
+      "body": "Before you take the subscore anywhere, take a second to bound what it can claim. The test judges geometry and geometry only. It reads landmark points and the distances between them, and it has no way to see anything that is not a distance.",
+      "items": [
+        {
+          "title": "Not skin, hair, teeth or expression",
+          "body": "Clear skin, well-kept hair, straight teeth and a warm expression all change how a face lands with people. None of them is a distance between landmarks, so none of them moves the proportion subscore or the overall score. A great photo of a tired face and a flat photo of the same face can produce the same geometry, and the tool has no opinion on the difference."
+        },
+        {
+          "title": "Not a medical or beauty verdict",
+          "body": "The result is for entertainment only. It is not a medical assessment, not a psychological one, and not a judgement of whether you are attractive or beautiful — it is a reading of proportions in one photo against a geometric model. Neither a high nor a low proportion subscore is advice to change anything, and no zone or gap it marks is a defect list."
+        }
+      ]
+    },
+    {
+      "id": "light-and-makeup",
+      "title": "Light and makeup do not move the score — they move the reliability",
+      "body": "It is tempting to style a photo to improve the score. It does not work, and understanding why tells you what actually matters about the photo you pick. Lighting, camera distance and makeup change how reliably the landmark points can be placed, not the proportions the points then measure.",
+      "items": [
+        {
+          "title": "What styling actually changes",
+          "body": "A hard side light, an overhead lamp or a close-up shot distorts the picture the tool has to read points from. Contour makeup paints shadows onto the face that are not the face's geometry. Those things can make a landmark land slightly off its true position — which makes the measurement less reliable — but they do not make your facial thirds taller or your eyes wider set. The score responds to the proportions; the photo conditions only decide whether the proportions are measured cleanly."
+        },
+        {
+          "title": "The photo that measures cleanly",
+          "body": "For a reading you can trust, use a soft-lit, eye-level, front-facing photo: light from in front rather than from one side, the camera at the height of your eyes, your face square to the lens. Keep the hairline, brows, eyes, nose and mouth unobstructed, because every one of them carries a landmark. That is the whole of the photo advice — nothing about styling, because styling is not what the number reads."
+        }
+      ]
+    },
+    {
+      "id": "proportions-versus-symmetry",
+      "title": "Proportions and symmetry are different checks",
+      "body": "The two subscores look similar on a results page and measure different things. Proportions compare distances with each other: the thirds stack three zones against each other, the golden ratio checks compare one gap against another. Symmetry compares left with right: paired points on either side of the face's centre line, checked for level and for distance from that line.",
+      "items": [
+        {
+          "title": "Why they can disagree",
+          "body": "A face can have balanced distances and an uneven left-right split, or a very even split and zones that run tall and short. Neither result corrects the other, because neither check measures what the other measures. This is why a face can score differently on the two subscores from the same photo, and why a strong symmetry result tells you nothing about the thirds."
+        },
+        {
+          "title": "Read the two subscores separately",
+          "body": "When your result comes back, read the proportion subscore as the answer to \"are my distances balanced?\" and the symmetry subscore as the answer to \"is my left side like my right?\" — and stop each answer where it stops. Do not average them in your head into one impression of the face; the overall score already weighs them, and re-weighing it yourself adds nothing the drawings do not show."
+        }
+      ]
+    },
+    {
+      "id": "check-your-own-photo",
+      "title": "Check your own photo",
+      "body": "You have seen three measurements run on a photo you can edit yourself, so the shortest next step is running the same photo — or your own — back through the tool. Start with the [facial measurements guide](/face-measurements/) if you want to read each distance on the annotated photo rather than take the subscore on trust; it names every landmark the worked example above leaned on. Then run the [golden ratio face test](/golden-ratio-face-test/) for the proportion comparisons on their own, and the [facial symmetry test](/facial-symmetry-test/) for the left-right check, both on the same front-facing photo. When your overall score comes back on the 0–100 scale, place it against the score distribution to see where it sits among other results rather than reading it in isolation — the [attractiveness scale page](/attractiveness-scale/) explains the 0–100 scale and its one-to-ten framing."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to measure my face by hand?",
+      "answer": "No. The tool places the landmark points on the photo itself and takes every measurement from them. The worked example above shows which comparisons the points feed, but you never hold a ruler to your face or enter numbers by hand."
+    },
+    {
+      "question": "What if my hairline is covered?",
+      "answer": "The upper third runs from the hairline to the brows, so a fringe that hides the hairline can stop that boundary being placed. Pick a photo with the hairline visible; otherwise the thirds cannot be read reliably and you will be asked for a different photo."
+    },
+    {
+      "question": "Can styling or a better camera angle raise my proportion score?",
+      "answer": "Styling cannot, because makeup and lighting are not geometry and never enter the score. A cleaner photo can raise the reliability of the measurement, and a front-facing, eye-level photo measures the proportions you actually have — which is the honest version of the reading, not a different one."
+    }
+  ]
+}
