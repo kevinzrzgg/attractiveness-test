@@ -1,8 +1,8 @@
 {
   "title": "Attractiveness Test: Your Report",
-  "description": "Open the face analysis report you bought on Attractiveness Test, or redeem a friend code. See what the report covers and how to read its scores.",
+  "description": "Open the written face analysis report from Pro, Studio, or a Credit Pack on Attractiveness Test. See what the report covers and how to read its scores.",
   "h1": "Your Face Analysis Report",
-  "heroText": "This page opens the report that comes with a paid order, and it is where a friend code is redeemed. Have your order confirmation or your code ready.",
+  "heroText": "This page opens the written report that comes with Pro, Studio, or a Credit Pack. Sign in with the account you checked out with, and have your order confirmation ready.",
   "ctas": [],
   "sections": [
     {
@@ -65,7 +65,7 @@
     {
       "id": "get-a-report",
       "title": "Get your report",
-      "body": "The report is a one-time purchase with no subscription. [See the report options](/pricing/)."
+      "body": "Pro and Studio include a monthly allowance of written reports. Credit Pack is 5 credits that do not expire. [See the plans](/pricing/)."
     }
   ],
   "schema": {

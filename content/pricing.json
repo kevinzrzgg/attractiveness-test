@@ -1,8 +1,8 @@
 {
   "title": "Attractiveness Test Pricing: Face Analysis Report Plans",
-  "description": "See what a face analysis report costs on Attractiveness Test. One-time plans, no subscription, and exactly how many reports each one includes.",
+  "description": "Free, Pro, Studio, and Credit Pack prices for the written face analysis report on Attractiveness Test. Monthly and annual billing, plus a one-time credit pack.",
   "h1": "Face Analysis Report Pricing",
-  "heroText": "The score on your photo is free. These plans are for people who want the full written face analysis report of their photo, kept to read again or share. The cards below show what each plan includes.",
+  "heroText": "The score on your photo is free. Pro, Studio, and Credit Pack unlock the written face analysis report of the same measurements. Start with the free test; pay only if you want the written report.",
   "ctas": [
     {
       "label": "Score my face free first",
@@ -10,12 +10,12 @@
       "primary": true
     },
     {
-      "label": "Get the Deep Report",
+      "label": "See Pro",
       "href": "#plans",
       "primary": false
     },
     {
-      "label": "Get 3 Reports",
+      "label": "See Credit Pack",
       "href": "#plans",
       "primary": false
     }
@@ -24,72 +24,60 @@
     {
       "id": "plans",
       "title": "Choose your plan",
-      "body": "Both plans are a single payment with no subscription, and each report analyses one photo.",
+      "body": "Free keeps the on-device score. Pro and Studio are subscriptions with a monthly or annual price. Credit Pack is a one-time purchase of 5 report credits that do not expire, not a subscription.",
       "items": [
         {
-          "title": "Deep Report",
-          "body": "For a first close look at one photo. Button: Get the Deep Report."
+          "title": "Free",
+          "body": "The on-device score, with no account and no limit. Button: Start the free test."
         },
         {
-          "title": "3 Reports",
-          "body": "For comparing several photos, such as different poses or profile pictures. Button: Get 3 Reports."
+          "title": "Pro",
+          "body": "8 written reports a month. First month $2.00, then $5.99/month. Annual is $47.88 a year, shown as $3.99/month. Button: Get Pro."
+        },
+        {
+          "title": "Studio",
+          "body": "40 written reports a month plus PDF email. $14.99/month, or $119.88 a year shown as $9.99/month. No intro price. Button: Get Studio."
+        },
+        {
+          "title": "Credit Pack",
+          "body": "$9.99 once for 5 report credits that do not expire. Usable without a subscription. Button: Buy Credit Pack."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "The two plans buy the same kind of report. Only the count and the price per report differ.",
+      "body": "Every paid plan unlocks the same written face-analysis report. The difference is how many reports you get, whether billing renews, and whether a PDF is emailed.",
       "table": {
         "caption": "Plan differences",
-        "columns": [
-          "Feature",
-          "Deep Report",
-          "3 Reports"
-        ],
+        "columns": ["Feature", "Free", "Pro", "Studio", "Credit Pack"],
         "rows": [
           {
-            "cells": [
-              "Price",
-              "$7.99",
-              "$12.99"
-            ],
+            "cells": ["Price", "$0", "First month $2, then $5.99/month. Annual $3.99/month ($47.88/year).", "$14.99/month. Annual $9.99/month ($119.88/year).", "$9.99 once"],
             "status": "working",
             "recordKey": "price",
-            "observedAt": "2026-12-10"
+            "observedAt": "2026-12-25"
           },
           {
-            "cells": [
-              "Reports included",
-              "1",
-              "3"
-            ],
+            "cells": ["Written reports", "None. On-device score only.", "8 per month", "40 per month", "5 credits, no expiry"],
             "status": "working",
             "recordKey": "reports",
-            "observedAt": "2026-12-10"
+            "observedAt": "2026-12-25"
           },
           {
-            "cells": [
-              "Billing",
-              "Pay once",
-              "Pay once"
-            ],
+            "cells": ["Billing", "None", "Monthly or annual, until you cancel", "Monthly or annual, until you cancel", "Pay once. Not a subscription."],
             "status": "working",
             "recordKey": "billing",
-            "observedAt": "2026-12-10"
+            "observedAt": "2026-12-25"
           },
           {
-            "cells": [
-              "Price per report",
-              "$7.99",
-              "Included in the one $12.99 payment"
-            ],
+            "cells": ["PDF email", "No", "No", "Yes", "No"],
             "status": "working",
-            "recordKey": "per-report",
-            "observedAt": "2026-12-10"
+            "recordKey": "pdf",
+            "observedAt": "2026-12-25"
           }
         ],
-        "lastCheckedAt": "2026-12-10"
+        "lastCheckedAt": "2026-12-25"
       }
     },
     {
@@ -101,19 +89,23 @@
   "faq": [
     {
       "question": "Is this a subscription?",
-      "answer": "No. Both plans are a single payment. You are charged once when you check out and nothing is charged again afterwards, so there is nothing to cancel."
+      "answer": "Pro and Studio are subscriptions. They renew at the price on the card until you cancel. Credit Pack is a one-time purchase of 5 report credits and does not renew. Free has no charge."
+    },
+    {
+      "question": "What is the Pro first-month price?",
+      "answer": "The first Pro month is $2.00, then the plan renews automatically at $5.99/month. The $2 price is the first month only. Annual Pro is $47.88 a year, shown as $3.99/month, and has no intro price."
     },
     {
       "question": "What is a report?",
-      "answer": "A report is the full written face analysis of one photo: the scores for that face, each explained in plain language. The 3 Reports plan lets you run the same analysis on three different photos, for example a selfie and two dating profile photos."
+      "answer": "A report is the written face analysis of one photo, generated on this site's server from the measurement vector already taken on your device. Pro includes 8 reports a month. Studio includes 40 a month plus a PDF by email. Credit Pack includes 5 credits that do not expire and can be used without a subscription."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "Refunds follow the refund policy on this site. If a report did not arrive or is not what the plan promised, say so through the contact page with the email you checked out with, and it will be looked at. Digital reports that were delivered as described may not qualify."
+      "answer": "Refunds follow the refund policy on this site. If a report did not arrive or is not what the plan promised, say so through the contact page with the email you checked out with. A subscription can be cancelled so later periods are not charged. Digital reports that were delivered as described may not qualify."
     },
     {
       "question": "Do I need an account?",
-      "answer": "No account is needed to use the free tool on the home page. Checkout takes your payment details once and your report is delivered from there, so there is no recurring plan to manage."
+      "answer": "No account is needed for the free on-device score. Checkout and the written report use a sign-in so the reports stay on your account. Credit Pack credits work without a subscription."
     }
   ],
   "schema": {

@@ -14,7 +14,7 @@ export default function Page({ content, config }: { content: PageContent; config
       <Section id="report" title={content.h1} level={1} lead={rich(content.heroText)}>
         <div className="at-card at-card-quiet">
           <p>{ui.report.notYet}</p>
-          <BackToTool title="No report here yet" line="Reports appear on this page once a Deep Report has been bought and signed in to." actionLabel={ui.report.tryFree} href="/" />
+          <BackToTool title="No report here yet" line="A written report appears here after you buy Pro, Studio, or a Credit Pack and sign in." actionLabel={ui.report.tryFree} href="/" />
         </div>
         {paragraphs(content.description)}
       </Section>

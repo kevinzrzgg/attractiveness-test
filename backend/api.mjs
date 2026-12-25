@@ -1,11 +1,16 @@
-// Attractiveness Test: the site's own API. Sign-in (Google), payments (Waffo,
-// one-time report packs), friend codes and the contact form. Nothing here ever
-// sees a photo or a score: those stay on the visitor's device.
+// Attractiveness Test: the site's own API. Sign-in (Google), payments (Waffo:
+// Pro and Studio subscriptions, a one-time Credit Pack), and the contact form.
+// Nothing here ever sees a photo or a score: those stay on the visitor's device.
 const SITE = (env) => (env.NEXT_PUBLIC_SITE_URL ?? "http://localhost").replace(/\/$/, "");
 
+// Amounts in cents. Intro applies only to the first Pro month (offer pro-first-month-2).
+// Old one-time Deep Report / 3-pack ids are not sold.
 const PLANS = {
-  "deep-report": { amount: 799, reports: 1, name: "Deep Report" },
-  "reports-3-pack": { amount: 1299, reports: 3, name: "3 Reports", friendCodes: 2 },
+  "pro-monthly": { amount: 599, introAmount: 200, introOffer: "pro-first-month-2", reports: 8, name: "Pro", billing: "month", period: "month", kind: "subscription" },
+  "pro-annual": { amount: 4788, reports: 96, name: "Pro", billing: "year", period: "year", kind: "subscription" },
+  "studio-monthly": { amount: 1499, reports: 40, pdfEmail: true, name: "Studio", billing: "month", period: "month", kind: "subscription" },
+  "studio-annual": { amount: 11988, reports: 480, pdfEmail: true, name: "Studio", billing: "year", period: "year", kind: "subscription" },
+  "credit-pack": { amount: 999, reports: 5, name: "Credit Pack", billing: "once", period: "once", credits: true, kind: "onetime" },
 };
 
 const json = (status, body, headers = {}) =>
@@ -104,10 +109,17 @@ function payEnv(env) {
     ? { merchant: env.PAYMENT_MERCHANT_ID, key: env.PAYMENT_PRIVATE_KEY, mode: "live", test: false }
     : { merchant: env.PAYMENT_TEST_MERCHANT_ID, key: env.PAYMENT_TEST_PRIVATE_KEY, mode: "test", test: true };
 }
-const payConnected = (env) => Boolean(payEnv(env).merchant && payEnv(env).key);
-// The store's product checkout charges with, mapped per tier from the verified test products.
-const productFor = (env, planId) =>
-  planId === "deep-report" ? env.WAFFO_PRODUCT_DEEP_REPORT ?? null : planId === "reports-3-pack" ? env.WAFFO_PRODUCT_REPORTS_3_PACK ?? null : null;
+const payConnected = (env) => Boolean(payEnv(env).merchant && payEnv(env).key && env.WAFFO_STORE_ID);
+// Product ids live in wrangler vars after the store command creates them. Old Deep Report / 3-pack ids are not sold.
+const PRODUCT_VARS = {
+  "pro-monthly": "WAFFO_PRODUCT_PRO_MONTHLY",
+  "pro-annual": "WAFFO_PRODUCT_PRO_ANNUAL",
+  "studio-monthly": "WAFFO_PRODUCT_STUDIO_MONTHLY",
+  "studio-annual": "WAFFO_PRODUCT_STUDIO_ANNUAL",
+  "credit-pack": "WAFFO_PRODUCT_CREDIT_PACK",
+};
+const productFor = (env, planId) => (PRODUCT_VARS[planId] ? env[PRODUCT_VARS[planId]] ?? null : null);
+const SELLABLE = Object.keys(PRODUCT_VARS);
 
 function pemDer(pem) {
   return Uint8Array.from(atob(pem.replace(/-----[A-Z ]+-----|\s+/g, "")), (c) => c.charCodeAt(0));
@@ -143,13 +155,20 @@ async function waffoGql(env, query, variables = {}) {
 }
 
 /** The provider's own record of one checkout order, read back server-side with this mode's credentials. */
-async function waffoOrder(env, sessionId) {
+async function waffoOrder(env, sessionId, kind) {
+  const field = kind === "subscription" ? "subscriptionOrder" : "onetimeOrder";
   const data = await waffoGql(
     env,
-    "query($id: String!) { onetimeOrder(id: $id) { id storeId buyerEmail status total currency testMode metadata productVersionId } }",
+    `query($id: String!) { ${field}(id: $id) { id storeId buyerEmail status total currency testMode metadata productVersionId } }`,
     { id: sessionId },
   );
-  return data?.onetimeOrder ?? null;
+  return data?.[field] ?? null;
+}
+
+/** Look up the exact pending row by merchant reference, then the provider order bound to it. */
+async function orderByReference(env, merchantRef) {
+  if (!env.DB || !merchantRef) return null;
+  return env.DB.prepare("SELECT id, user_id, plan, amount_usd, status, stripe_session_id FROM orders WHERE id = ?").bind(merchantRef).first();
 }
 
 /**
@@ -166,7 +185,8 @@ async function grantOrder(env, order) {
   if (order?.metadata?.shipsite_project_id !== (env.SHIPSITE_PROJECT_ID ?? "")) return { mismatch: true };
   if (!["completed", "paid"].includes(order?.status)) return { skipped: true };
   const paid = Number(order?.total ?? 0);
-  if (!(Math.abs(paid - plan.amount / 100) < 0.005)) return { mismatch: true };
+  const expected = plan.introAmount && order?.metadata?.shipsite_offer === plan.introOffer ? plan.introAmount : plan.amount;
+  if (!(Math.abs(paid - expected / 100) < 0.005)) return { mismatch: true };
   try {
     await env.DB.prepare("INSERT INTO webhook_events (id) VALUES (?)").bind(`waffo_${order.id}`).run();
   } catch {
@@ -268,12 +288,13 @@ const routes = {
   },
 
   "pay/status": async (request, env) => {
-    const ready = payConnected(env) && Boolean(productFor(env, "deep-report") && productFor(env, "reports-3-pack"));
+    const products = Object.fromEntries(SELLABLE.map((id) => [id, productFor(env, id)]));
+    const ready = payConnected(env) && SELLABLE.every((id) => products[id]);
     return json(200, {
       keysBound: payConnected(env),
       mode: payEnv(env).mode,
       project: env.SHIPSITE_PROJECT_ID ?? "",
-      products: { "deep-report": productFor(env, "deep-report"), "reports-3-pack": productFor(env, "reports-3-pack") },
+      products,
       checkoutReady: ready,
     });
   },
@@ -290,26 +311,47 @@ const routes = {
     }
     const user = await currentUser(request, env);
     if (!user) return redirect(`/api/auth/google/start?next=${encodeURIComponent(url.pathname + url.search)}`);
-    const session = await waffoAction(env, "/v1/actions/checkout/create-session", {
+    const offer = url.searchParams.get("offer");
+    const intro = plan.introOffer && offer === plan.introOffer;
+    const chargeCents = intro ? plan.introAmount : plan.amount;
+    const prior = env.DB
+      ? await env.DB.prepare("SELECT id FROM orders WHERE user_id = ? AND plan = ? AND status = 'paid' LIMIT 1").bind(user.id, planId).first()
+      : null;
+    if (intro && prior) return wantsPage(request) ? redirect("/pricing/?checkout=intro-used") : json(409, { error: "intro_already_used" });
+    const merchantRef = `ord_${randomToken(8)}`;
+    const metadata = {
+      shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "",
+      shipsite_tier_id: planId,
+      shipsite_plan: planId,
+      shipsite_offer: intro ? plan.introOffer : "",
+      user_id: user.id,
+      store_id: env.WAFFO_STORE_ID ?? "",
+      merchant_ref: merchantRef,
+    };
+    // Subscription checkout charges the product price on renewal. The first Pro month
+    // is the only intro: trialAmount $2.00 for one cycle, then the regular price.
+    const path = plan.kind === "onetime" ? "/v1/actions/onetime-order/create-order" : "/v1/actions/subscription-order/create-order";
+    const body = {
+      storeId: env.WAFFO_STORE_ID,
       productId: productFor(env, planId),
       buyerEmail: user.email,
       lockBuyerEmail: false,
-      successUrl: `${SITE(env)}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
+      successUrl: `${SITE(env)}/api/pay/return?session_id={CHECKOUT_SESSION_ID}&ref=${merchantRef}`,
       cancelUrl: `${SITE(env)}/pricing/?checkout=cancelled`,
       expiresInSeconds: 3600,
-      metadata: {
-        shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "",
-        shipsite_tier_id: planId,
-        shipsite_plan: planId,
-        user_id: user.id,
-        store_id: env.WAFFO_STORE_ID ?? "",
-      },
-    });
-    const hosted = session?.url ?? session?.checkoutUrl ?? session?.hostedUrl ?? session?.paymentUrl;
+      metadata,
+    };
+    if (intro) {
+      body.trialPeriod = 1;
+      body.trialAmount = (plan.introAmount / 100).toFixed(2);
+    }
+    const session = await waffoAction(env, path, body);
+    const hosted = session?.url ?? session?.checkoutUrl ?? session?.hostedUrl ?? session?.paymentUrl ?? session?.data?.url;
+    const sessionId = session?.sessionId ?? session?.id ?? session?.data?.id ?? session?.data?.sessionId ?? hosted;
     if (!hosted || !/^https:/.test(hosted)) throw Object.assign(new Error("checkout_session_failed"), { status: 502 });
     if (env.DB) {
       await env.DB.prepare("INSERT INTO orders (id, stripe_session_id, user_id, plan, amount_usd, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)")
-        .bind(`ord_${randomToken(8)}`, session.sessionId ?? session.id ?? hosted, user.id, planId, plan.amount / 100, new Date().toISOString()).run();
+        .bind(merchantRef, sessionId, user.id, planId, chargeCents / 100, new Date().toISOString()).run();
     }
     return redirect(hosted, 302);
   },
@@ -349,7 +391,7 @@ const routes = {
     if (!user || !env.DB) return json(200, {
       tier: "free",
       reports_remaining: 0,
-      plans: Object.fromEntries(Object.entries(PLANS).map(([id, p]) => [id, { name: p.name, amount_usd: p.amount / 100, reports_included: p.reports, friend_codes: p.friendCodes ?? 0 }])),
+      plans: Object.fromEntries(Object.entries(PLANS).map(([id, p]) => [id, { name: p.name, amount_usd: p.amount / 100, intro_usd: p.introAmount ? p.introAmount / 100 : null, reports_included: p.reports, billing: p.billing }])),
     });
     const credits = await env.DB.prepare("SELECT COALESCE(SUM(total - used), 0) AS remaining FROM report_credits WHERE user_id = ?").bind(user.id).first();
     const last = await env.DB.prepare("SELECT plan FROM report_credits WHERE user_id = ? ORDER BY created_at DESC LIMIT 1").bind(user.id).first();
@@ -358,8 +400,8 @@ const routes = {
   },
 
   "pay/portal": async (request, env) => {
-    // The packs are one-time purchases, not subscriptions: there is no billing portal to open.
-    return wantsPage(request) ? redirect("/report/?portal=none") : json(404, { error: "no_subscription" });
+    // Waffo has no hosted billing portal. Subscriptions are cancelled from the account page copy, which points here.
+    return wantsPage(request) ? redirect("/pricing/?portal=contact") : json(404, { error: "no_portal" });
   },
 
   "report/code": async (request, env, match) => {

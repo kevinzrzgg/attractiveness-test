@@ -1,6 +1,6 @@
 {
   "title": "Attractiveness Test: Terms of Service",
-  "description": "The terms for using Attractiveness Test: scores are for entertainment only, one-time report purchases, friend codes, and what you may test. Read them before you use the tools or buy a report.",
+  "description": "The terms for using Attractiveness Test: scores are for entertainment only, Pro and Studio subscriptions, the Credit Pack, and what you may test. Read them before you use the tools or buy a report.",
   "h1": "Terms of Service",
   "heroText": "These terms govern your use of Attractiveness Test, a site run independently by its owner. By using the tools or buying a report you accept them. They were last updated on 10 December 2026.",
   "ctas": [],
@@ -26,16 +26,16 @@
     },
     {
       "id": "reports-and-codes",
-      "title": "Reports and friend codes",
-      "body": "Paid reports are one-time purchases, with prices shown on the [pricing page](/pricing/).",
+      "title": "Reports and plans",
+      "body": "Paid reports follow the prices on the [pricing page](/pricing/). Pro and Studio renew until you cancel. Credit Pack is a one-time purchase.",
       "items": [
         {
-          "title": "One order, one report",
-          "body": "Each report option states how many reports it includes. A report is delivered as a page on this site, not as a file or a printed document."
+          "title": "What each plan includes",
+          "body": "Pro includes 8 written reports a month. The first month is $2.00, then renewal is $5.99/month. Studio includes 40 written reports a month plus PDF email at $14.99/month. Credit Pack is $9.99 once for 5 credits that do not expire. A report is a page on this site."
         },
         {
-          "title": "Friend codes",
-          "body": "A code from an order can be given to someone else and unlocks one report when it is redeemed. A code cannot be exchanged for money."
+          "title": "Renewal and cancel",
+          "body": "A monthly or annual plan renews at the price shown at checkout until you cancel. The Pro intro price applies only to the first month. Credit Pack does not renew."
         },
         {
           "title": "Refunds",

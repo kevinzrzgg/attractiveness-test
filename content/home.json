@@ -220,7 +220,7 @@
           { "cells": ["[Facial symmetry test](/facial-symmetry-test/)", "Shows exactly where the left and right sides differ, with a plain-language reason for the symmetry score"] },
           { "cells": ["[Golden ratio face test](/golden-ratio-face-test/)", "Labels each ratio on the photo, from the facial thirds to eye width against nose width and nose to mouth"] },
           { "cells": ["[face attractiveness score](/face-attractiveness-score/)", "What the result report contains, subscore by subscore, and how the overall 0–100 rating combines the three checks"] },
-          { "cells": ["Deep Report", "[Coming soon](/pricing/). The free test stays complete without it."] }
+          { "cells": ["[Written face-analysis report](/pricing/)", "Pro, Studio, or a Credit Pack unlock the written report of the same measurements. The free score stays complete without it."] }
         ]
       }
     }

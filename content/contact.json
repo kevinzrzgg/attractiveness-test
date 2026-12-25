@@ -1,6 +1,6 @@
 {
   "title": "Attractiveness Test: Contact",
-  "description": "Write to Attractiveness Test about a result that looks wrong, a report or friend code, a payment, or your data. Say what to include so the message can be answered.",
+  "description": "Write to Attractiveness Test about a result that looks wrong, a written report, a payment, or your data. Say what to include so the message can be answered.",
   "h1": "Contact Attractiveness Test",
   "heroText": "Use the message form on this page to reach the person who runs Attractiveness Test. Every message is read, and the more you include, the faster it can be answered. Write in English if you can.",
   "ctas": [],
@@ -15,8 +15,8 @@
           "body": "Say which test you ran, the score you were given and what you expected instead. Describe the photo you used (pose, light, whether you took it with the camera or uploaded it) and the browser. Please do not send your photo unless you are asked for it."
         },
         {
-          "title": "A report or a friend code",
-          "body": "Give the code you are trying to use or the order your report belongs to, and the email address you paid with. If a report did not open, say what you saw on the screen."
+          "title": "A written report",
+      "body": "Give the order your report belongs to and the email address you paid with. If a report did not open, say what you saw on the screen."
         },
         {
           "title": "A payment",

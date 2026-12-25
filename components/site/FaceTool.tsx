@@ -368,11 +368,11 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
                 <p>
                   <a
                     className="ss-plan-cta"
-                    href="/api/pay/checkout?plan=deep-report"
+                    href="/api/pay/checkout?plan=pro-monthly&offer=pro-first-month-2"
                     data-shipsite-checkout
-                    data-product="deep-report"
+                    data-product="pro-monthly"
                     data-shipsite-cta="paid"
-                    data-tier="deep-report"
+                    data-tier="pro"
                   >{ui.pricing.entryOffer}</a>
                 </p>
               </div>

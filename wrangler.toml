@@ -46,11 +46,8 @@ SHIPSITE_ENVIRONMENT = "preview"
 SHIPSITE_PROJECT_ID = "prj_6f60a179-dc5"
 CSP_SCRIPT_SRC = "enforce"
 WAFFO_STORE_ID = "STO_2FHDvwjCQDBTpw6pQnnIgY"
-# This site's verified Waffo TEST products (store STO_2FHDvwjCQDBTpw6pQnnIgY, tagged
-# shipsite_project_id=prj_6f60a179-dc5, $7.99 once / $12.99 once). Live products are
-# registered in the live store only at go-live, so [env.production.vars] gets its own ids then.
-WAFFO_PRODUCT_DEEP_REPORT = "PROD_24uj1Fio79cTyRdLSSdlkb"
-WAFFO_PRODUCT_REPORTS_3_PACK = "PROD_7166ZhABy5cNi1swSMQUi4"
+# Product ids are written after this store's matching products are found or created.
+# Old Deep Report / 3-pack ids are not sold.
 
 [env.production]
 name = "attractiveness-test"

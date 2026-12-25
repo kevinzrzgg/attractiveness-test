@@ -98,12 +98,12 @@ const en: Omit<UiStrings, "language" | "t"> = {
   menuLabel: "Menu",
   skipToContent: "Skip to content",
   contact: { emailLabel: "Your email", messageLabel: "Your message", send: "Send message", sending: "Sending", sent: "Your message was stored. You will get a reply at the email you gave.", failed: "Your message could not be stored. Please try again.", invalid: "Add a message and a valid email." },
-  report: { codeLabel: "Friend code", redeem: "Open the report", loading: "Opening", notFound: "No report matches this code. Check it and try again.", alreadyUsed: "This code has already been used.", signIn: "Sign in with Google to open your reports", signOut: "Sign out", remaining: (n) => `${n} ${n === 1 ? "report" : "reports"} left on this account`, noReports: "This account has no reports yet.", redeemed: "Code redeemed.", enterCode: "Enter a friend code first.", notYet: "Deep Reports and friend codes are not open yet: the site launches free first, and every face test on it needs no account. When paid reports open, they will appear on this page.", tryFree: "Take the free test" },
+  report: { codeLabel: "Friend code", redeem: "Open the report", loading: "Opening", notFound: "No report matches this code. Check it and try again.", alreadyUsed: "This code has already been used.", signIn: "Sign in with Google to open your reports", signOut: "Sign out", remaining: (n) => `${n} ${n === 1 ? "report" : "reports"} left on this account`, noReports: "This account has no reports yet.", redeemed: "Code redeemed.", enterCode: "Enter a friend code first.", notYet: "Sign in after checkout to open a written report from Pro, Studio, or a Credit Pack. The free face test needs no account.", tryFree: "Take the free test" },
   pricing: {
     comingSoon: "Coming soon",
-    salesPaused: "Deep Reports are not on sale yet. The free test is fully available and needs no account.",
-    entryOffer: "Get Deep Report — $7.99 once",
-    paidNote: "Free gives the full test with no limit: a 0–100 score, the sub-scores, a short reading, and the drawing on your photo. Deep Report ($7.99 once) adds the written report of about 30 measurements. The 3-pack is $12.99 once for three of those reports. One-time payment. Nothing renews, so there is nothing to cancel. Full refund within 7 days.",
+    salesPaused: "Paid reports are paused. The free test stays fully available and needs no account.",
+    entryOffer: "Get Pro — first month $2",
+    paidNote: "The free test has no limit and keeps the on-device score. Pro unlocks the written face-analysis report: first month $2, then $5.99/month for 8 reports a month. Studio is $14.99/month for 40 reports plus PDF email. Credit Pack is $9.99 once for 5 reports that do not expire.",
   },
   chrome: { support: "Support", yourReport: "Your report", pricing: "Pricing", privacy: "Privacy", terms: "Terms", cookies: "Cookies", refunds: "Refunds", faceTests: "Face tests", copyright: "Attractiveness Test" },
 };
