@@ -22,7 +22,7 @@ export type PlanOffer = {
 };
 
 export type PublicPlan = {
-  id: "free" | "pro" | "studio" | "credit-pack";
+  id: "free" | "pro" | "studio" | "credit-pack" | "deep-report" | "reports-3-pack";
   name: string;
   featured?: boolean;
   quiet?: boolean;
@@ -38,6 +38,8 @@ const PRO_YEAR = "/api/pay/checkout?plan=pro-annual";
 const STUDIO_MONTH = "/api/pay/checkout?plan=studio-monthly";
 const STUDIO_YEAR = "/api/pay/checkout?plan=studio-annual";
 const PACK = "/api/pay/checkout?plan=credit-pack";
+const DEEP = "/api/pay/checkout?plan=deep-report";
+const THREE = "/api/pay/checkout?plan=reports-3-pack";
 
 export const PLANS: PublicPlan[] = [
   {
@@ -191,6 +193,66 @@ export const PLANS: PublicPlan[] = [
         billedLabel: "5 credits, no expiry",
         terms: "One-time purchase of 5 report credits. Not a subscription. Nothing renews. Credits do not expire and work without a plan.",
         href: PACK,
+      },
+    ],
+  },
+  {
+    id: "deep-report",
+    name: "Deep Report",
+    switchable: false,
+    gain: "One written report that explains every measurement on this photo.",
+    benefits: [
+      "One written face-analysis report",
+      "Every measurement explained once",
+      "Delivered on the report page",
+    ],
+    cta: "Get Deep Report",
+    offers: [
+      {
+        id: "deep-report",
+        name: "Deep Report",
+        billing: "once",
+        planId: "deep-report",
+        amountCents: 799,
+        renewalCents: 799,
+        intro: false,
+        reports: 1,
+        pdfEmail: false,
+        priceLabel: "$7.99",
+        periodLabel: "once",
+        billedLabel: "1 written report",
+        terms: "One-time purchase of one written report. Not a subscription. Nothing renews.",
+        href: DEEP,
+      },
+    ],
+  },
+  {
+    id: "reports-3-pack",
+    name: "3 Reports",
+    switchable: false,
+    gain: "Three written reports, one payment, to share with friends.",
+    benefits: [
+      "3 written face-analysis reports",
+      "Lower price per report than one Deep Report",
+      "One payment, no subscription",
+    ],
+    cta: "Get 3 Reports",
+    offers: [
+      {
+        id: "reports-3-pack",
+        name: "3 Reports",
+        billing: "once",
+        planId: "reports-3-pack",
+        amountCents: 1299,
+        renewalCents: 1299,
+        intro: false,
+        reports: 3,
+        pdfEmail: false,
+        priceLabel: "$12.99",
+        periodLabel: "once",
+        billedLabel: "3 written reports",
+        terms: "One-time purchase of three written reports. Not a subscription. Nothing renews.",
+        href: THREE,
       },
     ],
   },

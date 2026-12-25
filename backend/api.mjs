@@ -11,6 +11,8 @@ const PLANS = {
   "studio-monthly": { amount: 1499, reports: 40, pdfEmail: true, name: "Studio", billing: "month", period: "month", kind: "subscription" },
   "studio-annual": { amount: 11988, reports: 480, pdfEmail: true, name: "Studio", billing: "year", period: "year", kind: "subscription" },
   "credit-pack": { amount: 999, reports: 5, name: "Credit Pack", billing: "once", period: "once", credits: true, kind: "onetime" },
+  "deep-report": { amount: 799, reports: 1, name: "Deep Report", billing: "once", period: "once", kind: "onetime" },
+  "reports-3-pack": { amount: 1299, reports: 3, name: "3 Reports", billing: "once", period: "once", kind: "onetime" },
 };
 
 const json = (status, body, headers = {}) =>
@@ -117,6 +119,8 @@ const PRODUCT_VARS = {
   "studio-monthly": "WAFFO_PRODUCT_STUDIO_MONTHLY",
   "studio-annual": "WAFFO_PRODUCT_STUDIO_ANNUAL",
   "credit-pack": "WAFFO_PRODUCT_CREDIT_PACK",
+  "deep-report": "WAFFO_PRODUCT_DEEP_REPORT",
+  "reports-3-pack": "WAFFO_PRODUCT_REPORTS_3_PACK",
 };
 const productFor = (env, planId) => (PRODUCT_VARS[planId] ? env[PRODUCT_VARS[planId]] ?? null : null);
 const SELLABLE = Object.keys(PRODUCT_VARS);

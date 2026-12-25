@@ -56,17 +56,27 @@ export function BillingCard({ plan }: { plan: PublicPlan }) {
         ))}
       </ul>
       {paid ? (
-        <a
-          className="ss-plan-cta"
-          href={offer.href}
-          data-shipsite-checkout=""
-          data-product={offer.planId}
-          data-shipsite-cta="paid"
-          data-tier={plan.id}
-          data-offer={offer.intro ? "pro-first-month-2" : undefined}
-        >
-          {plan.cta}
-        </a>
+        <>
+          {plan.offers.filter((item) => item.amountCents > 0).map((item) => {
+            const visible = item.planId === offer.planId;
+            return (
+              <a
+                key={item.planId}
+                className={visible ? "ss-plan-cta" : "ss-plan-cta at-period-alt"}
+                href={item.href}
+                data-shipsite-checkout=""
+                data-product={item.planId}
+                data-shipsite-cta="paid"
+                data-tier={plan.id}
+                data-billing={item.billing}
+                hidden={visible ? undefined : true}
+                data-offer={item.intro ? "pro-first-month-2" : undefined}
+              >
+                {visible ? plan.cta : `${plan.cta} ${item.billing === "year" ? "annual" : item.billing === "month" ? "monthly" : ""}`.trim()}
+              </a>
+            );
+          })}
+        </>
       ) : (
         <a className="ss-primary at-secondary" href={offer.href}>
           {plan.cta}

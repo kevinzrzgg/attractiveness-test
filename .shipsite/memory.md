@@ -19,7 +19,8 @@ _(none yet)_
 - 2026-12-10 · 首页 H1 必须原样用批准标题「Attractiveness Test: How Attractive Is My Face?」；工具工作态的照片只能是访客自己上传的那张，不用库图占位。 — why: 首稿 H1 去掉关键词被 render_draft 退回；工作/出分态误用了 photo-tips 的库图。 (from run_69913aac-3e7-design)
 
 ## Open issues
-_(none yet)_
+- 2026-12-25 · QA keeps finding: commerce:named-plan-cta:checkout:/pricing/ — a checkout link has a missing, unapproved or conflicting plan. Match the control, tier and billing period to the approved contract. Do not default to another — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_9ed35ad7-c77-infra-qa)
+- 2026-12-25 · QA keeps finding: commerce:site-payment-redirect: Preview /api/pay/status reports keysBound=false. Trace worker.mjs and imports to /api/pay/checkout and /api/pay/status. Both must use Waffo with PAYMENT_TEST_MERCHANT_ID  — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_9ed35ad7-c77-infra-qa)
 
 ## Lessons
 - 2026-12-11 · Homepage closing CTA lands on id=start-now via BackToTool's id prop; DocPage leads must go through rich() so [label](url) becomes an anchor; narrow pricing headers stay one line with .at-table th { min-width: 7.5rem; whi — why: Post-launch findings: missing #start-now, raw markdown on /about/, Deep Report wrapping at 390px. (from run_b4e4ac46-3e4)
