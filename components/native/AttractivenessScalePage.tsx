@@ -134,6 +134,9 @@ export default function Page({ content, config }: { content: PageContent; config
             ))}
           </p>
         ) : null}
+        <p className="at-fine">
+          Related: <a href="/psl-test/">what this site's 0–100 score reads as on the community's PSL 1–8 scale</a>
+        </p>
       </DocPage>
       {primary ? (
         <Closing id="score-your-face" title={primary.label} action={<a className="ss-primary" href={primary.href}>{primary.label}</a>} />

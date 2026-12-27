@@ -103,7 +103,24 @@ function Dial({ score, ui }: { score: number; ui: UiStrings }) {
   );
 }
 
-export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: FaceMode; sampleSrc: string; toolId: string; lead?: React.ReactNode }) {
+/** The community's 1–8 PSL bands for the 0–100 score, worded on /psl-test/ (content/psl-test.json). */
+const PSL_BANDS: Array<{ tier: number; lo: number; hi: number }> = [
+  { tier: 8, lo: 94, hi: 100 },
+  { tier: 7, lo: 88, hi: 93 },
+  { tier: 6, lo: 78, hi: 87 },
+  { tier: 5, lo: 66, hi: 77 },
+  { tier: 4, lo: 54, hi: 65 },
+  { tier: 3, lo: 42, hi: 53 },
+  { tier: 2, lo: 30, hi: 41 },
+  { tier: 1, lo: 0, hi: 29 },
+];
+
+function pslTierOf(score: number) {
+  const s = Math.round(score);
+  return PSL_BANDS.find((b) => s >= b.lo && s <= b.hi) ?? PSL_BANDS[PSL_BANDS.length - 1];
+}
+
+export default function FaceTool({ mode, sampleSrc, toolId, lead, psl }: { mode: FaceMode; sampleSrc: string; toolId: string; lead?: React.ReactNode; psl?: boolean }) {
   const ui = uiStringsFor("en");
   const [phase, setPhase] = useState<Phase>("idle");
   const [stage, setStage] = useState("");
@@ -329,6 +346,11 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
           {phase === "success" && m ? (
             <div className="at-result">
               <p className="at-band">{ui.verdictBand(main)}</p>
+              {psl ? (
+                <p className="at-band">
+                  PSL {pslTierOf(main).tier} — score {Math.round(main)} (band {pslTierOf(main).lo}–{pslTierOf(main).hi})
+                </p>
+              ) : null}
               <div className="at-reading">
                 <Dial score={main} ui={ui} />
                 <div className="at-subs">

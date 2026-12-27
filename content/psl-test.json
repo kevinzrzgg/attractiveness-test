@@ -1,0 +1,111 @@
+{
+  "title": "PSL Test: Rate Your Face on the 1–8 PSL Scale",
+  "description": "Take the PSL test in your browser: a 0–100 face score from one photo, mapped to the community's PSL 1–8 scale, with the photo never leaving your device.",
+  "h1": "PSL Test: What's Your PSL Score?",
+  "heroText": "This is the site's attractiveness test, preset for the PSL reading. Give it one front-facing photo and it returns a 0–100 score with symmetry and proportion subscores and an annotated overlay, which the mapping below reads onto the community's PSL 1–8 scale.",
+  "ctas": [
+    {
+      "label": "How the 0–100 score works",
+      "href": "/face-attractiveness-score/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "run-the-psl-test",
+      "title": "Run the PSL test",
+      "body": "The tool sits here, above everything else on the page, in the frame marked psl-tool. It is the same browser-based test the site runs everywhere, with its result panel set to read your score out in PSL terms. Choose one front-facing photo — head level, eyes and mouth unobstructed — and the tool returns the 0–100 score, the symmetry and proportion subscores, and the annotation overlay drawn over your photo. The photo input and the result are visible together on a phone screen and on a desktop, so nothing you need sits off-screen."
+    },
+    {
+      "id": "what-the-psl-scale-is",
+      "title": "What the PSL scale is",
+      "body": "The PSL scale is the looksmax community's 1–8 psl attractiveness scale. It is a ladder of whole-number tiers: 1 at the bottom, 8 at the top, and 4 as the midpoint, the tier a face with no strong geometric signal either way lands near. People use a PSL score as shorthand — one digit that says roughly where a face sits — and inside the community that digit carries a lot of assumed meaning, which is exactly where the misreads begin; the section further down takes those apart. The site's own number is different. It is a continuous 0–100 score built from facial geometry — symmetry, proportions including the thirds, and the golden ratio — and it moves in single points, not tiers. What each of those points is made of is laid out on [what the attractiveness scale means](/attractiveness-scale/). A PSL tier, by contrast, is a band: two scores of 61 and 65 are different scores but the same tier, and that flattening is the point. The tier trades detail for the community's familiar vocabulary."
+    },
+    {
+      "id": "from-score-to-psl",
+      "title": "From the 0–100 score to a PSL tier",
+      "body": "The table below is this site's mapping of its own score onto the community scale. It is a reading convention, not a measurement: take the whole-number tier from the band your score falls into, and claim nothing finer than that. A score of 65 reads as PSL 4 and a score of 66 reads as PSL 5, and the same score always lands in the same tier, so you can re-run a photo and check the mapping for yourself. How the score beneath the mapping is produced is explained on [how the face attractiveness score works](/face-attractiveness-score/).",
+      "items": [
+        {
+          "title": "PSL 8 — 94 to 100",
+          "body": "The top band. Geometric signal at the ceiling of what the checks can express."
+        },
+        {
+          "title": "PSL 7 — 88 to 93",
+          "body": "Just under the top band, still far above the middle of the range."
+        },
+        {
+          "title": "PSL 6 — 78 to 87",
+          "body": "Strong signal, clearly above the midpoint tiers."
+        },
+        {
+          "title": "PSL 5 — 66 to 77",
+          "body": "The first band above the midpoint."
+        },
+        {
+          "title": "PSL 4 — 54 to 65",
+          "body": "The midpoint tier, where a face with no strong signal either way lands."
+        },
+        {
+          "title": "PSL 3 — 42 to 53",
+          "body": "The first band below the midpoint."
+        },
+        {
+          "title": "PSL 2 — 30 to 41",
+          "body": "Clearly below the middle of the range."
+        },
+        {
+          "title": "PSL 1 — 0 to 29",
+          "body": "The bottom band, where the checks find little that lines up."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, run live",
+      "body": "The page's example is the site's own sample photo, and it runs through the tool above on the exact current version rather than being quoted from a snapshot. That is deliberate: the sample's score, and therefore the PSL tier it lands in, is whatever the live tool returns while you are reading this. This page does not print a fixed number for the sample, because a number copied in at build time could drift from what the tool returns today, and a stale tier would be worse than no tier. Run the sample from the tool and read its tier straight off the table above — the score it gets today is the tier it lands in today. In the result, the total is one line among several. The symmetry and proportion subscores are each clickable, and each opens its own explanation of what that check compared and where the marks sit, in the [face metrics library](/face-measurements/). Read the subscores before the total: the tier is the flattened reading, and the subscores are the detail it flattens."
+    },
+    {
+      "id": "reading-the-tiers",
+      "title": "What a tier means, and what it does not",
+      "body": "A tier is a band, and the community's slang piles meaning onto bands. Keep the two apart and the reading stays honest.",
+      "items": [
+        {
+          "title": "Community slang bundles more than geometry",
+          "body": "When people hand out PSL ratings in the community, skin, hair, grooming and overall presentation are all in the mix. The 0–100 score cannot see any of that. It reads face landmarks and geometry only — no skin quality, no hair, no styling, no expression — so a tier derived from it is a statement about the geometry of one photo, not about the bundle the slang refers to."
+        },
+        {
+          "title": "Lighting and camera angle move the score",
+          "body": "A hard side light can throw the symmetry pairs off, and a tilted or turned head changes every proportion the tool compares. The same face photographed twice under different conditions can land in adjacent tiers. That is a property of the measurement, not a change in you, and it is why one tier from one photo is a reading, not a record."
+        },
+        {
+          "title": "The midpoint means middling geometry",
+          "body": "PSL 4 sits at the midpoint of the scale, and in the community's slang it reads as ordinary. What the score actually says at that tier is that the geometry of the photo sits near the middle of what the checks measure. It is a position on a geometric range, not a judgement about looks in the round, character or health."
+        }
+      ]
+    },
+    {
+      "id": "honesty-floor",
+      "title": "Where this reading stops",
+      "body": "Three limits hold, and they hold for every result this tool returns. The photo never leaves your browser: the analysis runs on your device, no photo is sent to a server, and you can confirm that by running the test with your network connection cut. The score is for entertainment: it is not a medical assessment and not a psychological assessment, and nothing on this page is advice of either kind. And the PSL tier is an interpretation layer this site lays over its own score, not a verdict from the community: the scale belongs to the community, the band your score lands in belongs to this mapping, and no forum rating is being issued here."
+    },
+    {
+      "id": "get-your-tier",
+      "title": "Take the test",
+      "body": "You have the mapping, the worked reading and the limits. The one thing left is the score itself: take the test above, give it one front-facing photo, and read your PSL tier off the table."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is the PSL test free, and does it need an account?",
+      "answer": "The test is free and needs no account. Open the page, give the tool one front-facing photo, and read the score — there is no sign-up step between you and the result."
+    },
+    {
+      "question": "What happens if my photo is too hard to read?",
+      "answer": "You get retake guidance rather than a failed test. The guidance appears when the landmarks cannot be placed reliably — the head is turned away, hair or a hand covers an eye, a brow or the mouth, or the photo is too soft — and asks for another photo those points can be found on."
+    },
+    {
+      "question": "Will my tier match a rating from a forum or another tool?",
+      "answer": "No. The mapping on this page applies to this site's 0–100 score only, and a community rating is one person's judgement of one photo, skin and hair included. Treat any two PSL readings from different sources as different measurements, not as the same scale agreeing or disagreeing."
+    }
+  ]
+}

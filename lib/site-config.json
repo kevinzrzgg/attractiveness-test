@@ -351,6 +351,17 @@
       "navLabel": "How It Works",
       "lastModified": "2026-12-23",
       "canonical": "/what-is-an-attractiveness-test/"
+    },
+    {
+      "path": "/psl-test/",
+      "contentKey": "psl-test",
+      "role": "tool_variant",
+      "title": "PSL Test: Rate Your Face on the 1–8 PSL Scale",
+      "description": "Take the PSL test in your browser: a 0–100 face score from one photo, mapped to the community's PSL 1–8 scale, with the photo never leaving your device.",
+      "index": true,
+      "navLabel": "PSL Test",
+      "lastModified": "2026-12-27",
+      "canonical": "/psl-test/"
     }
   ],
   "nav": [
@@ -382,6 +393,10 @@
         {
           "label": "Face score",
           "href": "/face-attractiveness-score/"
+        },
+        {
+          "label": "PSL Test",
+          "href": "/psl-test/"
         },
         {
           "label": "Face Measurements",
@@ -1437,6 +1452,10 @@
         {
           "label": "Golden Ratio Face Test",
           "href": "/golden-ratio-face-test/"
+        },
+        {
+          "label": "PSL Test",
+          "href": "/psl-test/"
         },
         {
           "label": "Score scale",
