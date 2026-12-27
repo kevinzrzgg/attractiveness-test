@@ -3,10 +3,19 @@
 // sees a photo or a score: those stay on the visitor's device.
 const SITE = (env) => (env.NEXT_PUBLIC_SITE_URL ?? "http://localhost").replace(/\/$/, "");
 
+// The pricing contract (pricing.md, owner's chat 2026-12-25): Free stays free; Pro $7.99/mo or
+// $59.99/yr; Studio $19.99/mo or $149.99/yr; Credit Pack $12.99 once. Pro's first month is a $2
+// intro (offer pro-first-month-2, first-time buyers only); renewal returns to $7.99.
 const PLANS = {
-  "deep-report": { amount: 799, reports: 1, name: "Deep Report" },
-  "reports-3-pack": { amount: 1299, reports: 3, name: "3 Reports", friendCodes: 2 },
+  "pro-monthly": { amount: 799, reports: 4, name: "Pro monthly", offer: "pro-first-month-2", introAmount: 200 },
+  "pro-annual": { amount: 5999, reports: 48, name: "Pro annual" },
+  "studio-monthly": { amount: 1999, reports: 12, name: "Studio monthly" },
+  "studio-annual": { amount: 14999, reports: 120, name: "Studio annual", friendCodes: 2 },
+  "credit-pack": { amount: 1299, reports: 3, name: "Credit Pack", friendCodes: 2 },
 };
+
+/** What this checkout charges first: the tier's price, or the declared intro price when the offer matches. */
+const chargeFor = (plan, offerId) => (offerId && plan.offer === offerId ? plan.introAmount ?? plan.amount : plan.amount);
 
 const json = (status, body, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers } });
@@ -107,7 +116,13 @@ function payEnv(env) {
 const payConnected = (env) => Boolean(payEnv(env).merchant && payEnv(env).key);
 // The store's product checkout charges with, mapped per tier from the verified test products.
 const productFor = (env, planId) =>
-  planId === "deep-report" ? env.WAFFO_PRODUCT_DEEP_REPORT ?? null : planId === "reports-3-pack" ? env.WAFFO_PRODUCT_REPORTS_3_PACK ?? null : null;
+  ({
+    "pro-monthly": env.WAFFO_PRODUCT_PRO_MONTHLY,
+    "pro-annual": env.WAFFO_PRODUCT_PRO_ANNUAL,
+    "studio-monthly": env.WAFFO_PRODUCT_STUDIO_MONTHLY,
+    "studio-annual": env.WAFFO_PRODUCT_STUDIO_ANNUAL,
+    "credit-pack": env.WAFFO_PRODUCT_CREDIT_PACK,
+  })[planId] ?? null;
 
 function pemDer(pem) {
   return Uint8Array.from(atob(pem.replace(/-----[A-Z ]+-----|\s+/g, "")), (c) => c.charCodeAt(0));
@@ -146,10 +161,10 @@ async function waffoGql(env, query, variables = {}) {
 async function waffoOrder(env, sessionId) {
   const data = await waffoGql(
     env,
-    "query($id: String!) { onetimeOrder(id: $id) { id storeId buyerEmail status total currency testMode metadata productVersionId } }",
+    "query($id: String!) { onetimeOrder(id: $id) { id storeId buyerEmail status total currency testMode metadata productVersionId } subscriptionOrder(id: $id) { id storeId buyerEmail status total currency testMode metadata productVersionId } }",
     { id: sessionId },
   );
-  return data?.onetimeOrder ?? null;
+  return data?.onetimeOrder ?? data?.subscriptionOrder ?? null;
 }
 
 /**
@@ -166,7 +181,8 @@ async function grantOrder(env, order) {
   if (order?.metadata?.shipsite_project_id !== (env.SHIPSITE_PROJECT_ID ?? "")) return { mismatch: true };
   if (!["completed", "paid"].includes(order?.status)) return { skipped: true };
   const paid = Number(order?.total ?? 0);
-  if (!(Math.abs(paid - plan.amount / 100) < 0.005)) return { mismatch: true };
+  const expected = chargeFor(plan, order?.metadata?.shipsite_offer);
+  if (!(Math.abs(paid - expected / 100) < 0.005)) return { mismatch: true };
   try {
     await env.DB.prepare("INSERT INTO webhook_events (id) VALUES (?)").bind(`waffo_${order.id}`).run();
   } catch {
@@ -193,6 +209,21 @@ async function grantOrder(env, order) {
   return { ok: true };
 }
 
+// Worker-side funnel events (orq_r1yd7h1qvd): checkout open, error and sign-in request are recorded
+// here, where they cannot be blocked by an ad blocker, with the same shipsite_events shape the
+// client kit writes. Failure to store must never fail the visitor's own request.
+async function recordEvent(env, name, path, props = {}) {
+  if (!env.DB) return;
+  try {
+    await env.DB.prepare(
+      "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT NOT NULL, props TEXT NOT NULL DEFAULT '{}', occurred_at TEXT NOT NULL, sid TEXT NOT NULL DEFAULT '')",
+    ).run();
+    const id = "evt_" + Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, "0")).join("");
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, '')")
+      .bind(id, name, path, JSON.stringify(props), new Date().toISOString()).run();
+  } catch {}
+}
+
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const route = apiRoute(request.method, url.pathname);
@@ -215,7 +246,9 @@ const routes = {
   "auth/start": async (request, env, url) => {
     if (await overLimit(env, `auth:${clientIp(request)}`, 10, 60)) return json(429, { error: "rate_limited" });
     if (!authReady(env)) return wantsPage(request) ? redirect("/?sign_in=google_auth_not_configured") : json(409, { error: "google_auth_not_configured" });
-    const next = safeNext(url.searchParams.get("next"));
+    // The page's sign-in link sends ?returnTo=<this page>; older links send ?next=. Both mean
+    // "bring the visitor back to where they signed in from", never to the home page.
+    const next = safeNext(url.searchParams.get("next") ?? url.searchParams.get("returnTo"));
     const state = randomToken();
     const target = `https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams({
       client_id: env.GOOGLE_CLIENT_ID,
@@ -268,12 +301,13 @@ const routes = {
   },
 
   "pay/status": async (request, env) => {
-    const ready = payConnected(env) && Boolean(productFor(env, "deep-report") && productFor(env, "reports-3-pack"));
+    const products = Object.fromEntries(Object.keys(PLANS).map((id) => [id, productFor(env, id)]));
+    const ready = payConnected(env) && Object.values(products).every(Boolean);
     return json(200, {
       keysBound: payConnected(env),
       mode: payEnv(env).mode,
       project: env.SHIPSITE_PROJECT_ID ?? "",
-      products: { "deep-report": productFor(env, "deep-report"), "reports-3-pack": productFor(env, "reports-3-pack") },
+      products,
       checkoutReady: ready,
     });
   },
@@ -282,16 +316,33 @@ const routes = {
     if (await overLimit(env, `checkout:${clientIp(request)}`, 10, 60)) return json(429, { error: "rate_limited" });
     const planId = url.searchParams.get("plan");
     const plan = PLANS[planId];
-    if (!plan) return wantsPage(request) ? errorPage(env, "invalid_plan") : json(400, { error: "invalid_plan" });
+    if (!plan) { await recordEvent(env, "checkout_error", "/pricing/", { plan: planId ?? "", stage: "invalid_plan" }); return wantsPage(request) ? errorPage(env, "invalid_plan") : json(400, { error: "invalid_plan" }); }
+    // An intro offer applies only to the tier that declares it, and only to a customer's first
+    // purchase: the Worker applies the coupon at session creation when this buyer has never paid,
+    // so a repeat buyer is charged full price and the grant checks against that full charge.
+    const offerId = url.searchParams.get("offer") ?? "";
+    if (offerId && plan.offer !== offerId) { await recordEvent(env, "checkout_error", "/pricing/", { plan: planId, offer: offerId, stage: "invalid_offer" }); return wantsPage(request) ? errorPage(env, "invalid_offer") : json(400, { error: "invalid_offer" }); }
     // Not wired (no credentials or no verified product for this tier): a browser navigation gets a
     // plain-words page instead of raw JSON; the page's own fetch keeps the JSON it reads.
     if (!payConnected(env) || !productFor(env, planId)) {
+      await recordEvent(env, "checkout_error", "/pricing/", { plan: planId, stage: "not_connected" });
       return wantsPage(request) ? redirect("/pricing/?checkout=unavailable") : json(503, { error: "payment_not_connected", ready: false });
     }
     const user = await currentUser(request, env);
-    if (!user) return redirect(`/api/auth/google/start?next=${encodeURIComponent(url.pathname + url.search)}`);
+    if (!user) {
+      await recordEvent(env, "checkout_signin_required", "/pricing/", { plan: planId, offer: offerId });
+      return redirect(`/api/auth/google/start?next=${encodeURIComponent(url.pathname + url.search)}`);
+    }
+    // First purchase only: the offer's coupon is applied here, never to a buyer who has paid before.
+    let appliedOffer = "";
+    if (offerId && env.DB) {
+      const paidBefore = await env.DB.prepare("SELECT COUNT(*) AS n FROM orders WHERE user_id = ? AND status = 'paid'").bind(user.id).first();
+      if (Number(paidBefore?.n ?? 0) === 0) appliedOffer = offerId;
+    }
+    const couponId = appliedOffer ? env.WAFFO_COUPON_PRO_FIRST_MONTH_2 : undefined;
     const session = await waffoAction(env, "/v1/actions/checkout/create-session", {
       productId: productFor(env, planId),
+      couponId: couponId || undefined,
       buyerEmail: user.email,
       lockBuyerEmail: false,
       successUrl: `${SITE(env)}/api/pay/return?session_id={CHECKOUT_SESSION_ID}`,
@@ -301,16 +352,23 @@ const routes = {
         shipsite_project_id: env.SHIPSITE_PROJECT_ID ?? "",
         shipsite_tier_id: planId,
         shipsite_plan: planId,
+        shipsite_offer: appliedOffer || undefined,
         user_id: user.id,
         store_id: env.WAFFO_STORE_ID ?? "",
       },
     });
     const hosted = session?.url ?? session?.checkoutUrl ?? session?.hostedUrl ?? session?.paymentUrl;
-    if (!hosted || !/^https:/.test(hosted)) throw Object.assign(new Error("checkout_session_failed"), { status: 502 });
+    if (!hosted || !/^https:/.test(hosted)) {
+      await recordEvent(env, "checkout_error", "/pricing/", { plan: planId, offer: appliedOffer, stage: "session_failed" });
+      throw Object.assign(new Error("checkout_session_failed"), { status: 502 });
+    }
     if (env.DB) {
       await env.DB.prepare("INSERT INTO orders (id, stripe_session_id, user_id, plan, amount_usd, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)")
-        .bind(`ord_${randomToken(8)}`, session.sessionId ?? session.id ?? hosted, user.id, planId, plan.amount / 100, new Date().toISOString()).run();
+        .bind(`ord_${randomToken(8)}`, session.sessionId ?? session.id ?? hosted, user.id, planId, chargeFor(plan, appliedOffer) / 100, new Date().toISOString()).run();
     }
+    // Conversion step "opened the payment page": recorded server-side at the moment the browser is
+    // sent to the provider, so every open (and the errors and sign-in requests before it) is counted.
+    await recordEvent(env, "checkout_started", "/pricing/", { plan: planId, offer: appliedOffer, amount_usd: chargeFor(plan, appliedOffer) / 100, mode: payEnv(env).mode });
     return redirect(hosted, 302);
   },
 

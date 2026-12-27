@@ -35,7 +35,7 @@
         },
         {
           "title": "Get your score and overlay",
-          "body": "The three subscores combine into your overall rating, and the measurements are drawn on your photo so you can see which distances led to each number. Save the marked photo, share it, or test another photo straight away."
+          "body": "The three subscores combine into your overall rating, and the measurements are drawn on your photo so you can see which distances led to each number — the [face measurements](/face-measurements/) page names every pair and zone the marks refer to. Save the marked photo, share it, or test another photo straight away."
         }
       ],
       "items": [
@@ -220,7 +220,7 @@
           { "cells": ["[Facial symmetry test](/facial-symmetry-test/)", "Shows exactly where the left and right sides differ, with a plain-language reason for the symmetry score"] },
           { "cells": ["[Golden ratio face test](/golden-ratio-face-test/)", "Labels each ratio on the photo, from the facial thirds to eye width against nose width and nose to mouth"] },
           { "cells": ["[face attractiveness score](/face-attractiveness-score/)", "What the result report contains, subscore by subscore, and how the overall 0–100 rating combines the three checks"] },
-          { "cells": ["Deep Report", "[Coming soon](/pricing/). The free test stays complete without it."] }
+          { "cells": ["Deep Report", "[Included in Pro, Studio or the Credit Pack](/pricing/). The free test stays complete without it."] }
         ]
       }
     }

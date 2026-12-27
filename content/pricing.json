@@ -1,8 +1,8 @@
 {
   "title": "Attractiveness Test Pricing: Face Analysis Report Plans",
-  "description": "See what a face analysis report costs on Attractiveness Test. One-time plans, no subscription, and exactly how many reports each one includes.",
+  "description": "See what a face analysis report costs on Attractiveness Test. Run the free test, or pick Pro, Studio or a one-off Credit Pack — Pro and Studio bill monthly or annually and cancel any time.",
   "h1": "Face Analysis Report Pricing",
-  "heroText": "The score on your photo is free. These plans are for people who want the full written face analysis report of their photo, kept to read again or share. The cards below show what each plan includes.",
+  "heroText": "The score and the measurements on your photo are free and stay free. These four plans are for the full written face analysis report — to read again, keep or share — with Pro and Studio billed monthly or annually, and a one-off Credit Pack if you prefer to pay once.",
   "ctas": [
     {
       "label": "Score my face free first",
@@ -10,13 +10,13 @@
       "primary": true
     },
     {
-      "label": "Get the Deep Report",
+      "label": "Compare Pro and Studio",
       "href": "#plans",
       "primary": false
     },
     {
-      "label": "Get 3 Reports",
-      "href": "#plans",
+      "label": "See what separates the plans",
+      "href": "#comparison",
       "primary": false
     }
   ],
@@ -24,72 +24,72 @@
     {
       "id": "plans",
       "title": "Choose your plan",
-      "body": "Both plans are a single payment with no subscription, and each report analyses one photo.",
-      "items": [
-        {
-          "title": "Deep Report",
-          "body": "For a first close look at one photo. Button: Get the Deep Report."
-        },
-        {
-          "title": "3 Reports",
-          "body": "For comparing several photos, such as different poses or profile pictures. Button: Get 3 Reports."
-        }
-      ]
+      "body": "The free test needs no account. Pro and Studio are subscriptions — monthly or annual billing, cancel any time — and the Credit Pack is a single payment that never renews. Every paid plan's report analyses one photo, and it is the same written Deep Report on all of them: only the allowance and the billing differ."
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "The two plans buy the same kind of report. Only the count and the price per report differ.",
+      "body": "Only the allowance and the billing differ; the written report itself is the same on every paid plan.",
       "table": {
         "caption": "Plan differences",
         "columns": [
           "Feature",
-          "Deep Report",
-          "3 Reports"
+          "Free",
+          "Pro",
+          "Studio",
+          "Credit Pack"
         ],
         "rows": [
           {
             "cells": [
               "Price",
-              "$7.99",
-              "$12.99"
+              "$0 forever",
+              "$2 first month, then $7.99 a month — or $59.99 a year",
+              "$19.99 a month — or $149.99 a year",
+              "$12.99 once"
             ],
             "status": "working",
             "recordKey": "price",
-            "observedAt": "2026-12-10"
+            "observedAt": "2026-12-25"
           },
           {
             "cells": [
-              "Reports included",
-              "1",
-              "3"
+              "Deep Reports included",
+              "None (free basic score and measurements on screen)",
+              "4 a month (48 a year)",
+              "12 a month (120 a year)",
+              "3, never expire"
             ],
             "status": "working",
             "recordKey": "reports",
-            "observedAt": "2026-12-10"
+            "observedAt": "2026-12-25"
           },
           {
             "cells": [
               "Billing",
-              "Pay once",
-              "Pay once"
+              "No account, nothing to manage",
+              "Monthly or annual, cancel any time",
+              "Monthly or annual, cancel any time",
+              "Pay once, never renews"
             ],
             "status": "working",
             "recordKey": "billing",
-            "observedAt": "2026-12-10"
+            "observedAt": "2026-12-25"
           },
           {
             "cells": [
-              "Price per report",
-              "$7.99",
-              "Included in the one $12.99 payment"
+              "Written report",
+              "—",
+              "Full report, web and printable PDF",
+              "Full report, web and printable PDF",
+              "Full report, web and printable PDF"
             ],
             "status": "working",
-            "recordKey": "per-report",
-            "observedAt": "2026-12-10"
+            "recordKey": "report",
+            "observedAt": "2026-12-25"
           }
         ],
-        "lastCheckedAt": "2026-12-10"
+        "lastCheckedAt": "2026-12-25"
       }
     },
     {
@@ -101,11 +101,11 @@
   "faq": [
     {
       "question": "Is this a subscription?",
-      "answer": "No. Both plans are a single payment. You are charged once when you check out and nothing is charged again afterwards, so there is nothing to cancel."
+      "answer": "Pro and Studio are subscriptions: you choose monthly or annual billing when you check out and can cancel any time, and the price you saw is the price that renews. Pro's first month is a $2 introduction, then $7.99 a month, unless you chose the annual plan at $59.99. The Credit Pack is a single payment and never renews."
     },
     {
       "question": "What is a report?",
-      "answer": "A report is the full written face analysis of one photo: the scores for that face, each explained in plain language. The 3 Reports plan lets you run the same analysis on three different photos, for example a selfie and two dating profile photos."
+      "answer": "A report is the full written face analysis of one photo: the scores for that face, each explained in plain language. Pro runs it on four photos a month, Studio on twelve, and the Credit Pack buys three photos' worth in one payment — for example a selfie and two dating profile photos."
     },
     {
       "question": "Can I get a refund?",
@@ -113,7 +113,7 @@
     },
     {
       "question": "Do I need an account?",
-      "answer": "No account is needed to use the free tool on the home page. Checkout takes your payment details once and your report is delivered from there, so there is no recurring plan to manage."
+      "answer": "No account is needed for the free test. Buying a plan needs one: checkout uses Google sign-in so your reports land in your own account, where you can re-open them at any time."
     }
   ],
   "schema": {

@@ -1,15 +1,29 @@
-// The pricing contract's ladder, as the pages show it: one free tier and two one-time reports. No subscription.
-export type Plan = {
-  id: string;
+// The pricing ladder the owner set (2026-12-25: "pricing 页,我希望有free、pro、studio和credit pack 这4种，
+// 其中pro和studio有月付和年付"; Pro first month $2, renewal back at the preset price). One free tier,
+// two subscription tiers with monthly and annual billing, one one-off credit pack. The single Deep Report
+// entry offer on the tool keeps its own checkout plan (see backend/api.mjs).
+export type BillingCycle = "monthly" | "annual";
+
+export type Billing = {
+  /** The checkout plan id the Worker charges with. */
+  planId: string;
+  price: string;
+  per: string;
+  terms: string;
+  /** First-period intro price, exactly what checkout charges the first time. */
+  intro?: { price: string; note: string; offer: string };
+};
+
+export type Tier = {
+  id: "free" | "pro" | "studio" | "credit-pack";
   name: string;
-  priceLabel: string;
-  per?: string;
   gain: string;
   benefits: string[];
-  cta: string;
-  hrefFree?: string;
-  terms: string;
   featured?: boolean;
+  free?: { cta: string; href: string; terms: string };
+  monthly?: Billing;
+  annual?: Billing;
+  once?: { planId: string; price: string; cta: string; terms: string };
 };
 
 export const FREE_BENEFITS = [
@@ -20,44 +34,81 @@ export const FREE_BENEFITS = [
   "No sign-up; your photo never leaves your device",
 ];
 
-export const PLANS: Plan[] = [
+export const ANNUAL_SAVE = "Save 37%";
+
+export const TIERS: Tier[] = [
   {
     id: "free",
     name: "Free",
-    priceLabel: "$0",
     gain: "See your score and what moves it, without an account.",
     benefits: FREE_BENEFITS,
-    cta: "Take the free test",
-    hrefFree: "/",
-    terms: "Runs in your browser. No account and no cap.",
+    free: { cta: "Take the free test", href: "/", terms: "Runs in your browser. No account and no cap." },
   },
   {
-    id: "deep-report",
-    name: "Deep Report",
-    priceLabel: "$7.99",
-    gain: "Every measurement explained in full, not just the summary.",
+    id: "pro",
+    name: "Pro",
+    gain: "Keep the full written report coming, month after month.",
     benefits: [
-      "One Deep Report: each measurement read in depth",
-      "30+ measurement details beyond the free breakdown",
+      "4 Deep Reports every month (48 a year billed annually)",
+      "Each measurement explained in full, 30+ details beyond the free breakdown",
       "Web report instantly, plus a PDF emailed to you",
+      "Cancel any time; reports already granted stay yours",
       "7-day full refund",
     ],
-    cta: "Get Deep Report — $7.99 once",
-    terms: "One-time payment. No subscription, nothing renews.",
     featured: true,
+    monthly: {
+      planId: "pro-monthly",
+      price: "$7.99",
+      per: "/month",
+      terms: "Billed monthly. $2 for your first month, then $7.99. Cancel any time.",
+      intro: { price: "$2", note: "$2 first month, then $7.99", offer: "pro-first-month-2" },
+    },
+    annual: {
+      planId: "pro-annual",
+      price: "$59.99",
+      per: "/year",
+      terms: "Billed once a year — two months free against monthly. Cancel any time.",
+    },
   },
   {
-    id: "reports-3-pack",
-    name: "3 Reports",
-    priceLabel: "$12.99",
-    gain: "Compare photos or test with friends with three Deep Reports in one purchase.",
+    id: "studio",
+    name: "Studio",
+    gain: "For creators who rate a whole set of photos and share reports.",
+    benefits: [
+      "12 Deep Reports every month (120 a year billed annually)",
+      "2 friend codes: a friend gets a report free",
+      "Everything in Pro: full written reports, web and PDF",
+      "Cancel any time; reports already granted stay yours",
+      "7-day full refund",
+    ],
+    monthly: {
+      planId: "studio-monthly",
+      price: "$19.99",
+      per: "/month",
+      terms: "Billed monthly. Cancel any time.",
+    },
+    annual: {
+      planId: "studio-annual",
+      price: "$149.99",
+      per: "/year",
+      terms: "Billed once a year — two months free against monthly. Cancel any time.",
+    },
+  },
+  {
+    id: "credit-pack",
+    name: "Credit Pack",
+    gain: "A few reports without a subscription, bought once.",
     benefits: [
       "3 Deep Reports that never expire",
       "Costs less than buying three Deep Reports one at a time",
       "2 friend codes so friends get a report free",
       "7-day full refund",
     ],
-    cta: "Get 3 Reports — $12.99 once",
-    terms: "One-time payment. No subscription, nothing renews.",
+    once: {
+      planId: "credit-pack",
+      price: "$12.99",
+      cta: "Get the Credit Pack — $12.99 once",
+      terms: "One-time payment. No subscription, nothing renews.",
+    },
   },
 ];
