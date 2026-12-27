@@ -49,7 +49,7 @@ export const TIERS: Tier[] = [
     name: "Pro",
     gain: "Keep the full written report coming, month after month.",
     benefits: [
-      "4 Deep Reports every month (48 a year billed annually)",
+      "4 Deep Reports every month; the annual plan includes 48 for the year",
       "Each measurement explained in full, 30+ details beyond the free breakdown",
       "Full written report delivered instantly as a page on this site",
       "Cancel any time; reports already granted stay yours",
@@ -75,7 +75,7 @@ export const TIERS: Tier[] = [
     name: "Studio",
     gain: "For creators who rate a whole set of photos and share reports.",
     benefits: [
-      "12 Deep Reports every month (120 a year billed annually)",
+      "12 Deep Reports every month; the annual plan includes 120 for the year",
       "2 friend codes: a friend gets a report free",
       "Everything in Pro: full written reports delivered as pages on this site",
       "Cancel any time; reports already granted stay yours",
