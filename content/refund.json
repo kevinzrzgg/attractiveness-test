@@ -33,15 +33,15 @@
     {
       "id": "when-we-refund",
       "title": "When we refund",
-      "body": "A report is a digital file, so the question is whether you received what you paid for. We refund in full when you did not.",
+      "body": "A report is delivered as a page on this site, so the question is whether you received what you paid for. We refund in full when you did not.",
       "items": [
         {
           "title": "Nothing arrived",
-          "body": "You were charged and no report reached you, or the link you received opens nothing."
+          "body": "You were charged and no report reached you, or the report page on this site opens nothing."
         },
         {
           "title": "Report would not open",
-          "body": "The file is damaged or cannot be opened on a normal computer or phone."
+          "body": "The report page is damaged or will not open on a normal computer or phone."
         },
         {
           "title": "Charged twice",
@@ -52,7 +52,7 @@
     {
       "id": "when-we-do-not",
       "title": "When we do not refund",
-      "body": "A report that arrived and opens is delivered. Its scores are an opinion from an automated analysis, for entertainment, and a result you disagree with is not a fault in the file.",
+      "body": "A report that arrived and opens is delivered. Its scores are an opinion from an automated analysis, for entertainment, and a result you disagree with is not a fault in the report page.",
       "items": [
         {
           "title": "You changed your mind",
