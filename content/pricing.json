@@ -24,7 +24,7 @@
     {
       "id": "plans",
       "title": "Choose your plan",
-      "body": "The free test needs no account. Pro and Studio are subscriptions — monthly or annual billing, cancel any time — and the Credit Pack is a single payment that never renews. Every paid plan's report analyses one photo, and it is the same written Deep Report on all of them: only the allowance and the billing differ."
+      "body": "The free test needs no account. Pro and Studio are subscriptions — monthly or annual billing, cancel any time. Every paid plan's report analyses one photo, and it is the same written Deep Report on all of them: only the allowance and the billing differ."
     },
     {
       "id": "comparison",
@@ -57,7 +57,7 @@
               "Deep Reports included",
               "None (free basic score and measurements on screen)",
               "4 a month (48 a year)",
-              "12 a month (120 a year)",
+              "12 a month; the annual plan includes 120",
               "3, never expire"
             ],
             "status": "working",

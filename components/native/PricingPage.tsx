@@ -22,7 +22,7 @@ export default function Page({ content, config }: { content: PageContent; config
         {plans ? paragraphs(plans.body) : null}
         <p className="at-fine" data-shipsite-offer-terms>{ui.pricing.paidNote}</p>
         <p className="at-fine" data-shipsite-refund-cancel>
-          Pro and Studio renew until you cancel — cancel any time; the Credit Pack is a single payment that never renews. A full refund is given within 7 days when the report never arrives, will not open, or you were charged twice.{" "}
+          Pro and Studio renew until you cancel — cancel any time. A full refund is given within 7 days when the report never arrives, will not open, or you were charged twice.{" "}
           <a href="/refund/">Read the refund policy</a>.
         </p>
         <WeekResults />
