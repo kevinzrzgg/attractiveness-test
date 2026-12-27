@@ -51,7 +51,7 @@ export const TIERS: Tier[] = [
     benefits: [
       "4 Deep Reports every month (48 a year billed annually)",
       "Each measurement explained in full, 30+ details beyond the free breakdown",
-      "Web report instantly, plus a PDF emailed to you",
+      "Full written report delivered instantly as a page on this site",
       "Cancel any time; reports already granted stay yours",
       "7-day full refund",
     ],
@@ -77,7 +77,7 @@ export const TIERS: Tier[] = [
     benefits: [
       "12 Deep Reports every month (120 a year billed annually)",
       "2 friend codes: a friend gets a report free",
-      "Everything in Pro: full written reports, web and PDF",
+      "Everything in Pro: full written reports delivered as pages on this site",
       "Cancel any time; reports already granted stay yours",
       "7-day full refund",
     ],

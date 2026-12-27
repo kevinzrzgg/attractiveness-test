@@ -1,6 +1,6 @@
 {
   "title": "Attractiveness Test: Terms of Service",
-  "description": "The terms for using Attractiveness Test: scores are for entertainment only, one-time report purchases, friend codes, and what you may test. Read them before you use the tools or buy a report.",
+  "description": "The terms for using Attractiveness Test: scores are for entertainment only, subscription and Credit Pack billing, friend codes, and what you may test. Read them before you use the tools or buy a report.",
   "h1": "Terms of Service",
   "heroText": "These terms govern your use of Attractiveness Test, a site run independently by its owner. By using the tools or buying a report you accept them. They were last updated on 10 December 2026.",
   "ctas": [],
@@ -27,7 +27,7 @@
     {
       "id": "reports-and-codes",
       "title": "Reports and friend codes",
-      "body": "Paid reports are one-time purchases, with prices shown on the [pricing page](/pricing/).",
+      "body": "Pro and Studio are subscriptions billed monthly or annually; the Credit Pack is a one-time purchase. Prices are shown on the [pricing page](/pricing/).",
       "items": [
         {
           "title": "One order, one report",
