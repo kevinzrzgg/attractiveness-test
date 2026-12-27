@@ -52,7 +52,17 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
         </Link>
       }
       links={navLinks(nav.filter((l) => l.href !== "/pricing/"), pathname)}
-      group={{ label: ui.chrome.faceTests, links: navLinks(faceTests, pathname) }}
+      group={{
+        // The group's parent label is a real link to the overview page (QA chg_ux_93bd53aaa64faddc:
+        // a dead click before). Header renders it inside <summary>, so the arrow still toggles
+        // the disclosure and the label itself navigates.
+        label: (
+          <Link href="/what-is-an-attractiveness-test/" aria-current={pathname.replace(/\/$/, "") === "/what-is-an-attractiveness-test" ? "page" : undefined}>
+            {ui.chrome.faceTests}
+          </Link>
+        ),
+        links: navLinks(faceTests, pathname),
+      }}
       actions={
         <>
           <AccountArea />
