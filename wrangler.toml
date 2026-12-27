@@ -49,8 +49,13 @@ WAFFO_STORE_ID = "STO_2FHDvwjCQDBTpw6pQnnIgY"
 # This site's verified Waffo TEST products (store STO_2FHDvwjCQDBTpw6pQnnIgY, tagged
 # shipsite_project_id=prj_6f60a179-dc5, $7.99 once / $12.99 once). Live products are
 # registered in the live store only at go-live, so [env.production.vars] gets its own ids then.
-WAFFO_PRODUCT_DEEP_REPORT = "PROD_24uj1Fio79cTyRdLSSdlkb"
-WAFFO_PRODUCT_REPORTS_3_PACK = "PROD_7166ZhABy5cNi1swSMQUi4"
+WAFFO_PRODUCT_PRO_MONTHLY = "PROD_5DeT7biYLP7pfWLg7eRBxb"
+WAFFO_PRODUCT_PRO_ANNUAL = "PROD_2s0jRfZRxMBQ9Xs4mzbquB"
+WAFFO_PRODUCT_STUDIO_MONTHLY = "PROD_0CgiTWT89iGJVl9A9Avp4H"
+WAFFO_PRODUCT_STUDIO_ANNUAL = "PROD_5lahtad3O4GxjwSqmvw9eA"
+WAFFO_PRODUCT_CREDIT_PACK = "PROD_7khw59V72ZicLTuZHigodW"
+# Pro's $2 first-month intro offer: FixedAmount $5.99 off the pro-monthly product, one period only.
+WAFFO_COUPON_PRO_FIRST_MONTH_2 = "COUPON_PLACEHOLDER"
 
 [env.production]
 name = "attractiveness-test"
