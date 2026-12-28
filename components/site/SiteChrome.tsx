@@ -4,6 +4,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { useEffect, useState } from "react";
 import { Footer, Header } from "@/components/Layout";
 import { AccountArea } from "@/components/AccountArea";
 import { SiteEvents } from "@/components/SiteEvents";
@@ -136,12 +137,42 @@ export function SkipLink() {
   );
 }
 
+const SIGN_IN_ERRORS = ["sign_in_state_mismatch", "sign_in_failed", "sign_in_cancelled"] as const;
+const SIGN_IN_NOTICE = "Sign-in didn't finish. Please try again — pick your account and continue.";
+
+// A Google sign-in that does not complete lands back on the page with ?error=…: without this
+// notice the visitor had no idea whether they were signed in. The param is stripped afterwards so
+// a reload does not repeat the notice.
+function SignInNotice() {
+  const [message, setMessage] = useState<string | null>(null);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const error = params.get("error");
+    if (error && (SIGN_IN_ERRORS as readonly string[]).includes(error)) {
+      setMessage(SIGN_IN_NOTICE);
+      params.delete("error");
+      const rest = params.toString();
+      window.history.replaceState(null, "", `${window.location.pathname}${rest ? `?${rest}` : ""}${window.location.hash}`);
+    }
+  }, []);
+  if (!message) return null;
+  return (
+    <div className="at-signin-notice" role="status">
+      <p>{message}</p>
+      <button type="button" onClick={() => setMessage(null)}>
+        Dismiss
+      </button>
+    </div>
+  );
+}
+
 export function PageShell({ config, children }: { config: SiteConfig; children: ReactNode }) {
   return (
     <>
       <AnalyticsTags />
       <SiteEvents />
       <SkipLink />
+      <SignInNotice />
       <SiteHeader config={config} />
       <main id="main">{children}</main>
       <SiteFooter config={config} />

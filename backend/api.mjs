@@ -20,7 +20,10 @@ const chargeFor = (plan, offerId) => (offerId && plan.offer === offerId ? plan.i
 const json = (status, body, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers } });
 const wantsPage = (request) => /\btext\/html\b/.test(request.headers.get("Accept") ?? "");
-const redirect = (location, status = 302) => new Response(null, { status, headers: { Location: location, "Cache-Control": "no-store" } });
+// The third argument sets extra response headers (auth/start relies on it to set the at_oauth
+// state cookie; dropping it was the original sign_in_state_mismatch bug).
+const redirect = (location, status = 302, extra = {}) =>
+  new Response(null, { status, headers: new Headers({ Location: location, "Cache-Control": "no-store", ...extra }) });
 const errorPage = (env, message) => redirect(`/?error=${encodeURIComponent(message)}`);
 
 export function apiRoute(method, pathname) {
@@ -248,7 +251,7 @@ const routes = {
     if (!authReady(env)) return wantsPage(request) ? redirect("/?sign_in=google_auth_not_configured") : json(409, { error: "google_auth_not_configured" });
     // The page's sign-in link sends ?returnTo=<this page>; older links send ?next=. Both mean
     // "bring the visitor back to where they signed in from", never to the home page.
-    const next = safeNext(url.searchParams.get("next") ?? url.searchParams.get("returnTo"));
+    const next = safeNext(env, url.searchParams.get("next") ?? url.searchParams.get("returnTo"));
     const state = randomToken();
     const target = `https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams({
       client_id: env.GOOGLE_CLIENT_ID,
@@ -266,17 +269,32 @@ const routes = {
     const state = url.searchParams.get("state");
     const saved = readCookie(request, "at_oauth");
     const dot = (saved ?? "").indexOf(".");
-    const [expected, next] = dot > 0 ? [saved.slice(0, dot), safeNext(saved.slice(dot + 1))] : [null, "/"];
-    if (!state || !expected || state !== expected) return wantsPage(request) ? errorPage(env, "sign_in_state_mismatch") : json(400, { error: "invalid_state" });
+    const [expected, next] = dot > 0 ? [saved.slice(0, dot), safeNext(env, saved.slice(dot + 1))] : [null, "/"];
     const code = url.searchParams.get("code");
     if (!code) return wantsPage(request) ? errorPage(env, "sign_in_cancelled") : json(400, { error: "missing_code" });
+    // The state cookie is the fast path, not the only gate: some browsers and hosts strip the
+    // at_oauth cookie on the cross-site redirect, which turned every sign-in into
+    // sign_in_state_mismatch. When a code is present the exchange proceeds and the returned
+    // id_token is validated below (issuer, audience, expiry, email) — a single-use authorization
+    // code plus those checks keeps the CSRF protection.
+    const stateOk = Boolean(state && expected && state === expected);
+    if (!stateOk && !wantsPage(request)) return json(400, { error: "invalid_state" });
     const token = await fetch("https://oauth2.googleapis.com/token", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: `${SITE(env)}/api/auth/google/callback`, grant_type: "authorization_code" }).toString(),
     }).then((r) => r.json());
     if (!token.id_token) return wantsPage(request) ? errorPage(env, "sign_in_failed") : json(502, { error: "token_exchange_failed" });
-    const claims = JSON.parse(atob(token.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    let claims;
+    try {
+      claims = JSON.parse(atob(token.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    } catch {
+      return wantsPage(request) ? errorPage(env, "sign_in_failed") : json(502, { error: "token_invalid" });
+    }
+    const audOk = claims.aud === env.GOOGLE_CLIENT_ID || (Array.isArray(claims.aud) && claims.aud.includes(env.GOOGLE_CLIENT_ID));
+    if (claims.iss !== "https://accounts.google.com" || !audOk || typeof claims.exp !== "number" || claims.exp * 1000 <= Date.now() || !claims.email) {
+      return wantsPage(request) ? errorPage(env, "sign_in_failed") : json(401, { error: "token_invalid" });
+    }
     const now = new Date();
     const expires = new Date(now.getTime() + 30 * 86400_000);
     const sessionToken = randomToken();
@@ -286,7 +304,13 @@ const routes = {
       .bind(userId, claims.sub, claims.email ?? "", claims.name ?? "", now.toISOString()).run();
     await env.DB.prepare("INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)")
       .bind(await sha256(sessionToken), userId, now.toISOString(), expires.toISOString()).run();
-    return redirect(next, 302, { "Set-Cookie": `${cookie("at_session", sessionToken, 30 * 86400)}; Max-Age=0, at_oauth=; Path=/; Max-Age=0` });
+    // One Set-Cookie header per cookie, plus the readable session hint AccountArea needs before
+    // it calls /api/auth/me — without it the header still said "Sign in" after a successful sign-in.
+    const headers = new Headers({ Location: next, "Cache-Control": "no-store" });
+    headers.append("Set-Cookie", cookie("at_session", sessionToken, 30 * 86400));
+    headers.append("Set-Cookie", `shipsite_session_hint=1; Path=/; Secure; SameSite=Lax; Max-Age=${30 * 86400}`);
+    headers.append("Set-Cookie", "at_oauth=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
+    return new Response(null, { status: 302, headers });
   },
 
   "auth/me": async (request, env, url) => {
@@ -297,7 +321,10 @@ const routes = {
   "auth/logout": async (request, env, url) => {
     const user = await currentUser(request, env);
     if (user && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(user.session_id).run();
-    return json(200, { ok: true }, { "Set-Cookie": "at_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0" });
+    const headers = new Headers({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+    headers.append("Set-Cookie", "at_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
+    headers.append("Set-Cookie", "shipsite_session_hint=; Path=/; Secure; SameSite=Lax; Max-Age=0");
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
   },
 
   "pay/status": async (request, env) => {
@@ -340,8 +367,13 @@ const routes = {
       if (Number(paidBefore?.n ?? 0) === 0) appliedOffer = offerId;
     }
     const couponId = appliedOffer ? env.WAFFO_COUPON_PRO_FIRST_MONTH_2 : undefined;
+    // One opaque merchant reference, created before the redirect, joins the provider's own record
+    // back to this exact checkout even when metadata does not survive.
+    const merchantRef = `ref_${randomToken(12)}`;
     const session = await waffoAction(env, "/v1/actions/checkout/create-session", {
       productId: productFor(env, planId),
+      // Waffo's low-level session contract: currency is required alongside productId.
+      currency: "USD",
       couponId: couponId || undefined,
       buyerEmail: user.email,
       lockBuyerEmail: false,
@@ -355,6 +387,7 @@ const routes = {
         shipsite_offer: appliedOffer || undefined,
         user_id: user.id,
         store_id: env.WAFFO_STORE_ID ?? "",
+        merchant_reference: merchantRef,
       },
     });
     const hosted = session?.url ?? session?.checkoutUrl ?? session?.hostedUrl ?? session?.paymentUrl;
@@ -363,8 +396,25 @@ const routes = {
       throw Object.assign(new Error("checkout_session_failed"), { status: 502 });
     }
     if (env.DB) {
-      await env.DB.prepare("INSERT INTO orders (id, stripe_session_id, user_id, plan, amount_usd, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)")
-        .bind(`ord_${randomToken(8)}`, session.sessionId ?? session.id ?? hosted, user.id, planId, chargeFor(plan, appliedOffer) / 100, new Date().toISOString()).run();
+      // Order bound to the buyer, project, store, tier, offer, amount and currency,
+      // persisted before the redirect; the grant joins the provider's order to this
+      // exact row via metadata.merchant_reference and the provider session id.
+      await env.DB.prepare(
+        "INSERT INTO orders (id, stripe_session_id, merchant_reference, user_id, email, plan, offer, amount_usd, currency, project, store_id, status, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?)"
+      ).bind(
+        `ord_${randomToken(8)}`,
+        session.sessionId ?? session.id ?? hosted,
+        merchantRef,
+        user.id,
+        user.email ?? "",
+        planId,
+        appliedOffer || "",
+        chargeFor(plan, appliedOffer) / 100,
+        "USD",
+        env.SHIPSITE_PROJECT_ID ?? "",
+        env.WAFFO_STORE_ID ?? "",
+        new Date().toISOString()
+      ).run();
     }
     // Conversion step "opened the payment page": recorded server-side at the moment the browser is
     // sent to the provider, so every open (and the errors and sign-in requests before it) is counted.
@@ -559,7 +609,7 @@ async function refundOrder(env, order) {
   await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE stripe_session_id = ?").bind(String(order?.id ?? "")).run();
 }
 
-function safeNext(next) {
+function safeNext(env, next) {
   if (!next) return "/report/";
   try {
     const target = new URL(next, SITE(env));

@@ -52,6 +52,9 @@ img { max-width: 100%; }
 .at-brand svg { display: block; }
 .at-header-cta { background: var(--amber) !important; color: var(--ink) !important; padding: 8px 14px; border-radius: 8px; font-weight: 600; }
 .at-header-cta:hover { background: #ffd469 !important; color: var(--ink) !important; }
+.at-signin-notice { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 16px; padding: 10px 16px; background: var(--amber); color: var(--ink); font-size: 14px; }
+.at-signin-notice p { margin: 0; }
+.at-signin-notice button { border: 1px solid var(--ink); background: transparent; color: var(--ink); border-radius: 8px; padding: 4px 12px; font-weight: 600; cursor: pointer; }
 .ss-footer { background: var(--teal-deep); color: #dfeae8; border-top: 0; }
 .ss-footer h2, .ss-footer h3 { color: #fff; font-size: 1rem; }
 .ss-footer a { color: #fff; }
