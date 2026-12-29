@@ -20,6 +20,9 @@
 // script-src is sent for that response, with a console note so the gap is
 // observable.
 import { handleApi } from "./backend/api.mjs";
+// Shipsite's shared sign-in bridge: when the platform binds it, it owns /api/auth/*;
+// without its bindings it answers null and the site's own auth flow runs instead.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -240,6 +243,8 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname.startsWith("/api/")) {
+      const bridged = await handleShipsiteAuth(request, env);
+      if (bridged) return bridged;
       const api = await handleApi(request, env);
       const apiHeaders = new Headers(api.headers);
       apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");

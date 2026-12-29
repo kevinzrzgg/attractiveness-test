@@ -20,7 +20,14 @@ const chargeFor = (plan, offerId) => (offerId && plan.offer === offerId ? plan.i
 const json = (status, body, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers } });
 const wantsPage = (request) => /\btext\/html\b/.test(request.headers.get("Accept") ?? "");
-const redirect = (location, status = 302) => new Response(null, { status, headers: { Location: location, "Cache-Control": "no-store" } });
+// The third argument carries extra response headers; several Set-Cookie values are appended
+// as separate headers (one header per cookie — a comma-joined value is invalid).
+const redirect = (location, status = 302, headers = {}) => {
+  const out = new Headers({ Location: location, "Cache-Control": "no-store" });
+  for (const setCookie of [].concat(headers["Set-Cookie"] ?? [])) out.append("Set-Cookie", setCookie);
+  for (const [key, value] of Object.entries(headers)) if (key !== "Set-Cookie") out.set(key, value);
+  return new Response(null, { status, headers: out });
+};
 const errorPage = (env, message) => redirect(`/?error=${encodeURIComponent(message)}`);
 
 export function apiRoute(method, pathname) {
@@ -248,7 +255,10 @@ const routes = {
     if (!authReady(env)) return wantsPage(request) ? redirect("/?sign_in=google_auth_not_configured") : json(409, { error: "google_auth_not_configured" });
     // The page's sign-in link sends ?returnTo=<this page>; older links send ?next=. Both mean
     // "bring the visitor back to where they signed in from", never to the home page.
-    const next = safeNext(url.searchParams.get("next") ?? url.searchParams.get("returnTo"));
+    const next = safeNext(url.searchParams.get("next") ?? url.searchParams.get("returnTo"), env);
+    // The state cookie must land on the same host Google later returns to (the redirect_uri's
+    // host): bounce any other origin to the canonical site origin first, keeping the destination.
+    if (url.origin !== SITE(env)) return redirect(`${SITE(env)}/api/auth/google/start?returnTo=${encodeURIComponent(next)}`, 302);
     const state = randomToken();
     const target = `https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams({
       client_id: env.GOOGLE_CLIENT_ID,
@@ -266,7 +276,7 @@ const routes = {
     const state = url.searchParams.get("state");
     const saved = readCookie(request, "at_oauth");
     const dot = (saved ?? "").indexOf(".");
-    const [expected, next] = dot > 0 ? [saved.slice(0, dot), safeNext(saved.slice(dot + 1))] : [null, "/"];
+    const [expected, next] = dot > 0 ? [saved.slice(0, dot), safeNext(saved.slice(dot + 1), env)] : [null, "/"];
     if (!state || !expected || state !== expected) return wantsPage(request) ? errorPage(env, "sign_in_state_mismatch") : json(400, { error: "invalid_state" });
     const code = url.searchParams.get("code");
     if (!code) return wantsPage(request) ? errorPage(env, "sign_in_cancelled") : json(400, { error: "missing_code" });
@@ -286,18 +296,54 @@ const routes = {
       .bind(userId, claims.sub, claims.email ?? "", claims.name ?? "", now.toISOString()).run();
     await env.DB.prepare("INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)")
       .bind(await sha256(sessionToken), userId, now.toISOString(), expires.toISOString()).run();
-    return redirect(next, 302, { "Set-Cookie": `${cookie("at_session", sessionToken, 30 * 86400)}; Max-Age=0, at_oauth=; Path=/; Max-Age=0` });
+    // Session, readable hint cookie (so the page's account area can show signed-in state)
+    // and state-cookie clear, each its own Set-Cookie header.
+    return redirect(next, 302, {
+      "Set-Cookie": [
+        cookie("at_session", sessionToken, 30 * 86400),
+        `shipsite_session_hint=1; Path=/; SameSite=Lax; Max-Age=${30 * 86400}`,
+        "at_oauth=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0",
+      ],
+    });
   },
 
   "auth/me": async (request, env, url) => {
     const user = await currentUser(request, env);
-    return json(200, { user: user ? { id: user.id, email: user.email, name: user.name } : null });
+    // Signed-out answers 401 so the page clears its stale hint cookie; a signed-in answer
+    // carries the account fields the header needs to show who is signed in (P32).
+    if (!user) return json(401, { signedIn: false, user: null, plan: "free", subscription: false });
+    let plan = "free";
+    let subscription = false;
+    let reportsRemaining = 0;
+    if (env.DB) {
+      try {
+        const credits = await env.DB.prepare("SELECT COALESCE(SUM(total - used), 0) AS remaining FROM report_credits WHERE user_id = ?").bind(user.id).first();
+        reportsRemaining = Number(credits?.remaining ?? 0);
+        if (reportsRemaining > 0) {
+          const last = await env.DB.prepare("SELECT plan FROM report_credits WHERE user_id = ? ORDER BY created_at DESC LIMIT 1").bind(user.id).first();
+          plan = last?.plan ?? "free";
+        }
+        const sub = await env.DB.prepare(
+          "SELECT id FROM orders WHERE user_id = ? AND plan IN ('pro-monthly','pro-annual','studio-monthly','studio-annual') AND status = 'paid' ORDER BY created_at DESC LIMIT 1",
+        ).bind(user.id).first();
+        subscription = Boolean(sub);
+      } catch {}
+    }
+    return json(200, { signedIn: true, user: { id: user.id, email: user.email, name: user.name, picture: null }, plan, subscription, reports_remaining: reportsRemaining });
   },
 
   "auth/logout": async (request, env, url) => {
     const user = await currentUser(request, env);
     if (user && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(user.session_id).run();
-    return json(200, { ok: true }, { "Set-Cookie": "at_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0" });
+    const clear = [
+      "at_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0",
+      "shipsite_session_hint=; Path=/; Max-Age=0",
+    ];
+    // A browser navigation to logout returns to the page; a fetch call gets JSON.
+    if (wantsPage(request)) return redirect("/?signed_out=1", 303, { "Set-Cookie": clear });
+    const out = new Headers({ "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
+    for (const c of clear) out.append("Set-Cookie", c);
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers: out });
   },
 
   "pay/status": async (request, env) => {
@@ -559,11 +605,12 @@ async function refundOrder(env, order) {
   await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE stripe_session_id = ?").bind(String(order?.id ?? "")).run();
 }
 
-function safeNext(next) {
+function safeNext(next, env) {
   if (!next) return "/report/";
   try {
-    const target = new URL(next, SITE(env));
-    if (target.origin !== SITE(env) || (target.pathname.startsWith("/api") && !target.pathname.startsWith("/api/pay/checkout"))) return "/report/";
+    const site = SITE(env);
+    const target = new URL(next, site);
+    if (target.origin !== site || (target.pathname.startsWith("/api") && !target.pathname.startsWith("/api/pay/checkout"))) return "/report/";
     return target.pathname + target.search;
   } catch {
     return "/report/";
