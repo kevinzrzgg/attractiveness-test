@@ -17,6 +17,49 @@
   ],
   "sections": [
     {
+      "id": "what-is",
+      "title": "What is an attractiveness test?",
+      "body": "An attractiveness test is a photo analysis that turns the geometry of your face into one overall score from 0 to 100 plus named subscores. This test measures a front-facing photo on three things: **symmetry** — how closely the left and right halves of your face mirror each other; **proportion** — how the lengths of your face's three zones (forehead to brows, brows to nose base, nose base to chin) compare; and **golden ratio** — how close four of your face's distances sit to the classical 1.618 reference. Each part is scored on its own, the three combine into the overall rating, and the overlay drawn on your photo marks the spots that pulled each one up or down. The scores describe the photo — angle, light and distance change them — not a verdict on you.\n\nHere is a worked example you can check yourself: click **Try the sample photo** in the tool above. It runs the sample through the same scorer a visitor photo takes, and returns exactly these numbers:",
+      "table": {
+        "caption": "The sample photo's real output, as the tool above returns it",
+        "columns": [
+          "Measure",
+          "Score",
+          "What produced it"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Overall",
+              "45 / 100 — Below average",
+              "The three subscores below, combined into one rating"
+            ]
+          },
+          {
+            "cells": [
+              "Symmetry",
+              "40",
+              "Brows 35.5% left vs 31.8% right; mouth corners 34.1% vs 32%"
+            ]
+          },
+          {
+            "cells": [
+              "Proportion",
+              "66",
+              "The lengths of the three facial zones compared"
+            ]
+          },
+          {
+            "cells": [
+              "Golden ratio",
+              "31",
+              "Face length:width 0.81 and mouth width:nose width 1.58 against 1.618; eye gap:eye width 1.32 against 1"
+            ]
+          }
+        ]
+      }
+    },
+    {
       "id": "how-it-works",
       "title": "How the test works",
       "body": "The test reads the geometry of your face from a single photo and turns it into four numbers.",

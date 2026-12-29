@@ -68,20 +68,55 @@ export function PricingTiers() {
                 ))}
               </ul>
               {tier.free ? (
-                <a className="ss-primary at-secondary" href={href} data-shipsite-cta="free">
-                  {cta}
+                <a className="ss-primary at-secondary" href={tier.free.href} data-shipsite-cta="free">
+                  {tier.free.cta}
                 </a>
-              ) : (
+              ) : tier.once ? (
                 <a
                   className="ss-plan-cta"
-                  href={href}
+                  href={`/api/pay/checkout?plan=${tier.once.planId}`}
                   data-shipsite-checkout
-                  data-product={planId}
+                  data-product={tier.once.planId}
                   data-shipsite-cta="paid"
                   data-tier={tier.id}
                 >
-                  {cta}
+                  {tier.once.cta}
                 </a>
+              ) : (
+                // Both billing cycles stay in the HTML (Waffo review): the toggle below only
+                // switches which one is visible, it never removes the other cycle's anchor.
+                <>
+                  {tier.monthly ? (
+                    <a
+                      className="ss-plan-cta"
+                      href={`/api/pay/checkout?plan=${tier.monthly.planId}${tier.monthly.intro ? `&offer=${tier.monthly.intro.offer}` : ""}`}
+                      data-shipsite-checkout
+                      data-product={tier.monthly.planId}
+                      data-shipsite-cta="paid"
+                      data-tier={tier.id}
+                      data-cycle="monthly"
+                      hidden={cycle !== "monthly"}
+                    >
+                      {tier.monthly.intro
+                        ? `Start ${tier.name} — ${tier.monthly.intro.price} first month`
+                        : `Start ${tier.name} — ${tier.monthly.price} ${tier.monthly.per}`}
+                    </a>
+                  ) : null}
+                  {tier.annual ? (
+                    <a
+                      className="ss-plan-cta"
+                      href={`/api/pay/checkout?plan=${tier.annual.planId}`}
+                      data-shipsite-checkout
+                      data-product={tier.annual.planId}
+                      data-shipsite-cta="paid"
+                      data-tier={tier.id}
+                      data-cycle="annual"
+                      hidden={cycle !== "annual"}
+                    >
+                      {`Start ${tier.name} — ${tier.annual.price} ${tier.annual.per}`}
+                    </a>
+                  ) : null}
+                </>
               )}
               <p className="at-fine">{terms}</p>
             </article>
