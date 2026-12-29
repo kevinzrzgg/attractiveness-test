@@ -12,6 +12,11 @@ const PLANS = {
   "studio-monthly": { amount: 1999, reports: 12, name: "Studio monthly" },
   "studio-annual": { amount: 14999, reports: 120, name: "Studio annual", friendCodes: 2 },
   "credit-pack": { amount: 1299, reports: 3, name: "Credit Pack", friendCodes: 2 },
+  // The contract's one-off reports (pricing.md): a single Deep Report and the 3-pack. No Waffo
+  // product is wired for these tiers while Waffo live review is pending, so checkout answers with
+  // the sales hold ("Purchases are temporarily unavailable") instead of opening a checkout session.
+  "deep-report": { amount: 799, reports: 1, name: "Deep Report" },
+  "reports-3-pack": { amount: 1299, reports: 3, name: "Reports 3-Pack", friendCodes: 2 },
 };
 
 /** What this checkout charges first: the tier's price, or the declared intro price when the offer matches. */

@@ -23,6 +23,7 @@ _(none yet)_
 - 2026-12-25 · QA keeps finding: commerce:site-payment-redirect: Preview /api/pay/status reports keysBound=false. Trace worker.mjs and imports to /api/pay/checkout and /api/pay/status. Both must use Waffo with PAYMENT_TEST_MERCHANT_ID  — why: it blocked 2 QA rounds; fix its cause, and check an earlier fix did not bring it back [seen 2×] (from run_9ed35ad7-c77-infra-qa)
 
 ## Lessons
+- 2026-12-28 · 增长页「面部吸引力分析器」的简报两次被拒：新页落在受保护路由/与现有内容重复。不要再开第二页；以后新增长页先确认路径不与受保护路由或现有内容页重叠。 — why: add_page 简报两次被拒后失败，业主指示不要重开。 (from dijiang:turn_bc75f3eeada24f2f96a5)
 - 2026-12-25 · 本站全站禁止 1px 发丝分隔线（页眉/页脚/结果井），区块间用明度台阶分开；页眉 logo 与导航需固定间隙防重叠。 — why: t2.8 render_draft measured_broken 实测报 hairline rules 与页眉重叠。 (from run_3bd347fd-6b1-design)
 - 2026-12-25 · face-score tool_specs 验收用例必须 given:{} 且文件输入内嵌 base64 字节；tool_specs 与 capability_bindings 的 id 不能重名（contact-message 曾撞名被拒）。 — why: check_design 两次因此拒收；t1.17 与 t2.5 的失败原因。 (from run_3bd347fd-6b1-design)
 - 2026-12-11 · Homepage closing CTA lands on id=start-now via BackToTool's id prop; DocPage leads must go through rich() so [label](url) becomes an anchor; narrow pricing headers stay one line with .at-table th { min-width: 7.5rem; whi — why: Post-launch findings: missing #start-now, raw markdown on /about/, Deep Report wrapping at 390px. (from run_b4e4ac46-3e4)
