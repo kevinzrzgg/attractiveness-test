@@ -54,8 +54,10 @@ WAFFO_PRODUCT_PRO_ANNUAL = "PROD_2s0jRfZRxMBQ9Xs4mzbquB"
 WAFFO_PRODUCT_STUDIO_MONTHLY = "PROD_0CgiTWT89iGJVl9A9Avp4H"
 WAFFO_PRODUCT_STUDIO_ANNUAL = "PROD_5lahtad3O4GxjwSqmvw9eA"
 WAFFO_PRODUCT_CREDIT_PACK = "PROD_7khw59V72ZicLTuZHigodW"
-# Pro's $2 first-month intro offer: FixedAmount $5.99 off the pro-monthly product, one period only.
-WAFFO_COUPON_PRO_FIRST_MONTH_2 = "COUPON_PLACEHOLDER"
+# Pro's $2 first-month intro offer: FixedAmount $5.99 off (799-200) the pro-monthly product,
+# one period only, first purchase only (the Worker applies it only to a buyer who never paid).
+# Verified test coupon CPN_1IyuLLnWB9P7auy8xlZOuG, store STO_2FHDvwjCQDBTpw6pQnnIgY.
+WAFFO_COUPON_PRO_FIRST_MONTH_2 = "CPN_1IyuLLnWB9P7auy8xlZOuG"
 
 [env.production]
 name = "attractiveness-test"

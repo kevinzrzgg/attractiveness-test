@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { Footer, Header } from "@/components/Layout";
 import { AccountArea } from "@/components/AccountArea";
 import { SiteEvents } from "@/components/SiteEvents";
+import SignInErrorBanner from "@/components/site/SignInErrorBanner";
 import type { SiteConfig } from "@/lib/site-config";
 import AnalyticsTags from "@/components/AnalyticsTags";
 
@@ -143,6 +144,7 @@ export function PageShell({ config, children }: { config: SiteConfig; children: 
       <SiteEvents />
       <SkipLink />
       <SiteHeader config={config} />
+      <SignInErrorBanner />
       <main id="main">{children}</main>
       <SiteFooter config={config} />
     </>

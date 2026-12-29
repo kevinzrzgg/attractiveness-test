@@ -122,14 +122,7 @@ export function PricingTiers() {
         })}
       </div>
       <p className="at-fine">
-        Prefer one-off reports instead of a plan?{" "}
-        <a href="/api/pay/checkout?plan=deep-report" data-shipsite-checkout data-product="deep-report">
-          Get Deep Report — $7.99 once
-        </a>{" "}
-        ·{" "}
-        <a href="/api/pay/checkout?plan=reports-3-pack" data-shipsite-checkout data-product="reports-3-pack">
-          Get 3 Reports — $12.99 once
-        </a>
+        Prefer one-off reports instead of a plan? Deep Report — coming soon.
       </p>
     </>
   );

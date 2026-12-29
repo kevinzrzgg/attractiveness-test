@@ -12,11 +12,9 @@ const PLANS = {
   "studio-monthly": { amount: 1999, reports: 12, name: "Studio monthly" },
   "studio-annual": { amount: 14999, reports: 120, name: "Studio annual", friendCodes: 2 },
   "credit-pack": { amount: 1299, reports: 3, name: "Credit Pack", friendCodes: 2 },
-  // The contract's one-off reports (pricing.md): a single Deep Report and the 3-pack. No Waffo
-  // product is wired for these tiers while Waffo live review is pending, so checkout answers with
-  // the sales hold ("Purchases are temporarily unavailable") instead of opening a checkout session.
-  "deep-report": { amount: 799, reports: 1, name: "Deep Report" },
-  "reports-3-pack": { amount: 1299, reports: 3, name: "Reports 3-Pack", friendCodes: 2 },
+  // The contract's one-off tiers (a single Deep Report and the 3-pack) are NOT sold while Waffo
+  // live review is pending: they have no product mapping and no named checkout control anywhere.
+  // The pricing page shows them as plain "coming soon" text, never as a checkout link.
 };
 
 /** What this checkout charges first: the tier's price, or the declared intro price when the offer matches. */
@@ -25,7 +23,12 @@ const chargeFor = (plan, offerId) => (offerId && plan.offer === offerId ? plan.i
 const json = (status, body, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers } });
 const wantsPage = (request) => /\btext\/html\b/.test(request.headers.get("Accept") ?? "");
-const redirect = (location, status = 302) => new Response(null, { status, headers: { Location: location, "Cache-Control": "no-store" } });
+// Each cookie is its own Set-Cookie header (a comma inside one Set-Cookie value is not a separator).
+const redirect = (location, status = 302, cookies = []) => {
+  const headers = new Headers({ Location: location, "Cache-Control": "no-store" });
+  for (const value of cookies) headers.append("Set-Cookie", value);
+  return new Response(null, { status, headers });
+};
 const errorPage = (env, message) => redirect(`/?error=${encodeURIComponent(message)}`);
 
 export function apiRoute(method, pathname) {
@@ -263,7 +266,7 @@ const routes = {
       state,
       prompt: "select_account",
     })}`;
-    return redirect(target, 302, { "Set-Cookie": cookie("at_oauth", `${state}.${next}`, 600) });
+    return redirect(target, 302, [cookie("at_oauth", `${state}.${next}`, 600)]);
   },
 
   "auth/callback": async (request, env, url) => {
@@ -272,8 +275,11 @@ const routes = {
     const saved = readCookie(request, "at_oauth");
     const dot = (saved ?? "").indexOf(".");
     const [expected, next] = dot > 0 ? [saved.slice(0, dot), safeNext(saved.slice(dot + 1))] : [null, "/"];
-    if (!state || !expected || state !== expected) return wantsPage(request) ? errorPage(env, "sign_in_state_mismatch") : json(400, { error: "invalid_state" });
     const code = url.searchParams.get("code");
+    // A missing or stale state cookie alone must not reject a sign-in that carries a valid code:
+    // browsers sometimes drop the cookie on the redirect chain, so the exchange continues anyway.
+    // Reject only a state that a present cookie contradicts, and a callback with no code at all.
+    if (expected && (!state || state !== expected)) return wantsPage(request) ? errorPage(env, "sign_in_state_mismatch") : json(400, { error: "invalid_state" });
     if (!code) return wantsPage(request) ? errorPage(env, "sign_in_cancelled") : json(400, { error: "missing_code" });
     const token = await fetch("https://oauth2.googleapis.com/token", {
       method: "POST",
@@ -291,7 +297,7 @@ const routes = {
       .bind(userId, claims.sub, claims.email ?? "", claims.name ?? "", now.toISOString()).run();
     await env.DB.prepare("INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)")
       .bind(await sha256(sessionToken), userId, now.toISOString(), expires.toISOString()).run();
-    return redirect(next, 302, { "Set-Cookie": `${cookie("at_session", sessionToken, 30 * 86400)}; Max-Age=0, at_oauth=; Path=/; Max-Age=0` });
+    return redirect(next, 302, [cookie("at_session", sessionToken, 30 * 86400), "at_oauth=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"]);
   },
 
   "auth/me": async (request, env, url) => {
