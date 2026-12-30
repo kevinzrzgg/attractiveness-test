@@ -138,6 +138,9 @@ export default function Page({ content, config }: { content: PageContent; config
       {primary ? (
         <Closing id="score-your-face" title={primary.label} action={<a className="ss-primary" href={primary.href}>{primary.label}</a>} />
       ) : null}
+      <p className="at-fine">
+        Related: <a href="/attractiveness-score-explained/">how the 0–100 score is built, subscore by subscore</a>
+      </p>
     </PageShell>
   );
 }

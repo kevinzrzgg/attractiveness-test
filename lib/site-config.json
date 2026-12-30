@@ -408,6 +408,17 @@
       "copyContractRef": "copy:a7e014793320bc4b3355f505b3aff1c79a5de0270fc4d627607b73b1dc27f77c",
       "verdict": "not_applicable",
       "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/attractiveness-score-explained/",
+      "contentKey": "attractiveness-score-explained",
+      "role": "guide",
+      "title": "Attractiveness Score Explained: How the 0–100 Score Works",
+      "description": "How the 0–100 attractiveness score is built from symmetry, proportion and golden-ratio subscores, with a worked example you can rerun on your own photo.",
+      "index": true,
+      "navLabel": "Score Explained",
+      "lastModified": "2026-12-30",
+      "canonical": "/attractiveness-score-explained/"
     }
   ],
   "nav": [
@@ -1396,6 +1407,10 @@
         {
           "label": "Attractiveness Scale",
           "href": "/attractiveness-scale/"
+        },
+        {
+          "label": "Score Explained",
+          "href": "/attractiveness-score-explained/"
         },
         {
           "label": "What Is an Attractiveness Test",

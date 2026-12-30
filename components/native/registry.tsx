@@ -6,6 +6,7 @@ import type { PageContent } from "../../lib/content";
 
 import AboutPage from "./AboutPage";
 import AttractivenessScalePage from "./AttractivenessScalePage";
+import AttractivenessScoreExplainedPage from "./AttractivenessScoreExplainedPage";
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
@@ -33,6 +34,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/about/": AboutPage,
   "/attractiveness-scale/": AttractivenessScalePage,
+  "/attractiveness-score-explained/": AttractivenessScoreExplainedPage,
   "/": HomePage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,

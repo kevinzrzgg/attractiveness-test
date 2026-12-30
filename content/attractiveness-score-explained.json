@@ -1,0 +1,108 @@
+{
+  "title": "Attractiveness Score Explained: How the 0–100 Score Works",
+  "description": "How the 0–100 attractiveness score is built from symmetry, proportion and golden-ratio subscores, with a worked example you can rerun on your own photo.",
+  "h1": "Attractiveness Score Explained: How the 0–100 Score Is Built",
+  "heroText": "An attractiveness score here is a 0–100 rating of your facial geometry, calculated from one front-facing photo. Three subscores — facial symmetry, facial proportions and golden ratio — combine into the total, and a marked-up overlay shows which distances produced each number. It is a measurement of the photo, not a verdict on beauty: it is not a medical or psychological assessment, and it does not measure skin, hair, expression or style. When you are ready to try it, [run the test](/) — the plain-language explanation of each part sits below.",
+  "ctas": [
+    {
+      "label": "Get my score now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the 0–100 scale",
+      "href": "/attractiveness-scale/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-score-is",
+      "title": "What the score is — and is not",
+      "body": "The score answers one narrow question: how closely the geometry of the face in this photo matches the measurements the test checks. \"Geometry\" means distances and positions — where your eyes, nose, mouth and chin sit relative to each other, and how evenly the two sides of your face line up. Everything else people read from a face is outside the measurement. The result is for entertainment: a number to be curious about, not a beauty verdict and not a basis for any decision about your appearance. If you want the wider context first, start with [what an attractiveness test is](/what-is-an-attractiveness-test/)."
+    },
+    {
+      "id": "how-the-score-is-built",
+      "title": "How the 0–100 score is built",
+      "body": "The tool works from landmark points: a fixed set of dots it places on your face, such as the corners of the eyes, the tip and base of the nose, the corners of the mouth and the chin. Every subscore is calculated from distances between those points, and the three subscores combine into the one 0–100 total you see first — the same combination the live tool applies, with no hidden inputs.",
+      "items": [
+        {
+          "title": "Facial symmetry",
+          "body": "A centre line is fitted through the middle of your face. Each landmark on the left is paired with the one on the right, and the test measures how far each pair sits from its mirrored position. Small distances on most pairs push this subscore up; one side sitting noticeably higher, wider or further out pulls it down."
+        },
+        {
+          "title": "Facial proportions",
+          "body": "This subscore checks how the vertical distances of your face relate to each other. The classic reference is the facial thirds: hairline to brow, brow to the base of the nose, and base of nose to chin. The test runs four proportion checks of this kind, each comparing one landmark distance against another, and scores how evenly they sit."
+        },
+        {
+          "title": "Golden ratio",
+          "body": "Certain ratios between features are compared with the golden ratio, the proportion long used as a reference in art and design. The closer a measured ratio sits to that reference, the more this subscore rewards it. This part is the most stylistic of the three: it measures closeness to a classical ideal, not a fact about beauty."
+        },
+        {
+          "title": "The total",
+          "body": "The overall score is the combination of the three subscores into one 0–100 number. You always see the subscores next to it, so the total never hides where it came from."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example, read from one run",
+      "body": "The clearest way to understand the score is to run the tool on a fixed sample photo and read the result top to bottom. You can rerun the same steps on your own photo afterwards. Here is exactly what to look at, in order.",
+      "items": [
+        {
+          "title": "Hand one photo to the tool",
+          "body": "Give the tool a front-facing photo — a sample photo works the same way as your own. Within seconds it returns the result on the same screen: the total, the subscores and the marked-up photo. Nothing is uploaded; the whole run happens on your device."
+        },
+        {
+          "title": "Read the total first",
+          "body": "The big number at the top is the 0–100 overall score, the combination of the three subscores. On its own it tells you the measurement, but not the reason — that is what the next two steps are for."
+        },
+        {
+          "title": "Read each subscore against the total",
+          "body": "Beside the total sit the symmetry, proportion and golden-ratio subscores. Compare them: the subscore sitting furthest below the others is the one that pulled the total down most, and the one furthest above is carrying it. This comparison is the real answer to \"what does my score mean\" — it turns one number into three specific observations."
+        },
+        {
+          "title": "Read the overlay",
+          "body": "On the marked-up photo, each highlight corresponds to a distance behind a subscore: the landmark pairs that differ most are marked for symmetry, and the lines between landmarks show the distances the proportion and golden-ratio checks measured. The reason lines under the score name the biggest gaps in plain words, so you can match every number to a visible spot on the photo."
+        }
+      ]
+    },
+    {
+      "id": "why-two-photos-differ",
+      "title": "Why two photos of the same face score differently",
+      "body": "It is normal for the same person to get different scores on different photos, and the reason is not that the face changed — it is that the measurement did. The test reads landmark positions from pixels, and four photo conditions move those positions:\n\n- **Lighting.** Shadows across one side of the face make edges harder to place, and the tool may sit landmarks slightly off where they truly are.\n- **Camera distance.** A photo taken very close up distorts proportions — the nose reads larger and face edges curve — which shifts the proportion and golden-ratio measurements.\n- **Angle.** A head turned or tilted even slightly breaks the left–right comparison that symmetry depends on.\n- **How front-facing the face is.** The further the face is from looking straight into the lens, the less the mirrored pairing matches reality. Heavy makeup that changes visible edges can move landmarks too.\n\nAll of these affect the measurement, not the face. A straight-on photo in even light, taken at arm's length or further, gives the most dependable run — and running the same face through two good photos should land close together."
+    },
+    {
+      "id": "high-score-is-not-attention",
+      "title": "Why a high score is not real-world attention",
+      "body": "The score measures the geometry of one photo. Real-world attention comes from far more: how you move and speak, how you style yourself, warmth, confidence, context. None of that is in the measurement, so no claim follows from the number in either direction — a high score predicts no dating success or social attention, and a low one rules out none. Treat the result as entertainment: a curious measurement of one photo, not information about your worth or how people respond to you."
+    },
+    {
+      "id": "what-one-photo-cannot-tell",
+      "title": "What a single photo cannot tell",
+      "body": "One photo is one angle at one moment. It cannot capture motion, expression, or how your face looks from the side or in conversation — and people read a great deal from exactly those things. Because the test judges geometry, it stays silent about everything else: it has nothing to say about your skin, hair, eyes' expressiveness, smile or presence. That silence is by design. The score is precise about one narrow slice and deliberately quiet about the rest, which is why it should be read as one measurement among many, never as a summary of a face."
+    },
+    {
+      "id": "read-your-own-score",
+      "title": "How to read your own score",
+      "body": "Ready to run it on yourself? Pick a photo facing the camera straight on, in even light, with hair off the face, taken at arm's length or further. Hand it to the [attractiveness test](/) on the home page — the analysis runs on your device and the photo is never uploaded. Then read the result the way the worked example above shows: total first, each subscore next to it, and the overlay to see which distances produced each number. If a subscore surprises you, the marks on the photo will show the specific landmark pairs behind it.\n\nTo go one step further, compare your total against the full [0–100 attractiveness scale](/attractiveness-scale/) to see how the range is described, or read a deeper breakdown of the overall number on [face attractiveness score](/face-attractiveness-score/). Running a second, equally good photo is the best check on any single result: two solid runs landing close together is a dependable measurement, and a wide gap means one photo was working against you."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What does my attractiveness score mean?",
+      "answer": "It is a rating of how closely the geometry in that one photo matches the measurements the test checks — nothing more. Read it with its subscores and overlay, and treat it as entertainment rather than a verdict on how you look."
+    },
+    {
+      "question": "How is the attractiveness score calculated?",
+      "answer": "The tool places landmark points on your photo and measures the distances between them, producing symmetry, proportion and golden-ratio subscores that combine into the 0–100 total. The overlay on your result shows which distances produced which number."
+    },
+    {
+      "question": "Is a higher score always better?",
+      "answer": "Within the test, higher means the measured geometry sits closer to the references it checks — including a classical golden-ratio ideal, which is a stylistic reference, not a fact about beauty. The number carries no claim about how attractive people find you."
+    },
+    {
+      "question": "Why does my score change between photos?",
+      "answer": "Because the test measures the photo, not only the face: lighting, camera distance, angle and how front-facing you are all move the landmarks it reads. Two photos taken under equally good conditions should score close together."
+    }
+  ]
+}

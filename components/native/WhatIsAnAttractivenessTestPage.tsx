@@ -144,6 +144,7 @@ export default function Page({ content, config }: { content: PageContent; config
       <p className="at-fine">
         Related: <a href="/attractiveness-scale/">what the 0–100 score bands mean</a> ·{" "}
         <a href="/face-attractiveness-score/">what the result report includes</a> ·{" "}
+        <a href="/attractiveness-score-explained/">how the 0–100 score is built, subscore by subscore</a> ·{" "}
         <a href="/facial-symmetry-test/">run the symmetry check on your own photo</a>
       </p>
     </PageShell>
