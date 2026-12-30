@@ -22,7 +22,19 @@ const chargeFor = (plan, offerId) => (offerId && plan.offer === offerId ? plan.i
 const json = (status, body, headers = {}) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers } });
 const wantsPage = (request) => /\btext\/html\b/.test(request.headers.get("Accept") ?? "");
-const redirect = (location, status = 302) => new Response(null, { status, headers: { Location: location, "Cache-Control": "no-store" } });
+// `headers` may carry Set-Cookie values (a string or an array); each cookie becomes its own
+// header, because one comma-joined Set-Cookie header is not reliably parsed as two cookies —
+// dropping them here is what left the at_oauth state cookie unset on every sign-in start.
+const redirect = (location, status = 302, headers = {}) => {
+  const h = new Headers({ Location: location, "Cache-Control": "no-store" });
+  for (const [name, value] of Object.entries(headers)) {
+    for (const one of Array.isArray(value) ? value : [value]) {
+      if (name.toLowerCase() === "set-cookie") h.append("Set-Cookie", one);
+      else h.set(name, one);
+    }
+  }
+  return new Response(null, { status, headers: h });
+};
 const errorPage = (env, message) => redirect(`/?error=${encodeURIComponent(message)}`);
 
 export function apiRoute(method, pathname) {
@@ -303,8 +315,12 @@ const routes = {
     if (!authReady(env)) return wantsPage(request) ? redirect("/?sign_in=google_auth_not_configured") : json(409, { error: "google_auth_not_configured" });
     // The page's sign-in link sends ?returnTo=<this page>; older links send ?next=. Both mean
     // "bring the visitor back to where they signed in from", never to the home page.
-    const next = safeNext(url.searchParams.get("next") ?? url.searchParams.get("returnTo"));
-    const state = randomToken();
+    const next = safeNext(env, url.searchParams.get("next") ?? url.searchParams.get("returnTo"));
+    // Self-verifying state (chg_ux_a697a504c83fdd26): the callback checks the HMAC of the nonce
+    // against GOOGLE_CLIENT_SECRET, so a missing or unreadable at_oauth cookie no longer fails
+    // the sign-in. The nonce embeds its issue time; states older than 10 minutes are rejected.
+    const nonce = `${Date.now()}.${randomToken(8)}`;
+    const state = `${nonce}.${await hmacSha256(env.GOOGLE_CLIENT_SECRET, nonce)}`;
     const target = `https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams({
       client_id: env.GOOGLE_CLIENT_ID,
       redirect_uri: `${SITE(env)}/api/auth/google/callback`,
@@ -318,11 +334,28 @@ const routes = {
 
   "auth/callback": async (request, env, url) => {
     if (await overLimit(env, `auth:${clientIp(request)}`, 10, 60)) return json(429, { error: "rate_limited" });
-    const state = url.searchParams.get("state");
+    const state = url.searchParams.get("state") ?? "";
     const saved = readCookie(request, "at_oauth");
-    const dot = (saved ?? "").indexOf(".");
-    const [expected, next] = dot > 0 ? [saved.slice(0, dot), safeNext(saved.slice(dot + 1))] : [null, "/"];
-    if (!state || !expected || state !== expected) return wantsPage(request) ? errorPage(env, "sign_in_state_mismatch") : json(400, { error: "invalid_state" });
+    // Cookie format: `${state}.${next}` — the last dot separates where to return to, so the
+    // state inside it (itself dotted) survives.
+    const lastDot = saved ? saved.lastIndexOf(".") : -1;
+    const cookieState = lastDot > 0 ? saved.slice(0, lastDot) : null;
+    const nextFromCookie = lastDot > 0 ? safeNext(env, saved.slice(lastDot + 1)) : null;
+    // Primary check: the state carries its own signature (start embeds `${Date.now()}.${randomToken(8)}.${hmac}`),
+    // so the flow survives a lost cookie. Secondary: the old cookie comparison, kept for a start
+    // response whose signed state this callback does not recognise.
+    const sigDot = state.lastIndexOf(".");
+    const nonce = sigDot > 0 ? state.slice(0, sigDot) : null;
+    const signature = sigDot > 0 ? state.slice(sigDot + 1) : null;
+    const issuedAt = nonce ? Number(nonce.split(".")[0]) : NaN;
+    const verified = Boolean(
+      nonce && signature && nonce.includes(".") && Number.isFinite(issuedAt) &&
+      Date.now() - issuedAt <= 600_000 &&
+      (await hmacSha256(env.GOOGLE_CLIENT_SECRET, nonce)) === signature,
+    );
+    const matchedCookie = Boolean(state && cookieState && state === cookieState);
+    if (!verified && !matchedCookie) return wantsPage(request) ? errorPage(env, "sign_in_expired") : json(400, { error: "sign_in_expired" });
+    const next = nextFromCookie ?? "/";
     const code = url.searchParams.get("code");
     if (!code) return wantsPage(request) ? errorPage(env, "sign_in_cancelled") : json(400, { error: "missing_code" });
     const token = await fetch("https://oauth2.googleapis.com/token", {
@@ -341,7 +374,9 @@ const routes = {
       .bind(userId, claims.sub, claims.email ?? "", claims.name ?? "", now.toISOString()).run();
     await env.DB.prepare("INSERT INTO sessions (token_hash, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)")
       .bind(await sha256(sessionToken), userId, now.toISOString(), expires.toISOString()).run();
-    return redirect(next, 302, { "Set-Cookie": `${cookie("at_session", sessionToken, 30 * 86400)}; Max-Age=0, at_oauth=; Path=/; Max-Age=0` });
+    // Each cookie in its own Set-Cookie header; the session cookie keeps its real Max-Age (the
+    // stray `Max-Age=0` that used to ride on it expired every session the moment it was set).
+    return redirect(next, 302, { "Set-Cookie": [cookie("at_session", sessionToken, 30 * 86400), "at_oauth=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"] });
   },
 
   "auth/me": async (request, env, url) => {
@@ -739,7 +774,7 @@ async function refundOrder(env, order) {
   await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE stripe_session_id = ?").bind(String(order?.id ?? "")).run();
 }
 
-function safeNext(next) {
+function safeNext(env, next) {
   if (!next) return "/report/";
   try {
     const target = new URL(next, SITE(env));

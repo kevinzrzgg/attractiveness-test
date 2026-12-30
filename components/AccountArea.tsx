@@ -143,6 +143,9 @@ export type AccountAreaProps = {
   className?: string;
 };
 
+/** The ?error= values the sign-in callback sets when Google sign-in does not complete (chg_ux_a697a504c83fdd26). */
+const SIGN_IN_ERRORS = new Set(["sign_in_expired", "sign_in_state_mismatch", "sign_in_failed"]);
+
 const look: Record<string, CSSProperties> = {
   area: { position: "relative", display: "inline-flex", alignItems: "center", marginInlineStart: "auto" },
   list: { display: "grid", gap: "8px", width: "100%" },
@@ -154,6 +157,12 @@ const look: Record<string, CSSProperties> = {
   menu: { position: "absolute", insetInlineEnd: 0, top: "calc(100% + 8px)", zIndex: 50, display: "grid", gap: "2px", minWidth: "220px", padding: "8px", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 12px)", boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)" },
   meta: { margin: 0, padding: "6px 10px", fontSize: "0.875rem", color: "var(--text-muted, inherit)", overflowWrap: "anywhere" },
   item: { display: "block", width: "100%", padding: "10px", border: "none", borderRadius: "var(--radius-control, 8px)", background: "transparent", color: "var(--text, inherit)", font: "inherit", textAlign: "start", textDecoration: "none", cursor: "pointer" },
+  banner: { position: "absolute", insetInlineEnd: 0, top: "calc(100% + 8px)", zIndex: 50, display: "grid", gap: "8px", minWidth: "260px", maxWidth: "320px", padding: "10px 12px", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 12px)", boxShadow: "0 12px 32px rgba(0, 0, 0, 0.16)" },
+  bannerList: { display: "grid", gap: "8px", width: "100%", padding: "10px 12px", background: "var(--surface, Canvas)", color: "var(--text, CanvasText)", border: "1px solid var(--line, rgba(127, 127, 127, 0.35))", borderRadius: "var(--radius, 12px)" },
+  bannerRow: { display: "flex", alignItems: "center", gap: "8px" },
+  bannerText: { margin: 0, fontSize: "0.875rem", lineHeight: 1.4 },
+  bannerRetry: { display: "inline-flex", alignItems: "center", justifyContent: "center", minHeight: "32px", padding: "4px 12px", border: "1px solid var(--accent, currentColor)", borderRadius: "var(--radius-control, 10px)", background: "var(--accent, transparent)", color: "var(--on-accent, inherit)", font: "inherit", fontWeight: 600, textDecoration: "none", cursor: "pointer" },
+  bannerClose: { marginLeft: "auto", display: "inline-flex", alignItems: "center", padding: "4px", border: "none", background: "transparent", color: "var(--text-muted, inherit)", font: "inherit", fontSize: "1rem", lineHeight: 1, cursor: "pointer" },
 };
 
 /** The name a signed-in visitor is shown by: their name, else their email before the @. */
@@ -182,9 +191,25 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const words = { ...ENGLISH, ...labels };
   const [open, setOpen] = useState(false);
   const [here, setHere] = useState("/");
+  const [signInError, setSignInError] = useState(false);
+  const [retryTo, setRetryTo] = useState("/");
   const menuId = useId();
   const root = useRef<HTMLDivElement | null>(null);
   useEffect(() => { setHere(`${window.location.pathname}${window.location.search}`); }, []);
+  // A failed sign-in comes back as ?error=… (the callback redirects to the page with the error).
+  // "Try again" re-runs the flow with returnTo = the ?next/?returnTo the callback passed on, else
+  // this page without the error param, so the visitor lands where sign-in was meant to take them.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (!SIGN_IN_ERRORS.has(params.get("error") ?? "")) return;
+    setSignInError(true);
+    const explicit = params.get("returnTo") ?? params.get("next");
+    if (explicit) { setRetryTo(explicit); return; }
+    const rest = new URLSearchParams(window.location.search);
+    rest.delete("error");
+    const query = rest.toString();
+    setRetryTo(`${window.location.pathname}${query ? `?${query}` : ""}`);
+  }, []);
   useEffect(() => {
     if (!open) return;
     const away = (event: MouseEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
@@ -204,6 +229,15 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
         {ready
           ? <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(here)}`} data-shipsite-google-login="true" style={look.signIn}>{words.signIn}</a>
           : <button type="button" disabled data-shipsite-google-login="true" style={{ ...look.signIn, ...look.disabled }}>{words.comingSoon}</button>}
+        {signInError && (
+          <div role="status" data-shipsite-signin-error="true" style={layout === "list" ? look.bannerList : look.banner}>
+            <p style={look.bannerText}>Sign-in didn't complete. Please try again.</p>
+            <div style={look.bannerRow}>
+              <a href={`/api/auth/google/start?returnTo=${encodeURIComponent(retryTo)}`} data-shipsite-google-login="true" style={look.bannerRetry}>Try again</a>
+              <button type="button" aria-label="Dismiss sign-in message" onClick={() => setSignInError(false)} style={look.bannerClose}>✕</button>
+            </div>
+          </div>
+        )}
       </div>
     );
   }
