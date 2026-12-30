@@ -20,13 +20,13 @@ export default function Page({ content, config }: { content: PageContent; config
       <Section id="plans" title={content.h1} level={1} lead={content.heroText}>
         <p className="at-fine">Page last updated <time dateTime="2026-12-30">30 December 2026</time></p>
         {plans ? paragraphs(plans.body) : null}
+        <PricingTiers />
         <p className="at-fine" data-shipsite-offer-terms>{ui.pricing.paidNote}</p>
         <p className="at-fine" data-shipsite-refund-cancel>
           Pro and Studio renew until you cancel — cancel any time. A full refund is given within 7 days when the report never arrives, will not open, or you were charged twice.{" "}
           <a href="/refund/">Read the refund policy</a>.
         </p>
         <WeekResults />
-        <PricingTiers />
       </Section>
       {table ? (
         <Section id="comparison" title={comparison.title} band>

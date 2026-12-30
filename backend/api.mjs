@@ -376,7 +376,9 @@ const routes = {
       .bind(await sha256(sessionToken), userId, now.toISOString(), expires.toISOString()).run();
     // Each cookie in its own Set-Cookie header; the session cookie keeps its real Max-Age (the
     // stray `Max-Age=0` that used to ride on it expired every session the moment it was set).
-    return redirect(next, 302, { "Set-Cookie": [cookie("at_session", sessionToken, 30 * 86400), "at_oauth=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"] });
+    // The readable shipsite_session_hint cookie is what lets AccountArea fetch /api/auth/me on the
+    // page the visitor returns to, so the avatar and name replace "Sign in" at once (P32, P35).
+    return redirect(next, 302, { "Set-Cookie": [cookie("at_session", sessionToken, 30 * 86400), `shipsite_session_hint=1; Path=/; Secure; SameSite=Lax; Max-Age=${30 * 86400}`, "at_oauth=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"] });
   },
 
   "auth/me": async (request, env, url) => {
