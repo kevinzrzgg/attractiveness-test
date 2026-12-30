@@ -317,6 +317,11 @@ a:hover { color: var(--moss-hover); }
 
 .at-plans { display: grid; }
 
+/* The billing switch sits at the top-right edge of the cards row (orq_r1acpe5m1f);
+   on narrow screens it falls back to the left so it never overflows. */
+.at-pricing-head { display: flex; justify-content: flex-end; margin: 0 0 10px; }
+@media (max-width: 640px) { .at-pricing-head { justify-content: flex-start; } }
+
 .at-recovery-consent {
   display: flex; align-items: flex-start; gap: 10px;
   max-width: 60ch; margin: 14px 0 0;
