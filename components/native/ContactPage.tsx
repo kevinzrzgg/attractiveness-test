@@ -4,23 +4,43 @@ import { useState, type FormEvent } from "react";
 import type { PageContent } from "@/lib/content";
 import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
-import { Section } from "@/components/Layout";
 import { PageShell } from "@/components/site/SiteChrome";
-import { PageSections, Faq } from "@/components/site/PageBits";
+import { CopySection, paragraphs, rich, type CopySection as CopySectionT } from "@/components/site/PageBits";
 
 
 export default function Page({ content, config }: { content: PageContent; config: SiteConfig }) {
   const ui = uiStringsFor("en");
+  const happens = content.sections[0]!;
+  const write = content.sections[1]!;
+  const instead = content.sections[2]!;
   return (
     <PageShell config={config}>
-      <ContactForm ui={ui} title={content.h1} lead={content.heroText} />
-      <PageSections sections={content.sections} />
-      <Faq items={content.faq} />
+      <section id="contact" aria-labelledby="contact-title" className="at-contact-hero">
+        <h1 id="contact-title">{content.h1}</h1>
+        <p className="at-lead">{rich(content.heroText)}</p>
+        <div className="at-contact-grid">
+          <ContactForm ui={ui} />
+          <aside className="at-contact-aside" aria-label="How to reach the site and what happens next">
+            <AsideCard section={write} />
+            <AsideCard section={happens} />
+          </aside>
+        </div>
+      </section>
+      <CopySection section={instead} />
     </PageShell>
   );
 }
 
-function ContactForm({ ui, title, lead }: { ui: UiStrings; title: string; lead: string }) {
+function AsideCard({ section }: { section: CopySectionT }) {
+  return (
+    <div className="at-aside-card">
+      <h2>{section.title}</h2>
+      {paragraphs(section.body)}
+    </div>
+  );
+}
+
+function ContactForm({ ui }: { ui: UiStrings }) {
   const c = ui.contact;
   const [status, setStatus] = useState<"" | "busy" | "ok" | "fail" | "invalid">("");
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -43,24 +63,21 @@ function ContactForm({ ui, title, lead }: { ui: UiStrings; title: string; lead: 
     }
   }
   return (
-    <Section id="contact" title={title} level={1} lead={lead}>
-      <form className="at-form" data-shipsite-contact onSubmit={submit} noValidate>
-        <label>
-          {c.emailLabel}
-          <input type="email" name="email" autoComplete="email" required />
-        </label>
-        <label>
-          {c.messageLabel}
-          <textarea name="message" required />
-        </label>
-        <p className="at-status" data-shipsite-status role="status" aria-live="polite">
-          {status === "busy" ? c.sending : status === "ok" ? c.sent : status === "fail" ? c.failed : status === "invalid" ? c.invalid : ""}
-        </p>
-        <button className="ss-primary" type="submit" aria-busy={status === "busy"} style={{ width: "fit-content" }}>
-          {status === "busy" ? c.sending : c.send}
-        </button>
-      </form>
-      <p className="at-fine">Page last updated <time dateTime="2026-12-12">12 December 2026</time></p>
-    </Section>
+    <form className="at-form" data-shipsite-contact onSubmit={submit} noValidate>
+      <label>
+        {c.emailLabel}
+        <input type="email" name="email" autoComplete="email" required />
+      </label>
+      <label>
+        {c.messageLabel}
+        <textarea name="message" required />
+      </label>
+      <p className="at-status" data-shipsite-status role="status" aria-live="polite">
+        {status === "busy" ? c.sending : status === "ok" ? c.sent : status === "fail" ? c.failed : status === "invalid" ? c.invalid : ""}
+      </p>
+      <button className="ss-primary" type="submit" aria-busy={status === "busy"}>
+        {status === "busy" ? c.sending : c.send}
+      </button>
+    </form>
   );
 }

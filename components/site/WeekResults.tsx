@@ -17,7 +17,7 @@ export function WeekResults() {
       live = false;
     };
   }, []);
-  if (count === null) return null;
+  if (!count) return null;
   const noun = count === 1 ? "result" : "results";
   return (
     <p className="at-fine" data-shipsite-week-results data-count={count}>

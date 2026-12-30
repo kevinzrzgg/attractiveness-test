@@ -47,8 +47,8 @@ export type UiStrings = {
   skipToContent: string;
   footerNote?: string;
   contact: { emailLabel: string; messageLabel: string; send: string; sending: string; sent: string; failed: string; invalid: string };
-  pricing: { comingSoon: string; salesPaused: string; paidNote: string; resultTitle: string; resultBullets: string[]; resultButton: string; resultTerms: string; resultWorkaround: string };
-  report: { codeLabel: string; redeem: string; loading: string; notFound: string; alreadyUsed: string; signIn: string; signOut: string; remaining: (n: number) => string; noReports: string; redeemed: string; enterCode: string; notYet: string; tryFree: string };
+  pricing: { comingSoon: string; salesPaused: string; paidNote: string; resultTitle: string; resultBullets: string[]; resultButton: string; resultTerms: string; resultWorkaround: string; creditPackBullets: string[] };
+  report: { codeLabel: string; redeem: string; loading: string; notFound: string; alreadyUsed: string; failed: string; signIn: string; signOut: string; remaining: (n: number) => string; noReports: string; redeemed: string; enterCode: string; notYet: string; tryFree: string; writeMyReport: string; writing: string; reportFailed: string; tryAgain: string; creditReady: string; runTest: string; yourReports: string; openReport: string; writtenOn: (date: string) => string; viewError: string; loadingReport: string; needCredits: string; creditPackButton: string; creditPackTerms: string };
   chrome: { support: string; yourReport: string; pricing: string; privacy: string; terms: string; cookies: string; refunds: string; faceTests: string; copyright: string };
 };
 
@@ -82,7 +82,7 @@ const en: Omit<UiStrings, "language" | "t"> = {
   drawnOnPhoto: "Drawn on your photo", legendCentre: "The coral line is your face's centre.", legendPairs: "Moss-green pairs match well; coral pairs differ the most.", against: "against", leftRight: (name, l, r) => `${name}: left ${l}%, right ${r}%`,
   symmetryNote: "How closely the left and right halves of your face mirror each other.",
   proportionNote: "How the lengths of your face's three zones compare.",
-  goldenNote: "How close four of your face's distances sit to 1.618.",
+  goldenNote: "How close four of your face's distances sit to their classical targets: 1.618, or 1 for the space between your eyes.",
   tiltWarning: "Your head is tilted in this photo, which lowers the symmetry score. A straight-on shot reads fairer.",
   yawWarning: "Your face is turned away from the camera, which lowers the score. A front-facing shot reads fairer.",
   goodPosing: "Your face is square to the camera, so this reading is a fair one.",
@@ -98,7 +98,7 @@ const en: Omit<UiStrings, "language" | "t"> = {
   menuLabel: "Menu",
   skipToContent: "Skip to content",
   contact: { emailLabel: "Your email", messageLabel: "Your message", send: "Send message", sending: "Sending", sent: "Your message was stored. You will get a reply at the email you gave.", failed: "Your message could not be stored. Please try again.", invalid: "Add a message and a valid email." },
-  report: { codeLabel: "Friend code", redeem: "Open the report", loading: "Opening", notFound: "No report matches this code. Check it and try again.", alreadyUsed: "This code has already been used.", signIn: "Sign in with Google to open your reports", signOut: "Sign out", remaining: (n) => `${n} ${n === 1 ? "report" : "reports"} left on this account`, noReports: "This account has no reports yet.", redeemed: "Code redeemed.", enterCode: "Enter a friend code first.", notYet: "No reports yet. A Deep Report appears here once your account holds one from the Credit Pack ($12.99 once) or a Pro or Studio plan — see the pricing page. The free test needs no account.", tryFree: "Take the free test" },
+  report: { codeLabel: "Friend code", redeem: "Open the report", loading: "Opening", notFound: "No report matches this code. Check it and try again.", alreadyUsed: "This code has already been used.", failed: "This could not be opened just now. Check your connection and try again.", signIn: "Sign in with Google to open your reports", signOut: "Sign out", remaining: (n) => `${n} ${n === 1 ? "report" : "reports"} left on this account`, noReports: "This account has no reports yet.", redeemed: "Code redeemed.", enterCode: "Enter a friend code first.", notYet: "No reports yet. A Deep Report appears here once your account holds one from the Credit Pack ($12.99 once) or a Pro or Studio plan — see the pricing page. The free test needs no account.", tryFree: "Take the free test", writeMyReport: "Write my full report", writing: "Writing your report…", reportFailed: "Your report could not be written. Check your connection and try again.", tryAgain: "Try again", creditReady: "Your report credit is ready. Run the test, then press Write my full report.", runTest: "Run the test now", yourReports: "Your reports", openReport: "Open", writtenOn: (date) => `Written ${date}`, viewError: "Your report could not be loaded. Check your connection and try again.", loadingReport: "Opening your report…", needCredits: "All the reports on your plan are used. The Credit Pack ($12.99 once) adds 3 that never expire.", creditPackButton: "Add 3 reports — $12.99", creditPackTerms: "One-time purchase, never expires." },
   pricing: {
     comingSoon: "Coming soon",
     salesPaused: "Paid plans are not on sale yet. The free test is fully available and needs no account.",
@@ -112,6 +112,7 @@ const en: Omit<UiStrings, "language" | "t"> = {
     resultButton: "Get Pro — $2 first month",
     resultTerms: "Then $7.99/month. 7-day full refund. Cancel any time.",
     resultWorkaround: "Your score above is the complete free result — no account, nothing held back.",
+    creditPackBullets: ["3 Deep Reports that never expire, each measurement explained in full", "Delivered instantly as a page on this site", "One-time purchase — no subscription"],
   },
   chrome: { support: "Support", yourReport: "Your report", pricing: "Pricing", privacy: "Privacy", terms: "Terms", cookies: "Cookies", refunds: "Refunds", faceTests: "Face tests", copyright: "Attractiveness Test" },
 };

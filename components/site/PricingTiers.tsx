@@ -39,8 +39,11 @@ export function PricingTiers() {
           const href = tier.free
             ? tier.free.href
             : `/api/pay/checkout?plan=${planId}${intro ? `&offer=${intro.offer}` : ""}`;
-          const price = tier.free ? "$0" : tier.once ? tier.once.price : intro ? intro.price : billing?.price ?? "";
-          const per = tier.free ? "" : tier.once ? " once" : billing?.per ?? "";
+          const annual = !tier.free && !tier.once && cycle === "annual";
+          const price = tier.free ? "$0" : tier.once ? tier.once.price : intro ? intro.price : annual ? billing?.monthlyEquivalent ?? billing?.price ?? "" : billing?.price ?? "";
+          const per = tier.free ? "" : tier.once ? " once" : annual ? "/month" : billing?.per ?? "";
+          const billedNote = annual ? billing?.billedNote ?? "" : "";
+          const saving = annual ? billing?.savedMoney ?? "" : "";
           const cta = tier.free
             ? tier.free.cta
             : tier.once
@@ -55,7 +58,9 @@ export function PricingTiers() {
               <p className="at-price">
                 {price}
                 {per ? <span className="at-per">{per}</span> : null}
+                {intro ? <s className="at-price-was">{tier.monthly?.price}</s> : null}
               </p>
+              {billedNote ? <p className="at-fine">{billedNote}</p> : null}
               {intro ? (
                 <p className="at-fine" data-shipsite-intro-note>
                   {intro.note}
@@ -68,6 +73,12 @@ export function PricingTiers() {
                 ))}
               </ul>
               {tier.free ? (
+                <ul className="at-upsell" aria-label="Not included on Free">
+                  <li>Deep Reports every month</li>
+                  <li>The full written report as a page</li>
+                </ul>
+              ) : null}
+              {tier.free ? (
                 <a className="ss-primary at-secondary" href={href} data-shipsite-cta="free">
                   {cta}
                 </a>
@@ -78,11 +89,14 @@ export function PricingTiers() {
                   data-shipsite-checkout
                   data-product={planId}
                   data-shipsite-cta="paid"
+                  data-shipsite-moment="page"
+                  data-shipsite-offer={intro ? intro.offer : undefined}
                   data-tier={tier.id}
                 >
                   {cta}
                 </a>
               )}
+              {saving ? <p className="at-save">Save {saving} compared to monthly.</p> : null}
               <p className="at-fine">{terms}</p>
             </article>
           );

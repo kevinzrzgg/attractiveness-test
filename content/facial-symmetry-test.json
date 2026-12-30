@@ -35,14 +35,14 @@
         },
         {
           "title": "It marks and explains the result",
-          "body": "The pairs with the largest differences are highlighted on your photo, so you can see where the score comes from. A short sentence names the main reason in plain words, for example that one eyebrow sits higher than the other."
+          "body": "The pairs with the largest differences are highlighted on your photo, and the two biggest gaps are printed under the score as plain lines that name the pair and give the measured position of its left and right sides. The first line is the main reason for the score: if one brow sits higher than the other, it shows there."
         }
       ]
     },
     {
       "id": "reading-the-overlay",
       "title": "Reading your result",
-      "body": "The overlay and the reason sentence tell you three different things.",
+      "body": "The overlay and the lines under the score tell you three different things.",
       "items": [
         {
           "title": "The score",
@@ -54,7 +54,7 @@
         },
         {
           "title": "The reason",
-          "body": "One sentence in plain language that sums up the largest difference, so you do not have to interpret the marks yourself."
+          "body": "The first line under the score names the pair that differs most and gives the measured position of each side, so you do not have to interpret the marks yourself."
         }
       ]
     },

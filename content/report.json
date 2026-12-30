@@ -11,27 +11,27 @@
       "body": "A report belongs to one order and opens here, on any device with a browser. Nothing has to be installed.",
       "steps": [
         {
-          "title": "Find your order confirmation",
-          "body": "After checkout you receive a confirmation that points back to this page. Keep it, because it is the way back to your report."
+          "title": "Checkout brings you back here",
+          "body": "Pay for a plan or the Credit Pack and the site returns you to this page with your account signed in, so the way back to your reports is one click."
         },
         {
-          "title": "Open the report",
-          "body": "Follow the link in the confirmation. Your report loads on this page with the scores built from your photo."
+          "title": "Run a test, then write your report",
+          "body": "A report is written from one set of measurements. Run the attractiveness test once, press **Write my full report** on your result, and the written analysis opens on this page."
         },
         {
-          "title": "Save what you want to keep",
-          "body": "Read it at your own pace and come back whenever you like. If the report does not open, [write to the site](/contact/) with your order number."
+          "title": "Come back any time",
+          "body": "Every report you have written stays on your account and opens again from this page on any device. If a report does not open, [write to the site](/contact/) with your order number."
         }
       ]
     },
     {
       "id": "friend-code",
       "title": "Redeem a friend code",
-      "body": "Someone who has a spare report can share a code with you. Enter it on this page and the report it carries unlocks.",
+      "body": "Someone on a plan with friend codes can share a spare report with you. Enter the code on this page and the report credit it carries is added to your account.",
       "items": [
         {
           "title": "One code, one report",
-          "body": "Each code unlocks one report. A code that has already been used will not open a second one."
+          "body": "Each code adds one report credit, and a code that has already been used will not open a second one. The credit waits on your account until you write a report with it."
         },
         {
           "title": "If a code fails",
@@ -46,15 +46,15 @@
       "items": [
         {
           "title": "Your overall score",
-          "body": "The 0-100 attractiveness score with the reasoning behind it in plain words."
+          "body": "The 0-100 attractiveness score with the reasoning behind it in plain words: which measurements pulled it up and which held it down."
         },
         {
-          "title": "Symmetry",
-          "body": "How closely your left and right sides mirror each other, with the points that differ most marked on the photo."
+          "title": "Every measurement explained",
+          "body": "The report goes through every proportion the tool measures — facial thirds, eye spacing, nose and mouth width — and says for each how yours compares with its classical reference."
         },
         {
-          "title": "Proportions and the golden ratio",
-          "body": "How your facial thirds, eyes, nose and mouth relate in size, each measured against its classical reference."
+          "title": "Symmetry point by point",
+          "body": "How closely your left and right sides mirror each other, with the pairs that differ most named first."
         },
         {
           "title": "How to read your result",
@@ -65,7 +65,7 @@
     {
       "id": "get-a-report",
       "title": "Get your report",
-      "body": "The report is a one-time purchase with no subscription. [See the report options](/pricing/)."
+      "body": "The written analysis comes with a Pro or Studio plan, or as a one-time Credit Pack of three reports that never expire. [See the plans and prices](/pricing/)."
     }
   ],
   "schema": {

@@ -82,7 +82,7 @@ export function PointList({ items }: { items?: CopyItem[] | string[] }) {
   return pts.length ? <Points items={pts} /> : null;
 }
 
-export function BackToTool({ title, line, actionLabel, toolId = "tool", href, id = "back-to-tool" }: { title: string; line: string; actionLabel: string; toolId?: string; href?: string; id?: string }) {
+export function BackToTool({ title, line, actionLabel, toolId = "tool", href, id = "back-to-tool" }: { title: string; line?: ReactNode; actionLabel: string; toolId?: string; href?: string; id?: string }) {
   return <Closing id={id} title={title} line={line} action={<a className="ss-primary" href={href ?? "#" + toolId}>{actionLabel}</a>} />;
 }
 

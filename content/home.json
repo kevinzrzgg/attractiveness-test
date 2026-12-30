@@ -41,11 +41,11 @@
         },
         {
           "title": "Measure the proportions",
-          "body": "The distances between the points are compared with each other: face length against width, eye spacing against nose width, the space from nose to mouth. One set checks classic proportions, the other checks them against the golden ratio, a ratio of about 1.618 that artists and facial researchers have long used as a reference."
+          "body": "The distances between the points are compared with each other. Three horizontal bands are checked for equal length: from the top of the forehead to the brow line, from the brow line to the base of the nose, and from the base of the nose to the chin. Four ratios are then measured: face length against width, mouth width against nose width, the space between your eyes against eye width, and lips to chin against nose to lips. One subscore checks the classic proportions; the other reads the ratios against the golden ratio, a ratio of about 1.618 that artists and facial researchers have long used as a reference."
         },
         {
           "title": "Get your score and overlay",
-          "body": "The three subscores combine into your overall rating, and the same measurements are drawn on your photo so you can see exactly which distances led to each number. You can save the result as a card, share it, or test another photo straight away."
+          "body": "The three subscores combine into your overall rating, and the same measurements are drawn on your photo so you can see exactly which distances led to each number. Download the marked photo as a JPG, or test another photo straight away."
         }
       ]
     },
@@ -95,7 +95,7 @@
         },
         {
           "title": "Nothing is saved",
-          "body": "No copy of the photo or the result is kept on a server. Close the page and it is gone; if you want the result, save the card before you leave."
+          "body": "No copy of the photo or the result is kept on a server. Close the page and it is gone; if you want to keep the result, download the marked photo before you leave."
         },
         {
           "title": "No account needed",
@@ -103,7 +103,7 @@
         },
         {
           "title": "Sharing is your choice",
-          "body": "Nothing is posted anywhere unless you tap share yourself. The full details are in the [privacy policy](/privacy/)."
+          "body": "Nothing is posted anywhere. The result moves only if you download the marked photo and share it yourself. The full details are in the [privacy policy](/privacy/)."
         }
       ]
     },
@@ -212,11 +212,11 @@
         },
         {
           "title": "Golden ratio face test",
-          "body": "The [golden ratio face test](/golden-ratio-face-test/) labels each ratio on the photo, from the facial thirds to eye width against nose width and nose to mouth."
+          "body": "The [golden ratio face test](/golden-ratio-face-test/) labels each ratio on the photo, from the facial thirds to face length against width, mouth width against nose width and the eye gap against eye width."
         },
         {
           "title": "Deep Report",
-          "body": "A paid, one-time purchase that explains every measurement in full. There is no subscription, and the free test stays complete without it. [See report pricing](/pricing/)."
+          "body": "A paid report that explains every measurement in full. It comes with the Pro and Studio plans, or as a Credit Pack of three reports for a single payment; the free test stays complete without it. [See report pricing](/pricing/)."
         }
       ]
     },

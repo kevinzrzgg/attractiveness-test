@@ -12,6 +12,12 @@ export type Billing = {
   terms: string;
   /** First-period intro price, exactly what checkout charges the first time. */
   intro?: { price: string; note: string; offer: string };
+  /** Annual cards lead with the monthly equivalent (price / 12); checkout still charges price. */
+  monthlyEquivalent?: string;
+  /** What the annual plan saves against twelve monthly payments. */
+  savedMoney?: string;
+  /** The billed-yearly note beside the equivalent figure. */
+  billedNote?: string;
 };
 
 export type Tier = {
@@ -29,7 +35,7 @@ export type Tier = {
 export const FREE_BENEFITS = [
   "Full test: overall 0–100 score with its component breakdown",
   "Annotated landmark overlay and per-component explanations",
-  "Saveable, shareable result card",
+  "Downloadable marked photo of your result",
   "Retest with new photos as often as you like",
   "No sign-up; your photo never leaves your device",
 ];
@@ -61,13 +67,16 @@ export const TIERS: Tier[] = [
       price: "$7.99",
       per: "/month",
       terms: "Billed monthly. $2 for your first month, then $7.99. Cancel any time.",
-      intro: { price: "$2", note: "$2 first month, then $7.99", offer: "pro-first-month-2" },
+      intro: { price: "$2", note: "$2 for your first month, then $7.99/month", offer: "pro-first-month-2" },
     },
     annual: {
       planId: "pro-annual",
       price: "$59.99",
       per: "/year",
-      terms: "Billed once a year — two months free against monthly. Cancel any time.",
+      terms: "Billed once a year. Cancel any time.",
+      monthlyEquivalent: "$5.00",
+      savedMoney: "$35.89",
+      billedNote: "Billed $59.99 yearly",
     },
   },
   {
@@ -91,7 +100,10 @@ export const TIERS: Tier[] = [
       planId: "studio-annual",
       price: "$149.99",
       per: "/year",
-      terms: "Billed once a year — two months free against monthly. Cancel any time.",
+      terms: "Billed once a year. Cancel any time.",
+      monthlyEquivalent: "$12.50",
+      savedMoney: "$89.89",
+      billedNote: "Billed $149.99 yearly",
     },
   },
   {
@@ -100,7 +112,7 @@ export const TIERS: Tier[] = [
     gain: "A few reports without a subscription, bought once.",
     benefits: [
       "3 Deep Reports that never expire",
-      "Costs less than buying three Deep Reports one at a time",
+      "A single payment, no subscription to manage",
       "2 friend codes so friends get a report free",
       "7-day full refund",
     ],

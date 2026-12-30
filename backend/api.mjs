@@ -1,6 +1,8 @@
 // Attractiveness Test: the site's own API. Sign-in (Google), payments (Waffo,
 // one-time report packs), friend codes and the contact form. Nothing here ever
 // sees a photo or a score: those stay on the visitor's device.
+import { composeReport, readVector } from "./report.mjs";
+
 const SITE = (env) => (env.NEXT_PUBLIC_SITE_URL ?? "http://localhost").replace(/\/$/, "");
 
 // The pricing contract (pricing.md, owner's chat 2026-12-25): Free stays free; Pro $7.99/mo or
@@ -37,6 +39,9 @@ export function apiRoute(method, pathname) {
   if (pathname === "/api/_site/contact" && method === "POST") return "contact";
   if (pathname === "/api/_site/events" && (method === "POST" || method === "GET")) return "events";
   if (pathname === "/api/pay/status" && method === "GET") return "pay/status";
+  if (pathname === "/api/report/get" && method === "GET") return "report/get";
+  if (pathname === "/api/report/list" && method === "GET") return "report/list";
+  if (pathname === "/api/report/create" && method === "POST") return "report/create";
   let m = /^\/api\/report\/([A-Za-z0-9-]{1,24})$/.exec(pathname);
   if (m && method === "GET") return "report/code";
   if (pathname === "/api/report/redeem" && method === "POST") return "report/redeem";
@@ -444,6 +449,54 @@ const routes = {
     await env.DB.prepare("INSERT INTO report_credits (id, user_id, plan, total, used, created_at) VALUES (?, ?, 'friend-code', 1, 0, ?)").bind(`rc_${randomToken(8)}`, user.id, new Date().toISOString()).run();
     const credits = await env.DB.prepare("SELECT COALESCE(SUM(total - used), 0) AS remaining FROM report_credits WHERE user_id = ?").bind(user.id).first();
     return json(200, { ok: true, reports_added: 1, reports_remaining: Number(credits?.remaining ?? 1) });
+  },
+
+  // A stored report: the server composes the written analysis from the measurement vector the
+  // signed-in visitor's own test produced. One credit is consumed per report, atomically, and the
+  // vector is validated before anything is stored or composed.
+  "report/create": async (request, env) => {
+    const user = await currentUser(request, env);
+    if (!user) return json(401, { error: "sign_in_required" });
+    if (!env.DB) return json(503, { error: "database_not_configured" });
+    if (await overLimit(env, `report:${clientIp(request)}`, 20, 60)) return json(429, { error: "rate_limited" });
+    const body = await request.json().catch(() => null);
+    const vector = readVector(body?.vector);
+    if (!vector) return json(400, { error: "invalid_vector" });
+    const credit = await env.DB.prepare(
+      "SELECT id, used, total FROM report_credits WHERE user_id = ? AND used < total ORDER BY created_at LIMIT 1",
+    ).bind(user.id).first();
+    if (!credit) return json(402, { error: "no_credits" });
+    const bump = await env.DB.prepare("UPDATE report_credits SET used = used + 1 WHERE id = ? AND used < total").bind(credit.id).run();
+    if (!bump.meta.changes) return json(409, { error: "credit_taken" });
+    const id = `rpt_${randomToken(10)}`;
+    const created = new Date().toISOString();
+    await env.DB.prepare("INSERT INTO reports (id, user_id, vector, score, created_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(id, user.id, JSON.stringify(vector), vector.score, created)
+      .run();
+    const credits = await env.DB.prepare("SELECT COALESCE(SUM(total - used), 0) AS remaining FROM report_credits WHERE user_id = ?").bind(user.id).first();
+    return json(200, { ok: true, id, created_at: created, reports_remaining: Number(credits?.remaining ?? 0) });
+  },
+
+  "report/get": async (request, env, url) => {
+    const user = await currentUser(request, env);
+    if (!user) return json(401, { error: "sign_in_required" });
+    if (!env.DB) return json(503, { error: "database_not_configured" });
+    const id = String(url.searchParams.get("id") ?? "");
+    if (!/^rpt_[0-9a-f]{20}$/.test(id)) return json(400, { error: "invalid_id" });
+    const row = await env.DB.prepare("SELECT vector, score, created_at FROM reports WHERE id = ? AND user_id = ?").bind(id, user.id).first();
+    if (!row) return json(404, { error: "not_found" });
+    let vector = null;
+    try { vector = readVector(JSON.parse(String(row.vector))); } catch { vector = null; }
+    if (!vector) return json(500, { error: "unreadable_report" });
+    return json(200, { id, score: Number(row.score), created_at: row.created_at, report: composeReport(vector) });
+  },
+
+  "report/list": async (request, env) => {
+    const user = await currentUser(request, env);
+    if (!user) return json(401, { error: "sign_in_required" });
+    if (!env.DB) return json(503, { error: "database_not_configured" });
+    const rows = await env.DB.prepare("SELECT id, score, created_at FROM reports WHERE user_id = ? ORDER BY created_at DESC LIMIT 24").bind(user.id).all();
+    return json(200, { reports: (rows.results ?? []).map((row) => ({ id: row.id, score: Number(row.score), created_at: row.created_at })) });
   },
 
   // The measurement kit's report ({name, path, props, sid}), kept in shipsite_events. A payment event is only

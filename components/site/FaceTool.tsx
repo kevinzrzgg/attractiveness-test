@@ -7,6 +7,7 @@ import { track } from "@/lib/shipsite-events";
 import { worstPairs, RATIO_DECIMALS, type FaceMeasure, type Landmarks } from "@/lib/face/measure";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import { OfferCard } from "@/components/Paywall";
+import { useAccount } from "@/components/AccountArea";
 
 export type FaceMode = "attractiveness" | "symmetry" | "golden";
 
@@ -117,6 +118,13 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
   // True while the result on screen came from the sample photo: sample runs
   // and their exports are marked so they stay out of customer totals.
   const [isSample, setIsSample] = useState(false);
+  // The paid deliverable: a signed-in visitor with report credits writes the
+  // full report of the result on screen; the Worker composes and stores it.
+  const account = useAccount();
+  const [balance, setBalance] = useState<number | null>(null);
+  const [reportPhase, setReportPhase] = useState<"idle" | "writing" | "done" | "error">("idle");
+  const [reportId, setReportId] = useState("");
+  const [reportDate, setReportDate] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const idlePreload = useRef(false);
   // The current blob URL, revoked when the visitor picks another photo or clears it.
@@ -169,6 +177,21 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
     return () => { window.removeEventListener("pointerdown", kick); window.removeEventListener("keydown", kick); };
   }, []);
 
+  // Report credits live on the account; the Worker answers reports_remaining only to a verified session.
+  useEffect(() => {
+    if (account.status !== "signed-in") {
+      setBalance(null);
+      return;
+    }
+    fetch("/api/pay/plan", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((body: unknown) => {
+        const remaining = (body as { reports_remaining?: unknown } | null)?.reports_remaining;
+        if (typeof remaining === "number") setBalance(Number(remaining));
+      })
+      .catch(() => undefined);
+  }, [account.status]);
+
   function releaseObjectUrl() {
     if (objectUrl.current) URL.revokeObjectURL(objectUrl.current);
     objectUrl.current = null;
@@ -212,6 +235,49 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
     setM(null);
     setPoints(null);
     setError(null);
+    setReportPhase("idle");
+    setReportId("");
+  }
+
+  /** Write the full report of the result on screen: one credit, composed and stored on the account. */
+  async function writeReport() {
+    if (!m || reportPhase === "writing") return;
+    setReportPhase("writing");
+    const vector = {
+      score: m.score,
+      symmetry: m.symmetry,
+      proportion: m.proportion,
+      golden: m.golden,
+      roll: m.roll,
+      yaw: m.yaw,
+      ratios: m.ratios.map((ratio) => ({ label: ratio.label, value: ratio.value, target: ratio.target, deviation: ratio.deviation })),
+      pairs: m.pairs.map((pair) => ({ name: pair.name, l: pair.l, r: pair.r, gap: pair.gap })),
+      mode,
+    };
+    try {
+      const res = await fetch("/api/report/create", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", accept: "application/json" },
+        body: JSON.stringify({ vector }),
+      });
+      if (res.status === 402) {
+        setBalance(0);
+        setReportPhase("idle");
+        return;
+      }
+      const body = (await res.json().catch(() => null)) as { id?: unknown; created_at?: unknown; reports_remaining?: unknown } | null;
+      if (res.ok && body && typeof body.id === "string") {
+        setReportId(body.id);
+        setReportDate(typeof body.created_at === "string" ? body.created_at : new Date().toISOString());
+        if (typeof body.reports_remaining === "number") setBalance(Number(body.reports_remaining));
+        setReportPhase("done");
+      } else {
+        setReportPhase("error");
+      }
+    } catch {
+      setReportPhase("error");
+    }
   }
 
   /** The start button: runs a photo that is ready, or asks for one. */
@@ -343,7 +409,7 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
                 {m.yaw > 0.5 ? <li>{ui.yawWarning}</li> : null}
                 {m.roll <= 4 && m.yaw <= 0.5 ? <li>{ui.goodPosing}</li> : null}
                 {mode !== "symmetry" && points
-                  ? m.ratios.slice(0, 3).map((r) => (
+                  ? m.ratios.slice(0, 4).map((r) => (
                       <li key={r.id}>
                         {ui.names[r.label] ?? r.label}: <b>{r.value.toFixed(RATIO_DECIMALS)}</b> {ui.against} {r.target}
                       </li>
@@ -364,19 +430,58 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
                   {ui.downloadPhoto}
                 </a>
               </p>
-              <OfferCard
-                moment="result"
-                offer={{
-                  id: "pro-first-month-2",
-                  tierId: "pro-monthly",
-                  button: ui.pricing.resultButton,
-                  terms: ui.pricing.resultTerms,
-                  href: "/api/pay/checkout?plan=pro-monthly&offer=pro-first-month-2",
-                }}
-                title={ui.pricing.resultTitle}
-                bullets={ui.pricing.resultBullets}
-                workaround={ui.pricing.resultWorkaround}
-              />
+              {account.status === "signed-out" ? (
+                <OfferCard
+                  moment="result"
+                  offer={{
+                    id: "pro-first-month-2",
+                    tierId: "pro-monthly",
+                    button: ui.pricing.resultButton,
+                    terms: ui.pricing.resultTerms,
+                    href: "/api/pay/checkout?plan=pro-monthly&offer=pro-first-month-2",
+                  }}
+                  title={ui.pricing.resultTitle}
+                  bullets={ui.pricing.resultBullets}
+                  workaround={ui.pricing.resultWorkaround}
+                />
+              ) : null}
+              {account.status === "signed-in" && !isSample ? (
+                <div className="at-report-write">
+                  {reportPhase === "done" && reportId ? (
+                    <div className="at-report-done">
+                      <a className="ss-primary" href={`/report/?r=${reportId}`}>{ui.report.openReport}</a>
+                      <p className="at-fine">{ui.report.writtenOn(reportDate)}</p>
+                      {balance !== null ? <p className="at-fine">{ui.report.remaining(balance)}</p> : null}
+                    </div>
+                  ) : reportPhase === "error" ? (
+                    <div className="at-report-error">
+                      <p className="at-status" role="status">{ui.report.reportFailed}</p>
+                      <button type="button" className="at-btn-quiet" onClick={() => void writeReport()}>{ui.report.tryAgain}</button>
+                    </div>
+                  ) : balance === 0 ? (
+                    <OfferCard
+                      moment="result"
+                      offer={{
+                        id: "credit-pack",
+                        tierId: "credit-pack",
+                        button: ui.report.creditPackButton,
+                        terms: ui.report.creditPackTerms,
+                        href: "/api/pay/checkout?plan=credit-pack",
+                      }}
+                      title={ui.report.needCredits}
+                      bullets={ui.pricing.creditPackBullets}
+                      workaround={ui.pricing.resultWorkaround}
+                    />
+                  ) : (
+                    <div>
+                      <button type="button" className="ss-primary" aria-busy={reportPhase === "writing"} disabled={reportPhase === "writing"} onClick={() => void writeReport()}>
+                        {reportPhase === "writing" ? ui.report.writing : ui.report.writeMyReport}
+                      </button>
+                      {balance !== null && balance > 0 ? <p className="at-fine">{ui.report.remaining(balance)}</p> : null}
+                    </div>
+                  )}
+                </div>
+              ) : null}
             </div>
           ) : null}
         </div>

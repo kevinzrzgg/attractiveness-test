@@ -1,8 +1,8 @@
 {
   "title": "Attractiveness Test: Golden Ratio Face Test, Free on Your Device",
-  "description": "Measure your face against the golden ratio from one front-facing photo. Get a 0-100 score with facial thirds, eye, nose and mouth ratios labelled on the picture. Free, on your device, no upload.",
+  "description": "Measure your face against the golden ratio from one front-facing photo. Get a 0-100 score with your facial thirds and four face ratios labelled on the picture. Free, on your device, no upload.",
   "h1": "Golden Ratio Face Test, Free on Your Device",
-  "heroText": "Take one front-facing photo and get a 0-100 golden ratio score, with your facial thirds, eye-to-nose and nose-to-mouth ratios labelled right on the picture. This golden ratio face test is free, runs on your device, and the photo is never uploaded.",
+  "heroText": "Take one front-facing photo and get a 0-100 golden ratio score, with your facial thirds and four face ratios labelled right on the picture. This golden ratio face test is free, runs on your device, and the photo is never uploaded.",
   "ctas": [
     {
       "label": "Measure my face now",
@@ -27,34 +27,46 @@
         },
         {
           "title": "Your face is mapped",
-          "body": "The tool finds the face landmarks on your photo: the corners of your eyes, the bridge and base of your nose, the corners of your mouth, your hairline and the edge of your jaw. Every distance is measured between these points, on your own phone or computer."
+          "body": "The tool finds the face landmarks on your photo: the corners of your eyes, the line of your brows, the top of your forehead, the base of your nose, the corners of your mouth and the edge of your jaw. Every distance is measured between these points, on your own phone or computer."
         },
         {
-          "title": "Each ratio is measured",
-          "body": "Those distances become ratios: the three vertical thirds of your face, the width of your eye against the width of your nose, and the width of your nose against the width of your mouth. Each one is compared with its classical reference value."
+          "title": "The thirds are measured",
+          "body": "The three vertical bands of your face — forehead top to brow line, brow line to the base of the nose, and nose base to chin — are compared with each other. The classical face has three roughly equal bands, and evenness here is a fifth of the score."
+        },
+        {
+          "title": "Four distances meet their targets",
+          "body": "Face length against width, mouth width against nose width, the space between your eyes against one eye's width, and lip to chin against nose to lip. Three of the four are read against 1.618; the space between your eyes has its own target of 1, because classically it equals one eye's width."
         },
         {
           "title": "You get a score and the labels",
-          "body": "Each ratio scores from 0 to 100 by how close it sits to its reference, and together they give one overall score. On the photo, every ratio sits beside the lines it was measured from, so you can see which feature helped and which pulled the result down."
+          "body": "Each measured distance is drawn on your photo with its value printed beside it, so you can see which proportions sit close to their targets and which pull the score down. The golden-ratio score is how close you came overall."
         }
       ]
     },
     {
       "id": "ratios",
       "title": "The ratios it measures",
-      "body": "The golden ratio is about 1.618, a number that classical artists and face analysts have long used as a reference for balanced proportions. This facial analysis compares three of your proportions with it.",
+      "body": "The golden ratio is about 1.618: a line cut so that the whole is to the long part as the long part is to the short part. The test compares five things on your photo — the three vertical thirds, and four distances read against classical targets.",
       "items": [
         {
           "title": "Facial thirds",
-          "body": "Hairline to brow, brow to the base of the nose, and base of the nose to chin. The classical face has three roughly equal bands."
+          "body": "Forehead top to brow line, brow line to the base of the nose, and base of the nose to chin. The reference face has three roughly equal bands; unevenness lowers the score a little."
         },
         {
-          "title": "Eye width to nose width",
-          "body": "One eye, from inner to outer corner, against the width of the nose where the nostrils flare. Classically they match."
+          "title": "Face length against width",
+          "body": "From the top of the forehead to the chin, against the width of the face at its widest. The target is 1.618."
         },
         {
-          "title": "Nose to mouth",
-          "body": "The width of the nose against the width of the mouth. The reference makes the mouth about 1.618 times as wide."
+          "title": "Mouth width against nose width",
+          "body": "The corners of the mouth against the corners of the nose. The reference makes the mouth about 1.618 times as wide as the nose."
+        },
+        {
+          "title": "The space between the eyes against one eye's width",
+          "body": "From inner corner to inner corner, against the width of one eye. Classically they match, so this ratio's target is 1 rather than 1.618."
+        },
+        {
+          "title": "Lip to chin against nose to lip",
+          "body": "The distance from the base of your nose to your lip, against the distance from your lip to your chin. The target is 1.618."
         }
       ]
     },
@@ -66,6 +78,10 @@
         {
           "title": "Most results sit in the middle",
           "body": "A face that matches one ratio closely usually departs from another, so most faces land in the middle of the 0-100 range and very high or very low results are uncommon."
+        },
+        {
+          "title": "The labels on the photo",
+          "body": "Each printed line names the distance and gives the value this photo measured against its target — the same lines are drawn on your photo, so you can see which feature helped and which pulled the result down."
         },
         {
           "title": "It describes proportions",
@@ -85,7 +101,7 @@
     {
       "id": "start-now",
       "title": "Test your face now",
-      "body": "One photo is all it takes. [Measure your golden ratio](/golden-ratio-face-test/) and read the result in seconds."
+      "body": "One photo is all it takes. Add it to the tool above and read your ratios in seconds."
     }
   ],
   "faq": [
