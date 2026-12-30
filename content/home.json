@@ -37,52 +37,45 @@
         },
         {
           "title": "Compare left with right",
-          "body": "Each point on the left side is compared with its mirror image on the right. Every face is a little uneven, and on average the eyes, nose and mouth sit slightly to the left of the line between the ears, as described in this [overview of facial symmetry](https://en.wikipedia.org/wiki/Facial_symmetry). The fewer and smaller the differences, the higher your symmetry subscore."
+          "body": "Each point on the left side is compared with its mirror image on the right, and on average the eyes, nose and mouth sit slightly to the left of the line between the ears, as described in this [overview of facial symmetry](https://en.wikipedia.org/wiki/Facial_symmetry). The fewer and smaller the differences, the higher your symmetry subscore."
         },
         {
           "title": "Measure the proportions",
-          "body": "The distances between the points are compared with each other. Three horizontal bands are checked for equal length: from the top of the forehead to the brow line, from the brow line to the base of the nose, and from the base of the nose to the chin. Four ratios are then measured: face length against width, mouth width against nose width, the space between your eyes against eye width, and lips to chin against nose to lips. One subscore checks the classic proportions; the other reads the ratios against the golden ratio, a ratio of about 1.618 that artists and facial researchers have long used as a reference."
+          "body": "The distances between the points are compared with each other: three horizontal bands are checked for equal length and four ratios are measured, each against the reference in the table below."
         },
         {
           "title": "Get your score and overlay",
           "body": "The three subscores combine into your overall rating, and the same measurements are drawn on your photo so you can see exactly which distances led to each number. Download the marked photo as a JPG, or test another photo straight away."
         }
-      ]
+      ],
+      "table": {
+        "caption": "The four numbers the test returns",
+        "columns": ["Result", "What it measures"],
+        "rows": [
+          { "cells": ["Overall rating", "The three subscores combined into one 0–100 number for this photo."] },
+          { "cells": ["Symmetry subscore", "Left against right: every point compared with its mirror image across the middle of the face."] },
+          { "cells": ["Proportion subscore", "The three horizontal bands — forehead to brow line, brow line to the base of the nose, base of the nose to chin — checked for equal length."] },
+          { "cells": ["Golden-ratio subscore", "Four ratios (face length to width, mouth width to nose width, eye gap to eye width, lips-to-chin to nose-to-lips) read against the golden ratio of about 1.618, a reference artists and facial researchers have long used."] }
+        ]
+      }
     },
     {
       "id": "photo-tips",
       "title": "Take a photo the test can read",
       "body": "A score is only as good as the photo behind it. The points are placed more reliably, and the score changes less between attempts, when the picture follows these rules.",
-      "items": [
-        {
-          "title": "Look straight at the lens",
-          "body": "A tilted head or a turned face makes one side of the face look smaller than it is, which lowers the symmetry subscore unfairly. Keep your chin level and your eyes on the camera."
-        },
-        {
-          "title": "Hold the camera at eye level",
-          "body": "Shooting from above or below stretches the forehead or the chin. Hold the phone at arm's length, at the height of your eyes, and keep it upright."
-        },
-        {
-          "title": "Use soft, even light",
-          "body": "Strong light from one side casts a shadow across half your face and hides the jaw outline on that side. Daylight facing a window works well."
-        },
-        {
-          "title": "Skip filters and beauty modes",
-          "body": "Smoothed skin, slimmed faces and adjusted eyes change the geometry the test measures. Turn off portrait filters and use the unedited picture."
-        },
-        {
-          "title": "Keep the face clear",
-          "body": "Remove sunglasses, masks, hats and hair that cover the forehead or cheeks. Make-up that changes the apparent shape of the brows or lips has a small effect too."
-        },
-        {
-          "title": "Relax your expression",
-          "body": "A big smile moves the mouth and cheeks, and raised brows move the eyes. A neutral, closed-mouth expression gives the most repeatable result."
-        },
-        {
-          "title": "One face per picture",
-          "body": "Group photos and photos with faces in the background confuse the face finder. Crop the picture so that your face fills most of the frame."
-        }
-      ]
+      "table": {
+        "caption": "Photo rules and why they matter",
+        "columns": ["Photo rule", "Why it matters"],
+        "rows": [
+          { "cells": ["Look straight at the lens", "A tilted head or a turned face makes one side of the face look smaller than it is, which lowers the symmetry subscore unfairly. Keep your chin level and your eyes on the camera."] },
+          { "cells": ["Hold the camera at eye level", "Shooting from above or below stretches the forehead or the chin. Hold the phone at arm's length, at the height of your eyes, and keep it upright."] },
+          { "cells": ["Use soft, even light", "Strong light from one side casts a shadow across half your face and hides the jaw outline on that side. Daylight facing a window works well."] },
+          { "cells": ["Skip filters and beauty modes", "Smoothed skin, slimmed faces and adjusted eyes change the geometry the test measures. Turn off portrait filters and use the unedited picture."] },
+          { "cells": ["Keep the face clear", "Remove sunglasses, masks, hats and hair that cover the forehead or cheeks. Make-up that changes the apparent shape of the brows or lips has a small effect too."] },
+          { "cells": ["Relax your expression", "A big smile moves the mouth and cheeks, and raised brows move the eyes. A neutral, closed-mouth expression gives the most repeatable result."] },
+          { "cells": ["One face per picture", "Group photos and photos with faces in the background confuse the face finder. Crop the picture so that your face fills most of the frame."] }
+        ]
+      }
     },
     {
       "id": "photo-privacy",

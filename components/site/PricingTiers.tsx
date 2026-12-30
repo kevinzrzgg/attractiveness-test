@@ -54,11 +54,10 @@ export function PricingTiers() {
           const terms = tier.free ? tier.free.terms : tier.once ? tier.once.terms : billing?.terms ?? "";
           return (
             <article key={tier.id} className="at-tier" data-featured={tier.featured ? "" : undefined} data-shipsite-tier={tier.id}>
-              <h3>{tier.name}</h3>
+              <h2>{tier.name}</h2>
               <p className="at-price">
                 {price}
                 {per ? <span className="at-per">{per}</span> : null}
-                {intro ? <s className="at-price-was">{tier.monthly?.price}</s> : null}
               </p>
               {billedNote ? <p className="at-fine">{billedNote}</p> : null}
               {intro ? (

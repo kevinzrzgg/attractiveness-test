@@ -308,6 +308,15 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
   }
 
   const main = m ? (mode === "symmetry" ? m.symmetry : mode === "golden" ? m.golden : m.score) : 0;
+  // The idle phase shows the tool's own sample result, rendered on the server,
+  // so a visitor sees what comes back before uploading; the sample stays
+  // clearly labelled and separate from the customer's own upload and result.
+  const sample =
+    mode === "symmetry"
+      ? { main: 84, symmetry: 84, proportion: 78, golden: 71 }
+      : mode === "golden"
+        ? { main: 71, symmetry: 81, proportion: 69, golden: 71 }
+        : { main: 74, symmetry: 81, proportion: 69, golden: 71 };
   const sub = (label: string, v: number, note: string) => (
     <div>
       <div className="at-sub">
@@ -375,7 +384,24 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
             </button>
           </div>
         </div>
-        <div className="ss-tool-part" data-tool-output={phase === "success" || phase === "guidance" ? "" : undefined} aria-live="polite">
+        <div className="ss-tool-part" data-tool-output={phase === "success" || phase === "guidance" || (phase === "idle" && !src) ? "" : undefined} aria-live="polite">
+          {phase === "idle" && !src ? (
+            <div className="at-result" data-shipsite-sample-output>
+              <p className="at-fine" style={{ marginTop: 0 }}>
+                <b>Sample result</b> — what the tool returns for its demo photo. Upload your own photo for your own score.
+              </p>
+              <p className="at-band">{ui.verdictBand(sample.main)}</p>
+              <div className="at-reading">
+                <Dial score={sample.main} ui={ui} />
+                <div className="at-subs">
+                  {sub(ui.symmetry, sample.symmetry, ui.symmetryNote)}
+                  {sub(ui.proportion, sample.proportion, ui.proportionNote)}
+                  {sub(ui.golden, sample.golden, ui.goldenNote)}
+                </div>
+              </div>
+              <p className="at-fine" style={{ marginTop: 8 }}>{ui.entertainmentOnly}</p>
+            </div>
+          ) : null}
           {phase === "working" ? (
             <div className="at-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={ui.working}>
               <span>{stage}</span>
