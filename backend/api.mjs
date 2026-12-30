@@ -39,6 +39,9 @@ export function apiRoute(method, pathname) {
   if (pathname === "/api/_site/contact" && method === "POST") return "contact";
   if (pathname === "/api/_site/events" && (method === "POST" || method === "GET")) return "events";
   if (pathname === "/api/pay/status" && method === "GET") return "pay/status";
+  if (pathname === "/api/pay/recovery-consent" && (method === "GET" || method === "POST")) return "pay/recovery-consent";
+  if (pathname === "/api/pay/recovery" && method === "GET") return "pay/recovery";
+  if (pathname === "/api/pay/recovery-run" && method === "POST") return "pay/recovery-run";
   if (pathname === "/api/report/get" && method === "GET") return "report/get";
   if (pathname === "/api/report/list" && method === "GET") return "report/list";
   if (pathname === "/api/report/create" && method === "POST") return "report/create";
@@ -229,6 +232,53 @@ async function recordEvent(env, name, path, props = {}) {
   } catch {}
 }
 
+// ---- Abandoned-checkout recovery (orq_r1wz9gkvai, preventive) ----
+// A checkout the visitor opened but never paid becomes identifiable and expirable: the order row
+// carries expires_at (the provider session's own 3600s window) and, when the visitor explicitly
+// opted in on the pricing page, the email they signed in with. A sweep marks stale pending orders
+// abandoned and records a worker-only checkout_expired event; nothing here ever contacts a visitor
+// on its own — sending happens only from the operator-run endpoint below, gated by a secret, at
+// most once per order, and only for orders whose buyer opted in.
+async function sweepAbandoned(env) {
+  if (!env.DB) return 0;
+  const now = new Date().toISOString();
+  try {
+    const stale = await env.DB.prepare(
+      "SELECT id, plan, amount_usd FROM orders WHERE status = 'pending' AND expires_at IS NOT NULL AND expires_at <= ?",
+    ).bind(now).all();
+    for (const row of stale.results ?? []) {
+      const done = await env.DB.prepare(
+        "UPDATE orders SET status = 'abandoned', abandoned_at = ? WHERE id = ? AND status = 'pending'",
+      ).bind(now, row.id).run();
+      if (Number(done.meta?.changes ?? 0) > 0) await recordEvent(env, "checkout_expired", "/pricing/", { order_id: row.id, plan: row.plan, amount_usd: row.amount_usd });
+    }
+    return (stale.results ?? []).length;
+  } catch {
+    return 0;
+  }
+}
+
+// The visitor's explicit opt-in for a recovery reminder. Default OFF: the pricing page checkbox
+// writes it for a signed-in account; an anonymous visitor's choice rides a cookie that
+// pay/checkout honours once they have signed in (checkout itself requires sign-in).
+async function readRecoveryConsent(request, env, user) {
+  const cookieOptIn = /(?:^|;\s*)at_recovery_optin=1(?:;|$)/.test(request.headers.get("Cookie") ?? "");
+  if (!user || !env.DB) return cookieOptIn;
+  try {
+    const row = await env.DB.prepare("SELECT consent FROM recovery_consent WHERE user_id = ?").bind(user.id).first();
+    if (row) return Number(row.consent) === 1;
+  } catch {}
+  return cookieOptIn;
+}
+
+// Operator-only gate for the recovery diagnostic and run endpoints: a bearer the owner holds,
+// never a page or a visitor route. Unset secret means the endpoints stay closed.
+function recoveryGate(request, env) {
+  if (!env.RECOVERY_RUN_SECRET) return json(503, { error: "recovery_run_not_configured" });
+  if ((request.headers.get("Authorization") ?? "") !== `Bearer ${env.RECOVERY_RUN_SECRET}`) return json(401, { error: "unauthorized" });
+  return null;
+}
+
 export async function handleApi(request, env) {
   const url = new URL(request.url);
   const route = apiRoute(request.method, url.pathname);
@@ -338,6 +388,9 @@ const routes = {
       await recordEvent(env, "checkout_signin_required", "/pricing/", { plan: planId, offer: offerId });
       return redirect(`/api/auth/google/start?next=${encodeURIComponent(url.pathname + url.search)}`);
     }
+    if (env.DB) await sweepAbandoned(env);
+    // The visitor's explicit opt-in for an abandoned-checkout reminder, read at checkout time.
+    const recoveryConsent = await readRecoveryConsent(request, env, user);
     // First purchase only: the offer's coupon is applied here, never to a buyer who has paid before.
     let appliedOffer = "";
     if (offerId && env.DB) {
@@ -368,12 +421,17 @@ const routes = {
       throw Object.assign(new Error("checkout_session_failed"), { status: 502 });
     }
     if (env.DB) {
-      await env.DB.prepare("INSERT INTO orders (id, stripe_session_id, user_id, plan, amount_usd, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)")
-        .bind(`ord_${randomToken(8)}`, session.sessionId ?? session.id ?? hosted, user.id, planId, chargeFor(plan, appliedOffer) / 100, new Date().toISOString()).run();
+      const orderId = `ord_${randomToken(8)}`;
+      // orq_r1wz9gkvai: the pending order carries its expiry (3600s, the hosted session's own
+      // window) and, only when the visitor explicitly opted in, the email a reminder may use.
+      await env.DB.prepare("INSERT INTO orders (id, stripe_session_id, user_id, plan, amount_usd, status, created_at, expires_at, recovery_email, recovery_consent) VALUES (?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?)")
+        .bind(orderId, session.sessionId ?? session.id ?? hosted, user.id, planId, chargeFor(plan, appliedOffer) / 100, new Date().toISOString(), new Date(Date.now() + 3600 * 1000).toISOString(), recoveryConsent ? user.email : "", recoveryConsent ? 1 : 0).run();
+      // Conversion step "opened the payment page": recorded server-side at the moment the browser is
+      // sent to the provider, so every open (and the errors and sign-in requests before it) is counted.
+      await recordEvent(env, "checkout_started", "/pricing/", { order_id: orderId, plan: planId, offer: appliedOffer, amount_usd: chargeFor(plan, appliedOffer) / 100, mode: payEnv(env).mode, recovery_consent: recoveryConsent ? 1 : 0 });
+    } else {
+      await recordEvent(env, "checkout_started", "/pricing/", { plan: planId, offer: appliedOffer, amount_usd: chargeFor(plan, appliedOffer) / 100, mode: payEnv(env).mode });
     }
-    // Conversion step "opened the payment page": recorded server-side at the moment the browser is
-    // sent to the provider, so every open (and the errors and sign-in requests before it) is counted.
-    await recordEvent(env, "checkout_started", "/pricing/", { plan: planId, offer: appliedOffer, amount_usd: chargeFor(plan, appliedOffer) / 100, mode: payEnv(env).mode });
     return redirect(hosted, 302);
   },
 
@@ -402,6 +460,15 @@ const routes = {
     const order = event?.data?.order ?? event?.data?.object ?? event?.order ?? null;
     if (/order\.paid|checkout\.completed|payment\.succeeded/i.test(kind) && order) await grantOrder(env, order);
     else if (/refund/i.test(kind) && order) await refundOrder(env, order);
+    else if (/expire|abandon/i.test(kind) && order) {
+      // The provider says the hosted checkout closed unpaid: mark this order abandoned so the
+      // expiry is recorded the moment it happens, not only when the sweep next runs.
+      const sid = order.id ?? order.sessionId ?? order.reference ?? "";
+      if (sid && sid !== "unknown") {
+        await env.DB.prepare("UPDATE orders SET status = 'abandoned', abandoned_at = ? WHERE stripe_session_id = ? AND status = 'pending'")
+          .bind(new Date().toISOString(), sid).run();
+      }
+    }
     return json(200, { received: true });
   },
 
@@ -423,6 +490,66 @@ const routes = {
   "pay/portal": async (request, env) => {
     // The packs are one-time purchases, not subscriptions: there is no billing portal to open.
     return wantsPage(request) ? redirect("/report/?portal=none") : json(404, { error: "no_subscription" });
+  },
+
+  // orq_r1wz9gkvai: the visitor's own opt-in switch for a recovery reminder, default OFF.
+  // A signed-in visitor's choice is stored on the account; an anonymous one rides a cookie
+  // that pay/checkout honours once they have signed in. Withdrawing clears both.
+  "pay/recovery-consent": async (request, env) => {
+    const user = await currentUser(request, env);
+    if (request.method === "GET") {
+      const consent = await readRecoveryConsent(request, env, user);
+      return json(200, { consent, signed_in: !!user });
+    }
+    const body = await request.json().catch(() => ({}));
+    const consent = body?.consent === true;
+    if (user && env.DB) {
+      await env.DB.prepare(
+        "INSERT INTO recovery_consent (user_id, email, consent, updated_at) VALUES (?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET consent = excluded.consent, email = excluded.email, updated_at = excluded.updated_at",
+      ).bind(user.id, consent ? user.email : "", consent ? 1 : 0, new Date().toISOString()).run();
+    }
+    const cookie = `at_recovery_optin=${consent ? 1 : 0}; Path=/; Max-Age=${consent ? 7776000 : 0}; SameSite=Lax`;
+    return json(200, { consent, signed_in: !!user }, { "Set-Cookie": cookie });
+  },
+
+  // Operator diagnostic (read-only): what the expiry sweep sees. Bearer-gated, never emails anyone.
+  "pay/recovery": async (request, env) => {
+    const gate = recoveryGate(request, env);
+    if (gate) return gate;
+    if (!env.DB) return json(503, { error: "database_not_configured" });
+    const swept = await sweepAbandoned(env);
+    const counts = await env.DB.prepare(
+      "SELECT COUNT(*) AS started, SUM(CASE WHEN status = 'abandoned' THEN 1 ELSE 0 END) AS abandoned, SUM(CASE WHEN status = 'abandoned' AND recovery_consent = 1 THEN 1 ELSE 0 END) AS consented, SUM(CASE WHEN status = 'abandoned' AND recovery_consent = 1 AND recovery_email != '' THEN 1 ELSE 0 END) AS reachable, SUM(CASE WHEN status = 'abandoned' AND recovery_consent = 1 AND recovery_sent_at IS NOT NULL THEN 1 ELSE 0 END) AS reminded FROM orders",
+    ).first();
+    const recent = await env.DB.prepare(
+      "SELECT id, plan, amount_usd, created_at, abandoned_at, recovery_consent, recovery_email, recovery_sent_at FROM orders WHERE status = 'abandoned' ORDER BY abandoned_at DESC LIMIT 20",
+    ).all();
+    return json(200, { swept_from_pending: swept, counts, abandoned: recent.results ?? [] });
+  },
+
+  // The one-shot reminder run: at most one email per abandoned order, and only to an order whose
+  // visitor explicitly opted in and whose email the order carries. The send is claimed first, so
+  // a retry or a crash can never send the same reminder twice.
+  "pay/recovery-run": async (request, env) => {
+    const gate = recoveryGate(request, env);
+    if (gate) return gate;
+    if (!env.DB) return json(503, { error: "database_not_configured" });
+    await sweepAbandoned(env);
+    const candidates = await env.DB.prepare(
+      "SELECT id, plan, recovery_email, amount_usd FROM orders WHERE status = 'abandoned' AND recovery_consent = 1 AND recovery_email != '' AND recovery_sent_at IS NULL LIMIT 50",
+    ).all();
+    const rows = candidates.results ?? [];
+    // The site has no email provider (the owner has not added one, owner-accounts.md), so no
+    // reminder email is ever sent from here: nothing is sent, nothing is claimed. The endpoint
+    // only reports the once-only, consent-gated queue it would target. If the owner adds an
+    // email provider later, this is the single place the at-most-one send goes, behind the same
+    // two guards: recovery_consent = 1 and recovery_sent_at IS NULL (claimed atomically).
+    return json(200, {
+      sent: 0,
+      reason: "email_provider_not_configured",
+      candidates: rows.length,
+      guard: "consent_opt_in_and_max_once",
+    });
   },
 
   "report/code": async (request, env, match) => {
@@ -519,7 +646,7 @@ const routes = {
     const body = await request.json().catch(() => null);
     const name = typeof body?.name === "string" ? body.name : "";
     if (!/^[a-z][a-z0-9_]{1,39}$/.test(name)) return json(400, { error: "bad_event" });
-    if (["purchase", "refund", "checkout_started", "checkout_completed"].includes(name)) return json(400, { error: "worker_only_event" });
+    if (["purchase", "refund", "checkout_started", "checkout_completed", "checkout_expired", "recovery_sent"].includes(name)) return json(400, { error: "worker_only_event" });
     // QA's browser is automated, so the measurement kit marks those events probe: 1. The platform's
     // re-check reads those rows back from this table (page_view with entrance, task_start,
     // task_complete, export). Store them; the public 7-day count below still excludes probe rows.

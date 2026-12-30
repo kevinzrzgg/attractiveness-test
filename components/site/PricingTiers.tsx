@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { TIERS, ANNUAL_SAVE, type BillingCycle, type Tier } from "@/lib/pricing";
 
 /** The owner's monthly/annual switch (B4/B6): one segmented control, luminance steps, no hairlines. */
@@ -21,6 +21,48 @@ function billingFor(tier: Tier, cycle: BillingCycle) {
   return cycle === "monthly" ? tier.monthly : tier.annual;
 }
 
+/** Abandoned-checkout recovery reminder consent. Default OFF; nothing is sent without it. */
+function RecoveryConsent() {
+  const [consent, setConsent] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/pay/recovery-consent")
+      .then((r) => (r.ok ? r.json() : { consent: false }))
+      .then((d: { consent?: boolean }) => {
+        if (alive && d.consent) setConsent(true);
+      })
+      .catch(() => {})
+      .finally(() => alive && setLoaded(true));
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const set = (next: boolean) => {
+    setConsent(next);
+    fetch("/api/pay/recovery-consent", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ consent: next }),
+    }).catch(() => {});
+  };
+  return (
+    <label className="at-recovery-consent">
+      <input
+        type="checkbox"
+        checked={consent}
+        onChange={(e) => set(e.target.checked)}
+        data-shipsite-recovery-consent
+        aria-describedby="at-recovery-consent-note"
+      />
+      <span>
+        Email me one reminder if I leave a checkout unfinished. Off by default — we send nothing
+        unless you tick this, and at most one reminder ever.
+      </span>
+    </label>
+  );
+}
+
 /**
  * The four plans the owner set (Free / Pro / Studio / Credit Pack, Pro and Studio with monthly
  * and annual billing, Pro's $2 first month). Paid CTAs keep the checkout marks; the plan id in
@@ -31,6 +73,7 @@ export function PricingTiers() {
   return (
     <>
       <CycleSwitch cycle={cycle} setCycle={setCycle} />
+      <RecoveryConsent />
       <div className="at-plans ss-cards">
         {TIERS.map((tier) => {
           const billing = billingFor(tier, cycle);

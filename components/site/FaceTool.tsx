@@ -455,6 +455,7 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
                 >
                   {ui.downloadPhoto}
                 </a>
+                <button type="button" className="at-btn-quiet" style={{ marginLeft: 10 }} onClick={() => reset()}>{ui.tryAnother}</button>
               </p>
               {account.status === "signed-out" ? (
                 <OfferCard

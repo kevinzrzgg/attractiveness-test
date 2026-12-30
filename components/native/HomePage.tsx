@@ -5,6 +5,7 @@ import { PageShell } from "@/components/site/SiteChrome";
 import { PageSections, Faq, BackToTool , rich} from "@/components/site/PageBits";
 import { HeroTool } from "@/components/Layout";
 import FaceTool from "@/components/site/FaceTool";
+import StartNow from "@/components/site/StartNow";
 const ui = uiStringsFor("en");
 
 export default function Page({ content, config }: { content: PageContent; config: SiteConfig }) {
@@ -16,6 +17,7 @@ export default function Page({ content, config }: { content: PageContent; config
   return (
     <PageShell config={config}>
       <HeroTool id="tool" title={content.h1} lead={rich(content.heroText)} intro={<p className="at-fine">Page last updated <time dateTime="2026-12-30">30 December 2026</time></p>}>
+        <StartNow toolId="tool" />
         <FaceTool mode="attractiveness" toolId="tool" sampleSrc="/images/sample-face.jpg" />
       </HeroTool>
       <PageSections sections={sections} />
