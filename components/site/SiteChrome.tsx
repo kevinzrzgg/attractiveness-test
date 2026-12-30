@@ -26,17 +26,6 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const pathFromHook = usePathname();
   const pathname = currentPath ?? pathFromHook ?? "";
   const nav = (config.nav ?? []) as LinkLike[];
-  const siblings = (config.toolSpecs ?? [])
-    .filter((t) => t.id !== "attractiveness-test")
-    .map((t) => ({ label: (t as { navLabel?: string; title: string }).navLabel ?? (t as { title: string }).title, href: (t as { route?: string }).route ?? "" }))
-    .filter((l) => l.href);
-  const guides = ["/attractiveness-scale/", "/face-measurements/", "/what-is-an-attractiveness-test/"];
-  const faceTests = [
-    ...siblings,
-    ...(config.routes ?? [])
-      .filter((r) => guides.includes(r.path))
-      .map((r) => ({ label: r.navLabel ?? r.path, href: r.path })),
-  ];
   return (
     <Header
       className="at-header"
@@ -51,40 +40,17 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           <span>Attractiveness Test</span>
         </Link>
       }
-      links={navLinks(nav.filter((l) => l.href !== "/pricing/"), pathname)}
-      group={{
-        // The group's parent label is a real link to the overview page (QA chg_ux_93bd53aaa64faddc:
-        // a dead click before). Header renders it inside <summary>, so the arrow still toggles
-        // the disclosure and the label itself navigates.
-        label: (
-          <Link href="/what-is-an-attractiveness-test/" aria-current={pathname.replace(/\/$/, "") === "/what-is-an-attractiveness-test" ? "page" : undefined}>
-            {ui.chrome.faceTests}
-          </Link>
-        ),
-        links: navLinks(faceTests, pathname),
-      }}
-      actions={
-        <>
-          <AccountArea />
-          <Link href="/pricing/" className="at-header-cta" data-shipsite-nav-pricing>
-            {ui.chrome.pricing}
-          </Link>
-        </>
-      }
+      links={navLinks(nav, pathname)}
+      actions={<AccountArea />}
     />
   );
 }
 
-const LEGAL: LinkLike[] = [
-  { label: "Privacy Policy", href: "/privacy/" },
-  { label: "Terms of Service", href: "/terms/" },
-  { label: "Cookie Policy", href: "/cookies/" },
-  { label: "Refund Policy", href: "/refund/" },
-];
-
 export function SiteFooter({ config }: { config: SiteConfig }) {
   const ui = uiStringsFor("en");
-  const contactEmail = (config as { contactEmail?: string }).contactEmail ?? (config as { supportEmail?: string }).supportEmail;
+  const note = config.footerNote ?? "";
+  const email = note.match(/[\w.+-]+@[\w-]+\.[\w.-]+/)?.[0] ?? "";
+  const at = email ? note.indexOf(email) : -1;
   const groups = (config.footerGroups ?? []) as unknown as { title: string; links: LinkLike[] }[];
   return (
     <Footer
@@ -93,20 +59,15 @@ export function SiteFooter({ config }: { config: SiteConfig }) {
         <>
           <p>{ui.entertainmentOnly}</p>
           <p>
-            {ui.footerNote ? `${ui.footerNote} ` : ""}
-            {contactEmail ? (
+            {at >= 0 ? (
               <>
-                <a href={`mailto:${contactEmail}`}>{contactEmail}</a>
+                {note.slice(0, at).trimEnd()} <a href={`mailto:${email}`}>{email}</a>
+                {note.slice(at + email.length)}
               </>
-            ) : null}
+            ) : (
+              note
+            )}
           </p>
-          <ul className="at-footer-legal">
-            {LEGAL.map((l) => (
-              <li key={l.href}>
-                <Link href={l.href}>{l.label}</Link>
-              </li>
-            ))}
-          </ul>
           <p>© {new Date().getFullYear()} {ui.chrome.copyright}</p>
         </>
       }

@@ -6,6 +6,7 @@ import { analysePhoto } from "@/lib/face/analyse";
 import { track } from "@/lib/shipsite-events";
 import { worstPairs, RATIO_DECIMALS, type FaceMeasure, type Landmarks } from "@/lib/face/measure";
 import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
+import { OfferCard } from "@/components/Paywall";
 
 export type FaceMode = "attractiveness" | "symmetry" | "golden";
 
@@ -13,7 +14,7 @@ export type FaceMode = "attractiveness" | "symmetry" | "golden";
 type Phase = "idle" | "working" | "success" | "guidance" | "error";
 
 function scoreColor(s: number) {
-  return s >= 65 ? "#f4b840" : s >= 50 ? "#7fc4bb" : "#e8a2a2";
+  return s >= 65 ? "#c8394f" : s >= 50 ? "#3f5d54" : "#8a7666";
 }
 
 /** Landmark detection does not need a multi-megapixel bitmap. Returns null if the browser cannot decode the file, so the caller keeps the original URL. */
@@ -61,14 +62,14 @@ function Overlay({ points, m, mode }: { points: Landmarks; m: FaceMeasure; mode:
   return (
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       {/* centre line: roll-corrected face axis */}
-      <line x1={(m.centre.x)*100} y1={(m.centre.y)*100} x2={(m.centre.x+m.centre.dx)*100} y2={(m.centre.y+m.centre.dy)*100} stroke="#f4b840" strokeWidth={0.5} strokeDasharray="2 1.5" vectorEffect="non-scaling-stroke" />
+      <line x1={(m.centre.x)*100} y1={(m.centre.y)*100} x2={(m.centre.x+m.centre.dx)*100} y2={(m.centre.y+m.centre.dy)*100} stroke="#c8394f" strokeWidth={0.5} strokeDasharray="2 1.5" vectorEffect="non-scaling-stroke" />
       {mode !== "golden"
         ? pairIdx().map(({ p, ab }, i) =>
             ab ? (
               <g key={i}>
-                {line(ab[0], ab[1], p.gap > 0.25 ? "#ff7a6b" : "#7fe3d2", 0.4)}
-                <circle cx={points[ab[0]].x * 100} cy={points[ab[0]].y * 100} r={0.45} fill="#7fe3d2" />
-                <circle cx={points[ab[1]].x * 100} cy={points[ab[1]].y * 100} r={0.45} fill="#7fe3d2" />
+                {line(ab[0], ab[1], p.gap > 0.25 ? "#c8394f" : "#3f5d54", 0.4)}
+                <circle cx={points[ab[0]].x * 100} cy={points[ab[0]].y * 100} r={0.45} fill={p.gap > 0.25 ? "#c8394f" : "#3f5d54"} />
+                <circle cx={points[ab[1]].x * 100} cy={points[ab[1]].y * 100} r={0.45} fill={p.gap > 0.25 ? "#c8394f" : "#3f5d54"} />
               </g>
             ) : null,
           )
@@ -76,7 +77,7 @@ function Overlay({ points, m, mode }: { points: Landmarks; m: FaceMeasure; mode:
       {mode !== "symmetry"
         ? m.ratios.map((r, i) => {
             const ab = ratioLines[i];
-            return ab ? line(ab[0], ab[1], r.deviation < 0.3 ? "#f4b840" : "#ff7a6b", 0.45, "3 2", `r${i}`) : null;
+            return ab ? line(ab[0], ab[1], r.deviation < 0.3 ? "#3f5d54" : "#c8394f", 0.45, "3 2", `r${i}`) : null;
           })
         : null}
       {mode !== "golden"
@@ -92,7 +93,7 @@ function Dial({ score, ui }: { score: number; ui: UiStrings }) {
   return (
     <div className="at-dial" role="img" aria-label={`${score} out of 100`}>
       <svg viewBox="0 0 148 148">
-        <circle cx="74" cy="74" r={r} fill="#f2f5f4" stroke="#dde9e7" strokeWidth="12" />
+        <circle cx="74" cy="74" r={r} fill="#ffffff" stroke="#ecd8cb" strokeWidth="12" />
         <circle cx="74" cy="74" r={r} fill="none" stroke={scoreColor(score)} strokeWidth="12" strokeLinecap="round" strokeDasharray={`${(c * score) / 100} ${c}`} transform="rotate(-90 74 74)" />
       </svg>
       <div className="at-dial-text">
@@ -274,7 +275,7 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
               aria-label={ui.choosePhotoVerb}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
             >
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0d4f57" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="12" cy="12" r="3.2" /><path d="M12 9.5V6M10.4 7.4 12 6l1.6 1.4" /></svg>
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c8394f" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="12" cy="12" r="3.2" /><path d="M12 9.5V6M10.4 7.4 12 6l1.6 1.4" /></svg>
               <span style={{ fontWeight: 600 }}>{ui.choosePhoto}</span>
               <p className="at-hint">{ui.dropHint}</p>
             </div>
@@ -363,19 +364,19 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
                   {ui.downloadPhoto}
                 </a>
               </p>
-              <div className="at-offer" data-shipsite-paywall="result">
-                <p>{ui.pricing.paidNote}</p>
-                <p>
-                  <a
-                    className="ss-plan-cta"
-                    href="/api/pay/checkout?plan=credit-pack"
-                    data-shipsite-checkout
-                    data-product="credit-pack"
-                    data-shipsite-cta="paid"
-                    data-tier="credit-pack"
-                  >{ui.pricing.entryOffer}</a>
-                </p>
-              </div>
+              <OfferCard
+                moment="result"
+                offer={{
+                  id: "pro-first-month-2",
+                  tierId: "pro-monthly",
+                  button: ui.pricing.resultButton,
+                  terms: ui.pricing.resultTerms,
+                  href: "/api/pay/checkout?plan=pro-monthly&offer=pro-first-month-2",
+                }}
+                title={ui.pricing.resultTitle}
+                bullets={ui.pricing.resultBullets}
+                workaround={ui.pricing.resultWorkaround}
+              />
             </div>
           ) : null}
         </div>

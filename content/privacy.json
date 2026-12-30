@@ -21,6 +21,11 @@
       ]
     },
     {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as which test ran and the scores it computed) and never the photo itself."
+    },
+    {
       "id": "what-is-stored",
       "title": "What is stored",
       "body": "A few records are needed to deliver a paid report and to answer messages. They are kept only as long as they are needed for that.",
@@ -57,11 +62,6 @@
           "body": "A record is kept only where it must be to settle a payment or a dispute."
         }
       ]
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {

@@ -2,7 +2,7 @@
   "title": "Attractiveness Test Refund Policy",
   "description": "How refunds work for the paid face analysis reports on Attractiveness Test: what is refundable, what is not, and what to send when you ask.",
   "h1": "Refund Policy",
-  "heroText": "The free tool costs nothing and needs no refund. This page covers the paid reports you can order after a test, when you want a fuller report of the analysis than the free overlay gives. The Credit Pack is a one-time purchase: nothing renews and nothing is charged again. Pro and Studio are subscriptions that renew monthly or yearly and can be cancelled at any time.",
+  "heroText": "The free tool costs nothing and needs no refund. This page covers the paid reports you can order after a test, when you want a fuller report of the analysis than the free overlay gives. Every report is a one-time purchase: nothing renews and nothing is charged again.",
   "ctas": [
     {
       "label": "See report prices",
@@ -14,34 +14,30 @@
     {
       "id": "what-you-can-buy",
       "title": "What you can buy",
-      "body": "Three paid tiers exist: two subscriptions and one one-time pack. Prices and what each includes are listed on the [pricing page](/pricing/).",
+      "body": "Two one-time options exist, and neither is a subscription. Prices and what each includes are listed on the [pricing page](/pricing/).",
       "items": [
         {
-          "title": "Pro",
-          "body": "$7.99 a month ($2 for the first month, then $7.99 renews), or $59.99 a year. Four reports a month on the monthly plan."
+          "title": "Deep Report",
+          "body": "$7.99 once. One report."
         },
         {
-          "title": "Studio",
-          "body": "$19.99 a month, or $149.99 a year. Twelve reports a month on the monthly plan."
-        },
-        {
-          "title": "Credit Pack",
-          "body": "$12.99 once. Three reports. Never renews."
+          "title": "3 Reports",
+          "body": "$12.99 once. Three reports."
         }
       ]
     },
     {
       "id": "when-we-refund",
       "title": "When we refund",
-      "body": "A report is delivered as a page on this site, so the question is whether you received what you paid for. We refund in full when you did not.",
+      "body": "A report is a digital file, so the question is whether you received what you paid for. We refund in full when you did not.",
       "items": [
         {
           "title": "Nothing arrived",
-          "body": "You were charged and no report reached you, or the report page on this site opens nothing."
+          "body": "You were charged and no report reached you, or the link you received opens nothing."
         },
         {
           "title": "Report would not open",
-          "body": "The report page is damaged or will not open on a normal computer or phone."
+          "body": "The file is damaged or cannot be opened on a normal computer or phone."
         },
         {
           "title": "Charged twice",
@@ -52,7 +48,7 @@
     {
       "id": "when-we-do-not",
       "title": "When we do not refund",
-      "body": "A report that arrived and opens is delivered. Its scores are an opinion from an automated analysis, for entertainment, and a result you disagree with is not a fault in the report page.",
+      "body": "A report that arrived and opens is delivered. Its scores are an opinion from an automated analysis, for entertainment, and a result you disagree with is not a fault in the file.",
       "items": [
         {
           "title": "You changed your mind",
@@ -75,7 +71,7 @@
       "items": [
         {
           "title": "What to include",
-          "body": "The email address you paid with, the date of the charge, the amount, and whether you are on Pro, Studio or the Credit Pack."
+          "body": "The email address you paid with, the date of the charge, the amount, and whether you ordered one report or three."
         },
         {
           "title": "Wrong result",

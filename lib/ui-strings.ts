@@ -47,7 +47,7 @@ export type UiStrings = {
   skipToContent: string;
   footerNote?: string;
   contact: { emailLabel: string; messageLabel: string; send: string; sending: string; sent: string; failed: string; invalid: string };
-  pricing: { comingSoon: string; salesPaused: string; entryOffer: string; paidNote: string };
+  pricing: { comingSoon: string; salesPaused: string; paidNote: string; resultTitle: string; resultBullets: string[]; resultButton: string; resultTerms: string; resultWorkaround: string };
   report: { codeLabel: string; redeem: string; loading: string; notFound: string; alreadyUsed: string; signIn: string; signOut: string; remaining: (n: number) => string; noReports: string; redeemed: string; enterCode: string; notYet: string; tryFree: string };
   chrome: { support: string; yourReport: string; pricing: string; privacy: string; terms: string; cookies: string; refunds: string; faceTests: string; copyright: string };
 };
@@ -79,7 +79,7 @@ const en: Omit<UiStrings, "language" | "t"> = {
   proportion: "Proportion",
   golden: "Golden ratio",
   verdictBand: (s) => (s >= 80 ? "Striking" : s >= 65 ? "Above average" : s >= 50 ? "Average" : s >= 35 ? "Below average" : "Unusual"),
-  drawnOnPhoto: "Drawn on your photo", legendCentre: "The amber line is your face's centre.", legendPairs: "Teal pairs match well; coral pairs differ most.", against: "against", leftRight: (name, l, r) => `${name}: left ${l}%, right ${r}%`,
+  drawnOnPhoto: "Drawn on your photo", legendCentre: "The coral line is your face's centre.", legendPairs: "Moss-green pairs match well; coral pairs differ the most.", against: "against", leftRight: (name, l, r) => `${name}: left ${l}%, right ${r}%`,
   symmetryNote: "How closely the left and right halves of your face mirror each other.",
   proportionNote: "How the lengths of your face's three zones compare.",
   goldenNote: "How close four of your face's distances sit to 1.618.",
@@ -102,8 +102,16 @@ const en: Omit<UiStrings, "language" | "t"> = {
   pricing: {
     comingSoon: "Coming soon",
     salesPaused: "Paid plans are not on sale yet. The free test is fully available and needs no account.",
-    entryOffer: "Get 3 Deep Reports — $12.99 once",
-    paidNote: "The score, sub-scores, measurements and drawing above are your free, complete basic result — nothing is held back and no account is needed. Buying only adds the printable in-depth report: the Credit Pack ($12.99 once) buys three Deep Reports, each writing every measurement up in full, about 30 details beyond what you see here. If you want reports regularly, Pro ($7.99/month, $2 first month) and Studio ($19.99/month, monthly or annual) are on the pricing page. Full refund within 7 days.",
+    paidNote: "The score, sub-scores, measurements and drawing above are your free, complete basic result — no account and nothing held back. The entry offer is Pro: $2 for your first month, then $7.99/month, with 4 Deep Reports a month — each writing every measurement up in full, about 30 details beyond the free score, delivered instantly as a page on this site. Prefer a one-off? The Credit Pack ($12.99 once) buys 3 Deep Reports that never expire. Studio ($19.99/month, or $149.99/year) raises that to 12 a month with 2 friend codes. Full refund within 7 days.",
+    resultTitle: "Get the full written report of this face",
+    resultBullets: [
+      "4 Deep Reports every month, each measurement explained in full — 30+ details beyond this score",
+      "Delivered instantly as a page on this site, ready to print or share",
+      "Cancel any time; reports already granted stay yours",
+    ],
+    resultButton: "Get Pro — $2 first month",
+    resultTerms: "Then $7.99/month. 7-day full refund. Cancel any time.",
+    resultWorkaround: "Your score above is the complete free result — no account, nothing held back.",
   },
   chrome: { support: "Support", yourReport: "Your report", pricing: "Pricing", privacy: "Privacy", terms: "Terms", cookies: "Cookies", refunds: "Refunds", faceTests: "Face tests", copyright: "Attractiveness Test" },
 };
