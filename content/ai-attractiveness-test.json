@@ -1,0 +1,182 @@
+{
+  "title": "AI Attractiveness Test: How AI Rates a Face",
+  "description": "How an AI attractiveness test scores a face from landmark points, what it measures and cannot judge, then a free on-device test for your own photo.",
+  "h1": "AI Attractiveness Test: How AI Judges Facial Attractiveness",
+  "heroText": "An AI attractiveness test does not see your face the way a person does. It finds landmark points on one photo, measures the geometry between them, and turns those numbers into a score. This page walks through each step of that pipeline, shows what the model actually measures and what it cannot judge, and then hands you the test itself: one photo, a 0–100 score computed in your browser, and nothing uploaded anywhere. The [free attractiveness test](/) sits at the top of this page, so you can try it as you read.",
+  "ctas": [
+    {
+      "label": "Run the free AI test",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the 0–100 scale",
+      "href": "/attractiveness-scale/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-ai-rates-a-face",
+      "title": "How an AI attractiveness test works",
+      "body": "An AI face-rating tool never forms an impression of your face the way a person does. It works entirely with numbers taken from points on a photo, and the whole pipeline is four plain steps. If you want the wider background on how these tests came about and what they promise, start with [what an attractiveness test is](/what-is-an-attractiveness-test/); this page stays with the mechanics.",
+      "items": [
+        {
+          "title": "Detect the face",
+          "body": "The tool scans the photo for a front-facing face and frames it. If it cannot find one clearly — a turned head, a face too small in the frame, heavy blur — it asks for a better photo rather than guessing, because every later step depends on this one."
+        },
+        {
+          "title": "Place landmark points",
+          "body": "On the detected face, the tool locates a fixed set of landmark points: the corners of the eyes, the brows, the tip and base of the nose, the corners of the mouth, the jaw and chin. These points are the only thing the model 'knows' about your face."
+        },
+        {
+          "title": "Measure the geometry",
+          "body": "From those points the tool computes measurements: how far the left side of each feature sits from its right counterpart, the distances between points, and the ratios between those distances. No photo pixel beyond the points is used."
+        },
+        {
+          "title": "Map the numbers to a score",
+          "body": "The measurements are combined into an overall score from 0 to 100, with symmetry, proportion and golden-ratio parts reported separately. Because the input is the points and not the person, a different photo of the same face produces different points and therefore a different number."
+        }
+      ]
+    },
+    {
+      "id": "what-the-model-measures",
+      "title": "What the model actually measures",
+      "body": "Everything the test scores comes from the landmark points, so it measures shape, not looks. Three kinds of measurement feed the score, plus one reference idea behind them.",
+      "items": [
+        {
+          "title": "Facial symmetry",
+          "body": "The test fits a centre line through the middle of your face and pairs every landmark on the left with the point across the line on the right. Pairs that match closely raise the symmetry part of the score; a brow or mouth corner sitting noticeably higher on one side pulls it down."
+        },
+        {
+          "title": "Facial proportions",
+          "body": "The test checks the horizontal thirds of the face — hairline to brows, brows to the base of the nose, nose base to chin — and the ratios between landmark distances. Proportions close to the reference give a higher score; a longer chin or shorter middle third shifts the ratio and the number with it."
+        },
+        {
+          "title": "Golden ratio comparisons",
+          "body": "Some landmark distances are compared against the golden ratio, a proportion long associated with balanced, classical features in art and design. The further a measured ratio sits from that reference, the lower the golden-ratio part of the score."
+        },
+        {
+          "title": "Averageness",
+          "body": "Behind the proportion scoring sits one idea: averageness. Research on facial perception has repeatedly found that faces near the population average tend to be rated as more attractive, so the test uses how close your proportions sit to average references as part of its scoring logic. It is a reference point, not a separate score you are shown."
+        }
+      ]
+    },
+    {
+      "id": "what-it-cannot-judge",
+      "title": "What it cannot judge",
+      "body": "Most tests keep this quiet, so it is stated here plainly. The test measures the geometry of one photo, and that is the whole of what it knows about you.",
+      "items": [
+        {
+          "title": "No score for skin, hair, teeth, smile or body",
+          "body": "Glowing skin, styled hair, a bright smile and good grooming all change how attractive people find a photo in real life. None of it is measured here: the landmark points sit on bone and feature positions, not on surfaces. A well-groomed photo and a rough one of the same face can produce the same geometry and the same score."
+        },
+        {
+          "title": "No fine detail",
+          "body": "Measurements popular in online discussion, such as canthal tilt, are not part of the model. If a number is not explained on this page or in the results, it is not being calculated."
+        },
+        {
+          "title": "Not a medical or psychological assessment",
+          "body": "The score says nothing about your health, your development, or your worth as a person, and it is not a diagnosis of anything. The result is for entertainment only — a measurement to be curious about, never a basis for a decision about your appearance."
+        }
+      ]
+    },
+    {
+      "id": "why-scores-differ",
+      "title": "Why the same face scores differently",
+      "body": "The test measures the photo, not only the face, and photo conditions move the landmark points. Move a point a few pixels and the ratio built on it moves too, so the same face gets different numbers from different photos.",
+      "items": [
+        {
+          "title": "Lighting",
+          "body": "Strong light from one side casts shadows that shift where edges appear to fall, which moves the points placed on eyes, nose and mouth."
+        },
+        {
+          "title": "Camera distance",
+          "body": "A photo taken very close up distorts the proportions of the nose and the edges of the face, which changes the ratios the test measures."
+        },
+        {
+          "title": "Head angle",
+          "body": "A tilted or turned head moves the centre line and every left-right pair built on it, so symmetry in particular is sensitive to pose."
+        },
+        {
+          "title": "Photo quality",
+          "body": "Blur, low resolution and compression make the landmarks harder to place precisely, and imprecise points mean imprecise measurements."
+        },
+        {
+          "title": "The photo that scores reliably",
+          "body": "Front-facing, whole face in frame, eyes looking straight at the lens, no hair over the face, glasses off, and hands or other objects away from the face. Even light and arm's length or further complete it. One photo that meets this list tells you more than five casual selfies."
+        }
+      ]
+    },
+    {
+      "id": "try-the-test",
+      "title": "Try the free test",
+      "body": "The tool at the top of this page is the site's own in-browser test, and it follows the pipeline described above. Nothing is uploaded or saved, and no account or install is needed.",
+      "items": [
+        {
+          "title": "Add or take one photo",
+          "body": "Upload a photo from your device or take one with your camera. One front-facing photo that meets the checklist in the previous section is all the test needs."
+        },
+        {
+          "title": "The test reads landmarks on your device",
+          "body": "The analysis runs in your browser, on your own device. The photo is never sent to a server, so there is no copy of it anywhere but your own gallery."
+        },
+        {
+          "title": "You get a score and an annotated photo",
+          "body": "The result is an overall score from 0 to 100 with symmetry, proportion and golden-ratio subscores, and the relevant points drawn on your photo so you can see what was measured."
+        },
+        {
+          "title": "Retake to check",
+          "body": "The fastest way to verify a result is a second photo that meets the checklist. If the score changes a lot, the first photo was the problem, not your face."
+        }
+      ]
+    },
+    {
+      "id": "a-worked-example",
+      "title": "A worked run, from input to checked output",
+      "body": "Here is what a careful run looks like end to end, using the tool's own behaviour.",
+      "items": [
+        {
+          "title": "The input",
+          "body": "A photo taken at arm's length, in even light, whole face in frame, eyes on the lens. Nothing covers the face, and the head is level."
+        },
+        {
+          "title": "What the test found",
+          "body": "The face is detected and landmarks are placed. The overlay shows the points on your photo — check that each point sits where the matching feature actually is. If a point floats over hair or off the edge of a feature, the photo confused the detection and any score from it is unreliable."
+        },
+        {
+          "title": "The checked output",
+          "body": "You get the overall 0–100 score with its three subscores, and the landmark pairs that differ most are highlighted. Look at those highlights on your own photo: if the marks match a real difference you can see — one brow higher, one eye wider — the measurement is trustworthy. If they do not match anything visible, retake the photo against the checklist before reading anything into the number."
+        }
+      ]
+    },
+    {
+      "id": "reading-your-score",
+      "title": "Reading your score",
+      "body": "The overall number sits on a 0–100 attractiveness scale: higher means the geometry of this photo sits closer to the scoring reference, lower means further from it. It is a measurement of one photo, not a verdict on your face — the entertainment framing on the results page is there for a reason. A percentile or a one-to-ten translation is another way of expressing the same number, and the [full attractiveness scale](/attractiveness-scale/) explains those bands and how they relate to the 0–100 score. If you want more on how the overall figure is built from its parts, the [face attractiveness score](/face-attractiveness-score/) guide covers it.",
+      "items": [
+        {
+          "title": "Use the subscores to read the overall number",
+          "body": "When the overall number surprises you, the three subscores tell you which measurement pulled it up or down. A symmetry number far below the others points back to pose or lighting in this photo; a consistent pattern across several good photos is closer to a real feature of your face."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can AI really judge attractiveness?",
+      "answer": "It can measure geometry, which is not the same as judging attractiveness. Human judgement of a face takes in expression, movement, style, skin, hair and personality — none of which a set of landmark points on one photo can capture. What the test offers is a transparent measurement of symmetry, proportion and golden-ratio geometry, to be curious about rather than to live by."
+    },
+    {
+      "question": "Why did my score change between photos?",
+      "answer": "Because the landmark points moved. Lighting, camera distance, head angle and photo quality all shift where the points land, and the score is computed from those points. The section above lists exactly what moves them and how to take a photo that scores reliably."
+    },
+    {
+      "question": "Does my photo leave my device?",
+      "answer": "No. The test runs entirely in your browser: the photo you add or take is analysed on your device and never sent to a server, so there is nothing uploaded, stored or shared, and no account is involved."
+    },
+    {
+      "question": "What is a good score?",
+      "answer": "There is no pass mark. The number is a geometric measurement on the 0–100 scale, and the full attractiveness scale page explains how the bands, percentiles and one-to-ten translations relate to it. Treat it as entertainment: a low score from one photo usually says more about the photo than the face."
+    }
+  ]
+}

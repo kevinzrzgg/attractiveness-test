@@ -134,6 +134,7 @@ export default function Page({ content, config }: { content: PageContent; config
             ))}
           </p>
         ) : null}
+        <p className="at-fine">Related: <a href="/ai-attractiveness-test/">how AI judges facial attractiveness, step by step</a></p>
       </DocPage>
       {primary ? (
         <Closing id="score-your-face" title={primary.label} action={<a className="ss-primary" href={primary.href}>{primary.label}</a>} />

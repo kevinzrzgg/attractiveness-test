@@ -408,6 +408,17 @@
       "copyContractRef": "copy:a7e014793320bc4b3355f505b3aff1c79a5de0270fc4d627607b73b1dc27f77c",
       "verdict": "not_applicable",
       "lastModified": "2026-12-30"
+    },
+    {
+      "path": "/ai-attractiveness-test/",
+      "contentKey": "ai-attractiveness-test",
+      "role": "guide",
+      "title": "AI Attractiveness Test: How AI Rates a Face",
+      "description": "How an AI attractiveness test scores a face from landmark points, what it measures and cannot judge, then a free on-device test for your own photo.",
+      "index": true,
+      "navLabel": "AI attractiveness test",
+      "lastModified": "2026-12-30",
+      "canonical": "/ai-attractiveness-test/"
     }
   ],
   "nav": [
@@ -1400,6 +1411,10 @@
         {
           "label": "What Is an Attractiveness Test",
           "href": "/what-is-an-attractiveness-test/"
+        },
+        {
+          "label": "AI Attractiveness Test",
+          "href": "/ai-attractiveness-test/"
         }
       ]
     },

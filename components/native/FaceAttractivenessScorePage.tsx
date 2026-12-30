@@ -96,7 +96,7 @@ export default function Page({ content, config }: { content: PageContent; config
       ) : null}
       <Faq items={content.faq} title="Questions" lead="Short answers about a face attractiveness score." />
       <p className="at-fine">
-        Related: <a href="/face-measurements/">the four measurements the score reads, and what each one means</a>
+        Related: <a href="/face-measurements/">the four measurements the score reads, and what each one means</a> · <a href="/ai-attractiveness-test/">how AI judges facial attractiveness</a>
       </p>
     </PageShell>
   );
