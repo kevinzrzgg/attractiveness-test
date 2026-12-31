@@ -15,6 +15,9 @@ export type UiStrings = {
   start: string;
   startNotReady: string;
   startHint: string;
+  resultEmpty: string;
+  sampleResult: string;
+  sampleResultNote: string;
   working: string;
   loadingModel: string;
   detecting: string;
@@ -63,6 +66,9 @@ const en: Omit<UiStrings, "language" | "t"> = {
   start: "Rate my face",
   startNotReady: "Add your photo first",
   startHint: "Add a photo to start",
+  resultEmpty: "Your result lands here: a score out of 100 with symmetry, proportion and golden-ratio subscores, drawn on your photo.",
+  sampleResult: "Sample result",
+  sampleResultNote: "— from the demo photo. Upload your own photo for your own score.",
   working: "Working",
   loadingModel: "Loading the face model (about 14 MB, once)",
   detecting: "Finding the face and its 478 points",

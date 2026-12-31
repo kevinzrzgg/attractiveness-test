@@ -308,15 +308,8 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
   }
 
   const main = m ? (mode === "symmetry" ? m.symmetry : mode === "golden" ? m.golden : m.score) : 0;
-  // The idle phase shows the tool's own sample result, rendered on the server,
-  // so a visitor sees what comes back before uploading; the sample stays
-  // clearly labelled and separate from the customer's own upload and result.
-  const sample =
-    mode === "symmetry"
-      ? { main: 84, symmetry: 84, proportion: 78, golden: 71 }
-      : mode === "golden"
-        ? { main: 71, symmetry: 81, proportion: 69, golden: 71 }
-        : { main: 74, symmetry: 81, proportion: 69, golden: 71 };
+  // The result area holds only the visitor's own result: an example appears
+  // there once they press the sample button, labelled as the demo's.
   const sub = (label: string, v: number, note: string) => (
     <div>
       <div className="at-sub">
@@ -371,36 +364,24 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
             style={{ position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", whiteSpace: "nowrap", border: 0 }}
           />
           <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap", marginTop: 14 }}>
-            <PrimaryAction
-              data-jtbd-action="start"
-              disabled={phase === "working"}
-              onClick={() => void start()}
-              hint={phase !== "success" && !src ? ui.startHint : undefined}
-            >
-              {phase === "success" ? ui.tryAnother : phase === "guidance" ? ui.chooseAnother : src ? ui.start : ui.startNotReady}
-            </PrimaryAction>
+            {/* The upload area is the one first move; the start button joins it once a photo is there. */}
+            {src ? (
+              <PrimaryAction
+                data-jtbd-action="start"
+                disabled={phase === "working"}
+                onClick={() => void start()}
+              >
+                {phase === "success" ? ui.tryAnother : phase === "guidance" ? ui.chooseAnother : ui.start}
+              </PrimaryAction>
+            ) : null}
             <button type="button" className="at-sample" data-sample-photo data-shipsite-sample onClick={() => void useSample()} disabled={phase === "working"}>
               {phase === "working" && !src ? ui.sampleLoading : ui.sample}
             </button>
           </div>
         </div>
-        <div className="ss-tool-part" data-tool-output={phase === "success" || phase === "guidance" || (phase === "idle" && !src) ? "" : undefined} aria-live="polite">
+        <div className="ss-tool-part" data-tool-output={phase === "success" || phase === "guidance" ? "" : undefined} aria-live="polite">
           {phase === "idle" && !src ? (
-            <div className="at-result" data-shipsite-sample-output>
-              <p className="at-fine" style={{ marginTop: 0 }}>
-                <b>Sample result</b> — what the tool returns for its demo photo. Upload your own photo for your own score.
-              </p>
-              <p className="at-band">{ui.verdictBand(sample.main)}</p>
-              <div className="at-reading">
-                <Dial score={sample.main} ui={ui} />
-                <div className="at-subs">
-                  {sub(ui.symmetry, sample.symmetry, ui.symmetryNote)}
-                  {sub(ui.proportion, sample.proportion, ui.proportionNote)}
-                  {sub(ui.golden, sample.golden, ui.goldenNote)}
-                </div>
-              </div>
-              <p className="at-fine" style={{ marginTop: 8 }}>{ui.entertainmentOnly}</p>
-            </div>
+            <p className="at-fine" data-state="empty" style={{ margin: 0 }}>{ui.resultEmpty}</p>
           ) : null}
           {phase === "working" ? (
             <div className="at-progress" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress} aria-label={ui.working}>
@@ -420,7 +401,8 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
             </div>
           ) : null}
           {phase === "success" && m ? (
-            <div className="at-result">
+            <div className="at-result" data-shipsite-sample-output={isSample ? "" : undefined}>
+              {isSample ? <p className="at-fine" style={{ marginTop: 0 }}><b>{ui.sampleResult}</b> {ui.sampleResultNote}</p> : null}
               <p className="at-band">{ui.verdictBand(main)}</p>
               <div className="at-reading">
                 <Dial score={main} ui={ui} />
