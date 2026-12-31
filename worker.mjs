@@ -19,7 +19,9 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
-import { handleApi } from "./backend/api.mjs";
+import { handleApi, fulfillStripeEvent } from "./backend/api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -240,12 +242,14 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname.startsWith("/api/")) {
+      // The platform's broker sign-in and payment relay come first; each returns null when
+      // it is not bound, and the site's own handlers then answer as before.
+      const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+      if (authResponse) return withApiHeaders(authResponse, request, env);
+      const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+      if (relayResponse) return withApiHeaders(relayResponse, request, env);
       const api = await handleApi(request, env);
-      const apiHeaders = new Headers(api.headers);
-      apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
-      apiHeaders.set("X-Content-Type-Options", "nosniff");
-      if (env.SHIPSITE_ENVIRONMENT !== "preview") apiHeaders.set("X-Frame-Options", "DENY");
-      return new Response(api.body, { status: api.status, statusText: api.statusText, headers: apiHeaders });
+      return withApiHeaders(api, request, env);
     }
     // Static public pages on the www twin of the canonical host move to the
     // canonical URL; API, payment, auth and preview never redirect (see
@@ -303,3 +307,14 @@ export default {
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };
+
+/** The transport headers every API answer carries (production also denies framing). */
+function withApiHeaders(response, request, env) {
+  const apiHeaders = new Headers(response.headers);
+  if (new URL(request.url).protocol === "https:") apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+  apiHeaders.set("X-Content-Type-Options", "nosniff");
+  if (env.SHIPSITE_ENVIRONMENT === "production") apiHeaders.set("X-Frame-Options", "DENY");
+  if (env.SHIPSITE_ENVIRONMENT === "preview") apiHeaders.set("X-Robots-Tag", "noindex, nofollow");
+  if (env.CF_VERSION_METADATA?.id) apiHeaders.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers: apiHeaders });
+}

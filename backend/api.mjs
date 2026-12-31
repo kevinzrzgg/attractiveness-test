@@ -2,6 +2,7 @@
 // one-time report packs), friend codes and the contact form. Nothing here ever
 // sees a photo or a score: those stay on the visitor's device.
 import { composeReport, readVector } from "./report.mjs";
+import { createStripeFulfillment } from "./stripe-fulfill.mjs";
 
 const SITE = (env) => (env.NEXT_PUBLIC_SITE_URL ?? "http://localhost").replace(/\/$/, "");
 
@@ -118,6 +119,35 @@ async function currentUser(request, env) {
       .bind(await sha256(token), new Date().toISOString())
       .first();
     return user ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/** A session the platform's auth module wrote: shipsite_session cookie -> SHA-256 -> shipsite_sessions. */
+async function brokerSession(request, env) {
+  const token = readCookie(request, "shipsite_session");
+  if (!token || !env.DB) return null;
+  try {
+    const row = await env.DB.prepare("SELECT id, user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ? LIMIT 1")
+      .bind(await sha256(token)).first();
+    if (!row) return null;
+    const expires = Date.parse(String(row.expires_at ?? ""));
+    if (!Number.isFinite(expires) || expires <= Date.now()) return null;
+    let name = null, picture = null, siteUserId = null;
+    for (const table of ["shipsite_auth_identities", "shipsite_bridge_identities"]) {
+      try {
+        const identity = await env.DB.prepare(`SELECT user_sub, email, name, picture FROM ${table} WHERE user_sub = ? LIMIT 1`).bind(row.user_sub).first();
+        if (identity) { name = identity.name || name; picture = identity.picture || picture; siteUserId = siteUserId ?? identity.user_id ?? null; break; }
+      } catch { /* layout optional */ }
+    }
+    if (!siteUserId && row.user_email) {
+      try {
+        const site = await env.DB.prepare("SELECT id FROM users WHERE email = ? LIMIT 1").bind(row.user_email).first();
+        siteUserId = site?.id ?? null;
+      } catch { /* users table optional */ }
+    }
+    return { email: row.user_email ?? null, name, picture, siteUserId };
   } catch {
     return null;
   }
@@ -379,15 +409,46 @@ const routes = {
     return redirect(next, 302, { "Set-Cookie": [cookie("at_session", sessionToken, 30 * 86400), "at_oauth=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"] });
   },
 
+  // Fallbacks for when the platform's auth module is not bound: they read the sessions the
+  // module wrote (shipsite_sessions, keyed by the SHA-256 of the shipsite_session cookie), so a
+  // session stays valid across a binding change. Plan comes from the account's own paid orders.
   "auth/me": async (request, env, url) => {
     const user = await currentUser(request, env);
-    return json(200, { user: user ? { id: user.id, email: user.email, name: user.name } : null });
+    const broker = user ? null : await brokerSession(request, env);
+    if (!user && !broker) return json(401, { signedIn: false, user: null });
+    const id = user?.id ?? broker?.siteUserId ?? null;
+    const email = user?.email ?? broker?.email ?? null;
+    let plan = "free";
+    let subscription = false;
+    if (id && env.DB) {
+      try {
+        const paid = await env.DB.prepare("SELECT plan, status FROM orders WHERE user_id = ? ORDER BY created_at DESC LIMIT 1").bind(id).first();
+        if (paid && paid.status === "paid" && PLANS[paid.plan]) {
+          plan = paid.plan;
+          subscription = paid.plan !== "credit-pack";
+        }
+      } catch { /* plan table optional */ }
+    }
+    return json(200, {
+      signedIn: true,
+      user: { id, email, name: user?.name ?? broker?.name ?? null, picture: broker?.picture ?? null },
+      plan,
+      subscription,
+    });
   },
 
   "auth/logout": async (request, env, url) => {
     const user = await currentUser(request, env);
     if (user && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(user.session_id).run();
-    return json(200, { ok: true }, { "Set-Cookie": "at_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0" });
+    const brokerToken = readCookie(request, "shipsite_session");
+    if (brokerToken && env.DB) {
+      try {
+        await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(await sha256(brokerToken)).run();
+      } catch { /* table absent when the module never ran */ }
+    }
+    const cleared = ["shipsite_session", "shipsite_session_hint"].map((n) => cookie(n, "", 0)).concat(cookie("at_session", "", 0));
+    if (wantsPage(request)) return redirect(SITE(env) + "/", 303, { "Set-Cookie": cleared });
+    return json(200, { ok: true }, { "Set-Cookie": cleared });
   },
 
   "pay/status": async (request, env) => {
@@ -486,6 +547,16 @@ const routes = {
 
   "pay/webhook": async (request, env, url) => {
     const raw = await request.text();
+    // Stripe events are verified against this site's own signing secret, then fulfilled by the
+    // same shared path the verified relay uses. Everything else is the store's signed webhook.
+    if (request.headers.get("Stripe-Signature")) {
+      if (!env.STRIPE_WEBHOOK_SECRET) return json(503, { received: false, error: "stripe_webhook_not_configured" });
+      if (!(await verifyStripeSignature(env.STRIPE_WEBHOOK_SECRET, request.headers.get("Stripe-Signature"), raw))) return json(400, { error: "invalid_signature" });
+      let event;
+      try { event = JSON.parse(raw); } catch { return json(400, { error: "invalid_json" }); }
+      const result = await fulfillStripeEvent(event, env);
+      return result?.received ? json(200, { received: true }) : json(503, { received: false, error: result?.error ?? "fulfillment_unconfirmed" });
+    }
     const header = request.headers.get("X-Waffo-Signature") ?? "";
     const parts = Object.fromEntries(header.split(",").map((p) => p.trim().split("=")).filter((p) => p.length === 2));
     if (!(await waffoVerify(env, parts.t ?? "", parts.v1 ?? "", raw))) return json(400, { error: "invalid_signature" });
@@ -762,17 +833,37 @@ async function waffoVerify(env, t, v1, raw) {
   return false;
 }
 
-/** Marks a refunded Waffo order refunded exactly once, keyed by the refund's own id. */
+/** Marks a refunded order (store or Stripe) refunded exactly once, keyed by the refund's own id. Returns false when already seen. */
 async function refundOrder(env, order) {
   const refundId = String(order?.refundId ?? order?.id ?? "");
-  if (!refundId || !env.DB) return;
+  if (!refundId || !env.DB) return false;
   try {
     await env.DB.prepare("INSERT INTO webhook_events (id) VALUES (?)").bind(`waffo_refund_${refundId}`).run();
   } catch {
-    return;
+    return false;
   }
-  await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE stripe_session_id = ?").bind(String(order?.id ?? "")).run();
+  // A Stripe refund names the charge or payment intent, not the checkout session: match those too.
+  const ids = [order?.id, order?.charge, order?.paymentIntent].map(String).filter((v) => v && v !== "undefined");
+  for (const id of ids) {
+    await env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE stripe_session_id = ? AND status = 'paid'").bind(id).run();
+  }
+  return true;
 }
+
+/** Stripe webhook signatures: "t=<ts>,v1=<hex HMAC-SHA256 of `${t}.${payload}`>", tolerated within five minutes. */
+async function verifyStripeSignature(secret, header, payload) {
+  if (!secret || !header) return false;
+  const parts = Object.fromEntries(header.split(",").map((p) => p.trim().split("=")).filter((p) => p.length === 2));
+  const t = parts.t ?? "";
+  if (!t || Math.abs(Date.now() - Number(t)) > 5 * 60_000) return false;
+  const expected = await hmacSha256(secret, `${t}.${payload}`);
+  const given = (header.match(/v1=([0-9a-fA-F]+)/g) ?? []).map((m) => m.slice(3).toLowerCase());
+  return given.some((sig) => sig.length === expected.length && sig.split("").every((c, i) => c === expected[i]));
+}
+
+// The one fulfilment path for verified Stripe events (webhook and relay).
+const fulfillStripeEvent = createStripeFulfillment({ grantOrder, refundOrder, planKnown: (id) => Boolean(PLANS[id]), isSubscription: (id) => id !== "credit-pack" });
+export { fulfillStripeEvent };
 
 function safeNext(env, next) {
   if (!next) return "/report/";
