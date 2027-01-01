@@ -148,6 +148,18 @@ a:hover { color: var(--moss-hover); }
 
 .at-tool .ss-tool-body { gap: var(--space-m, 20px); }
 
+/* the empty tool's one primary action: the photo input, solid accent */
+.at-tool .at-photo-input {
+  background: var(--coral);
+  border: 0;
+  color: #fff;
+}
+.at-tool .at-photo-input:hover { background: var(--coral-hover); color: #fff; }
+.at-tool .at-photo-input:active,
+.at-tool .at-photo-input[data-over] { background: var(--coral-active); color: #fff; }
+.at-tool .at-photo-input .at-hint { color: rgba(255, 255, 255, 0.85); }
+.at-tool .at-photo-input:focus-visible { outline-color: var(--ink); }
+
 /* photo stage: the one dark surface on the page, so the caliper lines read */
 .at-stage {
   position: relative;

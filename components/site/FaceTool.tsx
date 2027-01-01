@@ -343,7 +343,7 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
               aria-label={ui.choosePhotoVerb}
               onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
             >
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#c8394f" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="12" cy="12" r="3.2" /><path d="M12 9.5V6M10.4 7.4 12 6l1.6 1.4" /></svg>
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="12" cy="12" r="3.2" /><path d="M12 9.5V6M10.4 7.4 12 6l1.6 1.4" /></svg>
               <span style={{ fontWeight: 600 }}>{ui.choosePhoto}</span>
               <p className="at-hint">{ui.dropHint}</p>
             </div>
