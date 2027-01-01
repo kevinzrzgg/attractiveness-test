@@ -195,7 +195,12 @@ export function AccountAreaView({ account, layout = "menu", labels, planName, pr
   const [retryTo, setRetryTo] = useState("/");
   const menuId = useId();
   const root = useRef<HTMLDivElement | null>(null);
-  useEffect(() => { setHere(`${window.location.pathname}${window.location.search}`); }, []);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const hadError = SIGN_IN_ERRORS.has(params.get("error") ?? "");
+    if (hadError) params.delete("error"); // never come back to a page that still carries the error
+    setHere(`${window.location.pathname}${params.size ? `?${params}` : ""}`);
+  }, []);
   // A failed sign-in comes back as ?error=… (the callback redirects to the page with the error).
   // "Try again" re-runs the flow with returnTo = the ?next/?returnTo the callback passed on, else
   // this page without the error param, so the visitor lands where sign-in was meant to take them.

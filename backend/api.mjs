@@ -35,7 +35,16 @@ const redirect = (location, status = 302, headers = {}) => {
   }
   return new Response(null, { status, headers: h });
 };
-const errorPage = (env, message) => redirect(`/?error=${encodeURIComponent(message)}`);
+// A failed sign-in returns the visitor to the page they signed in from, marked ?error=…
+// (AccountArea renders that as an inline message with a Retry button) — never a silent
+// redirect to the home page. Routes without a known origin keep the home-page fallback.
+const errorPage = (env, message, next = "/") => {
+  const target = safeNext(env, next);
+  return redirect(`${target}${target.includes("?") ? "&" : "?"}error=${encodeURIComponent(message)}`, 302);
+};
+// UTF-8-safe base64url, for the short return path carried inside the signed OAuth state.
+const b64urlEncode = (value) => btoa(String.fromCharCode(...new TextEncoder().encode(value))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const b64urlDecode = (value) => new TextDecoder().decode(Uint8Array.from(atob(value.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)));
 
 export function apiRoute(method, pathname) {
   if (pathname === "/api/auth/config" && method === "GET") return "auth/config";
@@ -355,7 +364,9 @@ const routes = {
     // Self-verifying state (chg_ux_a697a504c83fdd26): the callback checks the HMAC of the nonce
     // against GOOGLE_CLIENT_SECRET, so a missing or unreadable at_oauth cookie no longer fails
     // the sign-in. The nonce embeds its issue time; states older than 10 minutes are rejected.
-    const nonce = `${Date.now()}.${randomToken(8)}`;
+    // The return path rides in the nonce (covered by the same HMAC), so the callback brings the
+    // visitor back to the page they signed in from even when the at_oauth cookie was lost.
+    const nonce = `${Date.now()}.${randomToken(8)}.${b64urlEncode(next)}`;
     const state = `${nonce}.${await hmacSha256(env.GOOGLE_CLIENT_SECRET, nonce)}`;
     const target = `https://accounts.google.com/o/oauth2/v2/auth?${new URLSearchParams({
       client_id: env.GOOGLE_CLIENT_ID,
@@ -383,28 +394,34 @@ const routes = {
     const sigDot = state.lastIndexOf(".");
     const nonce = sigDot > 0 ? state.slice(0, sigDot) : null;
     const signature = sigDot > 0 ? state.slice(sigDot + 1) : null;
-    const issuedAt = nonce ? Number(nonce.split(".")[0]) : NaN;
+    const nonceParts = nonce ? nonce.split(".") : [];
+    const issuedAt = nonceParts.length ? Number(nonceParts[0]) : NaN;
+    // base64url never contains a dot, so a third part can only be the signed return path.
+    let stateNext = null;
+    try { stateNext = nonceParts.length > 2 ? b64urlDecode(nonceParts[2]) : null; } catch { stateNext = null; }
     const verified = Boolean(
       nonce && signature && nonce.includes(".") && Number.isFinite(issuedAt) &&
       Date.now() - issuedAt <= 600_000 &&
       (await hmacSha256(env.GOOGLE_CLIENT_SECRET, nonce)) === signature,
     );
     const matchedCookie = Boolean(state && cookieState && state === cookieState);
-    if (!verified && !matchedCookie) return wantsPage(request) ? errorPage(env, "sign_in_expired") : json(400, { error: "sign_in_expired" });
-    const next = nextFromCookie ?? "/";
+    if (!verified && !matchedCookie) return wantsPage(request) ? errorPage(env, "sign_in_expired", nextFromCookie ?? "/") : json(400, { error: "sign_in_expired" });
+    const next = stateNext ?? nextFromCookie ?? "/";
     const code = url.searchParams.get("code");
-    if (!code) return wantsPage(request) ? errorPage(env, "sign_in_cancelled") : json(400, { error: "missing_code" });
+    if (!code) return wantsPage(request) ? errorPage(env, "sign_in_cancelled", next) : json(400, { error: "missing_code" });
     const token = await fetch("https://oauth2.googleapis.com/token", {
       method: "POST",
       headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({ code, client_id: env.GOOGLE_CLIENT_ID, client_secret: env.GOOGLE_CLIENT_SECRET, redirect_uri: `${SITE(env)}/api/auth/google/callback`, grant_type: "authorization_code" }).toString(),
     }).then((r) => r.json());
-    if (!token.id_token) return wantsPage(request) ? errorPage(env, "sign_in_failed") : json(502, { error: "token_exchange_failed" });
+    if (!token.id_token) return wantsPage(request) ? errorPage(env, "sign_in_failed", next) : json(502, { error: "token_exchange_failed" });
     const claims = JSON.parse(atob(token.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
     const now = new Date();
     const expires = new Date(now.getTime() + 30 * 86400_000);
     const sessionToken = randomToken();
-    if (!env.DB) return json(503, { error: "database_not_configured" });
+    // Google accepted the visitor; a missing database is a failed sign-in, answered on the page
+    // they came from (inline message + Retry), not a bare JSON error mid-redirect.
+    if (!env.DB) return wantsPage(request) ? errorPage(env, "sign_in_failed", next) : json(503, { error: "database_not_configured" });
     const userId = `u_${(await sha256(claims.sub)).slice(0, 12)}`;
     await env.DB.prepare("INSERT INTO users (id, google_sub, email, name, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET email = excluded.email, name = excluded.name")
       .bind(userId, claims.sub, claims.email ?? "", claims.name ?? "", now.toISOString()).run();
