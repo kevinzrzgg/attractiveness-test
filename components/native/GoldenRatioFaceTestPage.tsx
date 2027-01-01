@@ -75,6 +75,8 @@ export default function Page({ content, config }: { content: PageContent; config
       <Faq items={content.faq} title={faqSection?.title} lead={faqSection?.body} />
       <p className="at-fine">
         Related: <a href="/face-measurements/">the four measurements the score reads from a photo</a>
+        {" · "}
+        <a href="/new-page/">facial thirds calculator</a>
       </p>
       <BackToTool
         id="start-now"

@@ -101,6 +101,29 @@
       "lastModified": "2026-12-30"
     },
     {
+      "path": "/new-page/",
+      "contentKey": "new-page",
+      "title": "Facial Thirds Calculator: Check Three Equal Bands on Your Photo",
+      "description": "A facial thirds calculator draws the hairline, brow, nose-base and chin lines on your photo and checks whether the three bands are equal length. Free, on your device.",
+      "index": true,
+      "canonical": "/new-page/",
+      "navLabel": "Facial Thirds",
+      "role": "tool",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/new-page/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": ["ready"],
+      "requiredActions": ["navigate_context", "follow_contextual_cta"],
+      "copyContractRef": null,
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-30"
+    },
+    {
       "path": "/face-measurements/",
       "contentKey": "face-measurements",
       "title": "Attractiveness Test: Face Measurements, What Gets Measured on a Photo",
@@ -1379,6 +1402,10 @@
         {
           "label": "Golden Ratio Test",
           "href": "/golden-ratio-face-test/"
+        },
+        {
+          "label": "Facial Thirds",
+          "href": "/new-page/"
         }
       ]
     },

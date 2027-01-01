@@ -9,7 +9,7 @@ import { uiStringsFor, type UiStrings } from "@/lib/ui-strings";
 import { OfferCard } from "@/components/Paywall";
 import { useAccount } from "@/components/AccountArea";
 
-export type FaceMode = "attractiveness" | "symmetry" | "golden";
+export type FaceMode = "attractiveness" | "symmetry" | "golden" | "thirds";
 
 /** "guidance" is the PRD's photo_guidance_shown: the photo cannot be measured, so the tool says why and what to change. */
 type Phase = "idle" | "working" | "success" | "guidance" | "error";
@@ -64,7 +64,30 @@ function Overlay({ points, m, mode }: { points: Landmarks; m: FaceMeasure; mode:
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
       {/* centre line: roll-corrected face axis */}
       <line x1={(m.centre.x)*100} y1={(m.centre.y)*100} x2={(m.centre.x+m.centre.dx)*100} y2={(m.centre.y+m.centre.dy)*100} stroke="#c8394f" strokeWidth={0.5} strokeDasharray="2 1.5" vectorEffect="non-scaling-stroke" />
-      {mode !== "golden"
+      {mode === "thirds" ? (
+        <g>
+          {(() => {
+            const browY = ((points[70].y + points[300].y) / 2) * 100;
+            const ys = [points[10].y * 100, browY, points[2].y * 100, points[152].y * 100];
+            const names = ["Upper", "Middle", "Lower"];
+            const total = Math.max(ys[3] - ys[0], 0.001);
+            return names.map((name, i) => {
+              const y1 = ys[i];
+              const y2 = ys[i + 1];
+              const share = ((y2 - y1) / total) * 100;
+              return (
+                <g key={name}>
+                  <line x1="18" y1={y1} x2="82" y2={y1} stroke="#c8394f" strokeWidth="0.55" vectorEffect="non-scaling-stroke" />
+                  {i === 2 ? <line x1="18" y1={y2} x2="82" y2={y2} stroke="#c8394f" strokeWidth="0.55" vectorEffect="non-scaling-stroke" /> : null}
+                  <text x="84" y={(y1 + y2) / 2} fontSize="3.1" fill="#1c1714" fontWeight="700">{name}</text>
+                  <text x="84" y={(y1 + y2) / 2 + 3.2} fontSize="2.4" fill="#1c1714">{share.toFixed(0)}%</text>
+                </g>
+              );
+            });
+          })()}
+        </g>
+      ) : null}
+      {mode !== "golden" && mode !== "thirds"
         ? pairIdx().map(({ p, ab }, i) =>
             ab ? (
               <g key={i}>
@@ -75,13 +98,13 @@ function Overlay({ points, m, mode }: { points: Landmarks; m: FaceMeasure; mode:
             ) : null,
           )
         : null}
-      {mode !== "symmetry"
+      {mode !== "symmetry" && mode !== "thirds"
         ? m.ratios.map((r, i) => {
             const ab = ratioLines[i];
             return ab ? line(ab[0], ab[1], r.deviation < 0.3 ? "#3f5d54" : "#c8394f", 0.45, "3 2", `r${i}`) : null;
           })
         : null}
-      {mode !== "golden"
+      {mode !== "golden" && mode !== "thirds"
         ? [10, 168, 8, 152].map((pt, i) => (i < 3 ? line(pt, [168, 8, 152][i], "#ffffff", 0.2, "1 2", `t${i}`) : null))
         : null}
     </svg>
@@ -307,7 +330,7 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
     void takeFile(e.dataTransfer.files?.[0]);
   }
 
-  const main = m ? (mode === "symmetry" ? m.symmetry : mode === "golden" ? m.golden : m.score) : 0;
+  const main = m ? (mode === "symmetry" ? m.symmetry : mode === "golden" ? m.golden : mode === "thirds" ? m.proportion : m.score) : 0;
   // The result area holds only the visitor's own result: an example appears
   // there once they press the sample button, labelled as the demo's.
   const sub = (label: string, v: number, note: string) => (
@@ -406,26 +429,43 @@ export default function FaceTool({ mode, sampleSrc, toolId, lead }: { mode: Face
               <p className="at-band">{ui.verdictBand(main)}</p>
               <div className="at-reading">
                 <Dial score={main} ui={ui} />
-                <div className="at-subs">
-                  {sub(ui.symmetry, m.symmetry, ui.symmetryNote)}
-                  {sub(ui.proportion, m.proportion, ui.proportionNote)}
-                  {sub(ui.golden, m.golden, ui.goldenNote)}
-                </div>
+[read earlier in this turn and set aside: the new_text you sent to edit_file, 947 characters. read_output("t3.55.args") reads it again, and read_file reads a file as it is now]
               </div>
+              {mode === "thirds" && m.thirds.length === 3 ? (
+                <ul className="at-notes" style={{ marginTop: 16 }}>
+                  <li>{ui.thirdsBands}</li>
+                  <li>
+                    {(() => {
+                      const sum = m.thirds.reduce((s, x) => s + x.length, 0) || 1;
+                      const share = (name: string) => `${((m.thirds.find((t) => t.name === name)?.length ?? 0) / sum * 100).toFixed(0)}%`;
+                      return ui.thirdsLengths(share("upper"), share("middle"), share("lower"));
+                    })()}
+                  </li>
+                  <li>
+                    {Math.max(...m.thirds.map((t) => t.length)) / Math.min(...m.thirds.map((t) => t.length)) <= 1.12
+                      ? ui.thirdsEqual
+                      : ui.thirdsUnequal}
+                  </li>
+                </ul>
+              ) : null}
               <ul className="at-notes" style={{ marginTop: 16 }}>
                 {m.roll > 4 ? <li>{ui.tiltWarning}</li> : null}
                 {m.yaw > 0.5 ? <li>{ui.yawWarning}</li> : null}
                 {m.roll <= 4 && m.yaw <= 0.5 ? <li>{ui.goodPosing}</li> : null}
-                {mode !== "symmetry" && points
+                {mode !== "symmetry" && mode !== "thirds" && points
                   ? m.ratios.slice(0, 4).map((r) => (
                       <li key={r.id}>
                         {ui.names[r.label] ?? r.label}: <b>{r.value.toFixed(RATIO_DECIMALS)}</b> {ui.against} {r.target}
                       </li>
                     ))
                   : null}
-                {mode !== "golden" ? worstPairs(m, 2).map((p) => <li key={p.name}>{ui.leftRight(ui.names[p.name] ?? p.name, Math.round(p.l * 1000) / 10, Math.round(p.r * 1000) / 10)}</li>) : null}
+                {mode !== "golden" && mode !== "thirds" ? worstPairs(m, 2).map((p) => <li key={p.name}>{ui.leftRight(ui.names[p.name] ?? p.name, Math.round(p.l * 1000) / 10, Math.round(p.r * 1000) / 10)}</li>) : null}
               </ul>
-              <p className="at-fine" style={{ marginTop: 14 }}>{ui.drawnOnPhoto}. {ui.legendCentre} {ui.legendPairs}</p>
+              <p className="at-fine" style={{ marginTop: 14 }}>
+                {mode === "thirds"
+                  ? `${ui.drawnOnPhoto}. ${ui.thirdsBands}: hairline, brow, nose base and chin.`
+                  : `${ui.drawnOnPhoto}. ${ui.legendCentre} ${ui.legendPairs}`}
+              </p>
               <p className="at-fine" style={{ marginTop: 6 }}>{ui.entertainmentOnly}</p>
               <p style={{ marginTop: 12 }}>
                 <a
