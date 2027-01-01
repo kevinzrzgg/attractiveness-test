@@ -19,7 +19,10 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
-import { handleApi } from "./backend/api.mjs";
+import { handleApi, fulfillStripeEvent } from "./backend/api.mjs";
+// Platform kit, rewritten by the build: broker sign-in and the owner relay.
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -235,18 +238,29 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+function withApiHeaders(response, env) {
+  const headers = new Headers(response.headers);
+  headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+  headers.set("X-Content-Type-Options", "nosniff");
+  if (env.SHIPSITE_ENVIRONMENT !== "preview") headers.set("X-Frame-Options", "DENY");
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     if (new URL(request.url).pathname.startsWith("/api/")) {
+      // Broker sign-in first; the site's own handlers below stay the fallback
+      // while no bridge pair is bound. Never fall back after a broker error.
+      const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+      if (authResponse) return withApiHeaders(authResponse, env);
+      const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, env, e) });
+      if (relayResponse) return withApiHeaders(relayResponse, env);
       const api = await handleApi(request, env);
-      const apiHeaders = new Headers(api.headers);
-      apiHeaders.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
-      apiHeaders.set("X-Content-Type-Options", "nosniff");
-      if (env.SHIPSITE_ENVIRONMENT !== "preview") apiHeaders.set("X-Frame-Options", "DENY");
-      return new Response(api.body, { status: api.status, statusText: api.statusText, headers: apiHeaders });
+      return withApiHeaders(api, env);
     }
+
     // Static public pages on the www twin of the canonical host move to the
     // canonical URL; API, payment, auth and preview never redirect (see
     // publicHostRedirect — it returns null for everything uncertain).

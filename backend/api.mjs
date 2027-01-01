@@ -42,7 +42,7 @@ export function apiRoute(method, pathname) {
   if (pathname === "/api/auth/google/start" && method === "GET") return "auth/start";
   if (pathname === "/api/auth/google/callback" && method === "GET") return "auth/callback";
   if (pathname === "/api/auth/me" && method === "GET") return "auth/me";
-  if (pathname === "/api/auth/logout" && method === "POST") return "auth/logout";
+  if (pathname === "/api/auth/logout" && (method === "POST" || method === "GET")) return "auth/logout";
   if (pathname === "/api/pay/checkout" && method === "GET") return "pay/checkout";
   if (pathname === "/api/pay/return" && method === "GET") return "pay/return";
   if (pathname === "/api/pay/webhook" && method === "POST") return "pay/webhook";
@@ -117,7 +117,32 @@ async function currentUser(request, env) {
     )
       .bind(await sha256(token), new Date().toISOString())
       .first();
-    return user ?? null;
+    if (user) return user;
+  } catch { /* falls through to the broker session */ }
+  // A session the platform's sign-in module wrote (shipsite_sessions).
+  return brokerSessionUser(request, env);
+}
+
+async function brokerSessionUser(request, env) {
+  const token = readCookie(request, "shipsite_session");
+  if (!token || !env.DB) return null;
+  try {
+    return await env.DB.prepare(
+      "SELECT s.token_hash AS session_id, u.id AS id, s.user_email AS email, COALESCE(u.name, s.user_name) AS name, s.user_sub AS sub FROM shipsite_sessions s LEFT JOIN users u ON u.google_sub = s.user_sub WHERE s.token_hash = ? AND s.expires_at > ?",
+    )
+      .bind(await sha256(token), new Date().toISOString())
+      .first();
+    if (!row) return null;
+    // The platform's module keeps identities in its own table; this site's orders, credits
+    // and codes hang off users.id, so a broker-signed-in visitor gets the same users row
+    // the direct Google flow would have made (same id from the same Google sub).
+    let id = row.id;
+    if (!id) {
+      id = `u_${(await sha256(row.sub)).slice(0, 12)}`;
+      await env.DB.prepare("INSERT INTO users (id, google_sub, email, name, created_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET google_sub = excluded.google_sub")
+        .bind(id, row.sub, row.email ?? "", row.name ?? "", new Date().toISOString()).run();
+    }
+    return { session_id: row.session_id, id, email: row.email, name: row.name, sub: row.sub, picture: row.picture ?? null, broker: true };
   } catch {
     return null;
   }
@@ -225,6 +250,17 @@ async function grantOrder(env, order) {
   for (let i = 0; i < (plan.friendCodes ?? 0); i += 1) {
     statements.push(env.DB.prepare("INSERT INTO friend_codes (code, order_id, status, created_at) VALUES (?, ?, 'available', ?)").bind(friendCode(), orderId, now));
   }
+  if (order?.metadata?.order_id) {
+    // The checkout row written before the redirect (keyed by its durable order id) is the one
+    // that turns paid; a second row is only made when none was written.
+    statements[0] = env.DB.prepare("UPDATE orders SET status = 'paid', amount_usd = ?, stripe_session_id = ? WHERE id = ?").bind(paid, order.id, order.metadata.order_id);
+    statements[1] = env.DB.prepare("INSERT INTO orders (id, stripe_session_id, user_id, plan, amount_usd, status, created_at) SELECT ?, ?, ?, ?, ?, 'paid', ? WHERE NOT EXISTS (SELECT 1 FROM orders WHERE id = ?)").bind(
+      order.metadata.order_id, order.id, userId, planId, paid, now, order.metadata.order_id,
+    );
+  }
+  statements[2] = env.DB.prepare("INSERT INTO report_credits (id, user_id, order_id, plan, total, used, created_at) VALUES (?, ?, ?, ?, ?, 0, ?)").bind(
+    creditsId, userId, order?.metadata?.order_id ?? null, planId, plan.reports, now,
+  );
   await env.DB.batch(statements);
   return { ok: true };
 }
@@ -379,15 +415,34 @@ const routes = {
     return redirect(next, 302, { "Set-Cookie": [cookie("at_session", sessionToken, 30 * 86400), "at_oauth=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0"] });
   },
 
-  "auth/me": async (request, env, url) => {
+  // Fallback while no broker pair is bound (the platform's module answers these first once it
+  // is): reads the sessions the direct Google flow writes and the shipsite_sessions rows the
+  // platform's module wrote, and keeps both valid.
+  "auth/me": async (request, env) => {
     const user = await currentUser(request, env);
-    return json(200, { user: user ? { id: user.id, email: user.email, name: user.name } : null });
+    if (!user) return json(401, { signedIn: false, user: null, plan: "free", subscription: false });
+    let tier = "free";
+    let subscription = false;
+    if (env.DB) {
+      const credits = await env.DB.prepare("SELECT COALESCE(SUM(total - used), 0) AS remaining FROM report_credits WHERE user_id = ?").bind(user.id).first();
+      const last = await env.DB.prepare("SELECT plan FROM orders WHERE user_id = ? AND status = 'paid' ORDER BY created_at DESC LIMIT 1").bind(user.id).first();
+      if (Number(credits?.remaining ?? 0) > 0) tier = last?.plan ?? "free";
+      subscription = Boolean(tier !== "free" && /-(monthly|annual)$/.test(last?.plan ?? ""));
+    }
+    return json(200, { signedIn: true, user: { id: user.id, email: user.email, name: user.name, picture: user.picture ?? null }, plan: tier, subscription });
   },
 
-  "auth/logout": async (request, env, url) => {
+  "auth/logout": async (request, env) => {
     const user = await currentUser(request, env);
-    if (user && env.DB) await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(user.session_id).run();
-    return json(200, { ok: true }, { "Set-Cookie": "at_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0" });
+    if (user && env.DB) {
+      if (user.broker) await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token_hash = ?").bind(user.session_id).run();
+      else await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(user.session_id).run();
+    }
+    const clear = (name) => `${name}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+    const headers = { "Set-Cookie": ["shipsite_session", "shipsite_session_hint", "at_session", "at_oauth"].map(clear) };
+    // A browser navigation lands on the home page signed out; the page's own fetch gets JSON.
+    if (wantsPage(request)) return redirect("/", 303, headers);
+    return json(200, { ok: true, signedIn: false }, headers);
   },
 
   "pay/status": async (request, env) => {
@@ -433,6 +488,9 @@ const routes = {
       if (Number(paidBefore?.n ?? 0) === 0) appliedOffer = offerId;
     }
     const couponId = appliedOffer ? env.WAFFO_COUPON_PRO_FIRST_MONTH_2 : undefined;
+    // The durable local order id travels in the session metadata (order_id) so a webhook can be
+    // matched to this exact checkout, never to the last pending row.
+    const orderId = `ord_${randomToken(8)}`;
     const session = await waffoAction(env, "/v1/actions/checkout/create-session", {
       productId: productFor(env, planId),
       couponId: couponId || undefined,
@@ -446,6 +504,8 @@ const routes = {
         shipsite_tier_id: planId,
         shipsite_plan: planId,
         shipsite_offer: appliedOffer || undefined,
+        order_id: orderId,
+        client_reference_id: orderId,
         user_id: user.id,
         store_id: env.WAFFO_STORE_ID ?? "",
       },
@@ -456,7 +516,6 @@ const routes = {
       throw Object.assign(new Error("checkout_session_failed"), { status: 502 });
     }
     if (env.DB) {
-      const orderId = `ord_${randomToken(8)}`;
       // orq_r1wz9gkvai: the pending order carries its expiry (3600s, the hosted session's own
       // window) and, only when the visitor explicitly opted in, the email a reminder may use.
       await env.DB.prepare("INSERT INTO orders (id, stripe_session_id, user_id, plan, amount_usd, status, created_at, expires_at, recovery_email, recovery_consent) VALUES (?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?)")
@@ -485,6 +544,9 @@ const routes = {
   },
 
   "pay/webhook": async (request, env, url) => {
+    // Stripe events (direct endpoint or the owner's relay) are verified here and fulfilled by the
+    // shared fulfillStripeEvent; Waffo's own signed webhooks stay on the handler below.
+    if (request.headers.get("Stripe-Signature")) return stripeWebhook(request, env);
     const raw = await request.text();
     const header = request.headers.get("X-Waffo-Signature") ?? "";
     const parts = Object.fromEntries(header.split(",").map((p) => p.trim().split("=")).filter((p) => p.length === 2));
@@ -783,4 +845,208 @@ function safeNext(env, next) {
   } catch {
     return "/report/";
   }
+}
+
+// ---------------------------------------------------------------------------
+// Stripe fulfilment shared by /api/pay/webhook and the platform's relay mount.
+// fulfillStripeEvent receives an ALREADY VERIFIED event: no signature, secret or
+// header is read here. It grants only from this site's own D1 records matched to the
+// event's order id, buyer, tier, currency and amount, once per order and per event id,
+// and answers {received:true} only after every write committed; a failure throws so
+// Stripe retries. Unrelated or mismatched notifications are acknowledged without a grant.
+// ---------------------------------------------------------------------------
+
+const STRIPE_IGNORED_KEY = "stripe_ignored_";
+
+function stripeResult(result) {
+  if (result instanceof Response) return result;
+  if (result === false || result?.received === false) return json(503, { received: false, error: result?.error ?? "fulfillment_failed" });
+  return json(200, { received: true, ...result });
+}
+
+/** /api/pay/webhook for Stripe: verifies Stripe-Signature with STRIPE_WEBHOOK_SECRET, then fulfils. */
+async function stripeWebhook(request, env) {
+  const raw = await request.text();
+  const secret = env.STRIPE_WEBHOOK_SECRET;
+  if (!secret) return json(503, { error: "webhook_secret_missing", received: false });
+  const parts = Object.fromEntries((request.headers.get("Stripe-Signature") ?? "").split(",").map((piece) => piece.trim().split("=")).filter((piece) => piece.length === 2));
+  const t = parts.t ?? "";
+  const expected = (parts.v1 ?? "").toLowerCase();
+  const age = Date.now() - Number(t) * 1000;
+  if (!/^\d+$/.test(t) || !/^[0-9a-f]{64}$/.test(expected) || !Number.isFinite(age) || age > 300_000 || age < -60_000) return json(400, { error: "invalid_signature", received: false });
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${t}.${raw}`)));
+  const actual = [...mac].map((byte) => byte.toString(16).padStart(2, "0")).join("");
+  if (actual !== expected) return json(400, { error: "invalid_signature", received: false });
+  let event;
+  try {
+    event = JSON.parse(raw);
+  } catch {
+    return json(400, { error: "invalid_payload", received: false });
+  }
+  return stripeResult(await fulfillStripeEvent(event, env));
+}
+
+export async function fulfillStripeEvent(event, env) {
+  if (!env?.DB) throw new Error("database_not_configured");
+  const type = String(event?.type ?? "");
+  const object = event?.data?.object;
+  const eventId = String(event?.id ?? "");
+  if (!eventId || !object || typeof object !== "object") throw new Error("invalid_event");
+  // A Stripe event must come from the mode this environment charges in.
+  if (event.livemode !== (payEnv(env).mode === "live")) return { ignored: "livemode_mismatch" };
+  const metadata = object.metadata ?? {};
+  // Another site's order: acknowledged, never touched.
+  if (metadata.shipsite_project_id && metadata.shipsite_project_id !== String(env.SHIPSITE_PROJECT_ID ?? "")) return { ignored: "project_mismatch" };
+  if (type === "checkout.session.completed" || type === "checkout.session.async_payment_succeeded") return fulfillStripeCheckout(env, event, object);
+  if (type === "customer.subscription.created" || type === "customer.subscription.updated" || type === "customer.subscription.deleted") return fulfillStripeSubscription(env, event, object);
+  if (type === "invoice.paid") return fulfillStripeInvoice(env, event, object);
+  if (type === "charge.refunded" || type === "refund.created" || type === "refund.updated") return fulfillStripeRefund(env, event, object);
+  return { ignored: type };
+}
+
+async function stripeSeen(env, keys) {
+  if (!keys.length) return false;
+  const row = await env.DB.prepare(`SELECT id FROM webhook_events WHERE id IN (${keys.map(() => "?").join(",")}) LIMIT 1`).bind(...keys).first();
+  return Boolean(row);
+}
+
+/** Records why this site's own order was not granted, so nothing is lost silently. */
+async function stripeRecordMismatch(env, orderId, reason) {
+  await env.DB.prepare("INSERT INTO webhook_events (id) VALUES (?)").bind(`${STRIPE_IGNORED_KEY}${orderId}:${reason}`).run().catch(() => {});
+}
+
+const stripeOrderId = (object) => String(object?.metadata?.order_id ?? object?.metadata?.shipsite_order_id ?? object?.metadata?.shipsite_local_order ?? "");
+
+async function fulfillStripeCheckout(env, event, object) {
+  const metadata = object.metadata ?? {};
+  const orderId = stripeOrderId(object);
+  if (!orderId) return { ignored: "no_order_id" };
+  // Only payment_status=paid proves a settled payment; anything else stays pending.
+  if (object.payment_status !== "paid") return { pending: true, reason: `payment_${object.payment_status ?? "unknown"}` };
+  const tierId = String(metadata.shipsite_tier_id ?? "");
+  const plan = PLANS[tierId];
+  if (!plan) {
+    await stripeRecordMismatch(env, orderId, "unknown_tier");
+    return { ignored: "unknown_tier" };
+  }
+  if (String(object.currency ?? "").toLowerCase() !== "usd") {
+    await stripeRecordMismatch(env, orderId, "currency_mismatch");
+    return { ignored: "currency_mismatch" };
+  }
+  const paidCents = Number(object.amount_total);
+  const expectedCents = chargeFor(plan, metadata.shipsite_offer);
+  if (!Number.isFinite(paidCents) || paidCents !== expectedCents) {
+    await stripeRecordMismatch(env, orderId, "amount_mismatch");
+    return { ignored: "amount_mismatch" };
+  }
+  // The order this session was created for, from this site's own record: by its durable order
+  // id, else by the session id an earlier fulfilment stored. Never the last pending row.
+  const local = (await env.DB.prepare("SELECT * FROM orders WHERE id = ?").bind(orderId).first())
+    ?? (await env.DB.prepare("SELECT * FROM orders WHERE stripe_session_id = ? ORDER BY created_at DESC LIMIT 1").bind(String(object.id ?? "")).first());
+  if (!local) return { ignored: "no_local_order" };
+  const buyerId = String(metadata.user_id ?? "");
+  if (local.user_id ? (buyerId && buyerId !== local.user_id) : !buyerId) {
+    await stripeRecordMismatch(env, orderId, "buyer_mismatch");
+    return { ignored: "buyer_mismatch" };
+  }
+  if (local.plan !== tierId) {
+    await stripeRecordMismatch(env, orderId, "plan_mismatch");
+    return { ignored: "plan_mismatch" };
+  }
+  if (local.status === "refunded") return { ignored: "refunded" };
+  const userId = local.user_id || buyerId;
+  const eventKeys = [`stripe_evt_${event.id}`, `stripe_order_${object.id}`];
+  if (await stripeSeen(env, eventKeys)) return { duplicate: true };
+  const creditsId = `rc_${randomToken(8)}`;
+  const now = new Date().toISOString();
+  const statements = [
+    env.DB.prepare("INSERT INTO webhook_events (id, processed_at) VALUES (?, ?)").bind(eventKeys[0], now),
+    env.DB.prepare("INSERT INTO webhook_events (id, processed_at) VALUES (?, ?)").bind(eventKeys[1], now),
+    env.DB.prepare("UPDATE orders SET status = 'paid', amount_usd = ?, stripe_session_id = ? WHERE id = ?").bind(paidCents / 100, String(object.id ?? ""), local.id),
+    env.DB.prepare("INSERT INTO report_credits (id, user_id, order_id, plan, total, used, created_at) VALUES (?, ?, ?, ?, ?, 0, ?)").bind(creditsId, userId, local.id, tierId, plan.reports, now),
+  ];
+  for (let i = 0; i < (plan.friendCodes ?? 0); i += 1) {
+    statements.push(env.DB.prepare("INSERT INTO friend_codes (code, order_id, status, created_at) VALUES (?, ?, 'available', ?)").bind(friendCode(), local.id, now));
+  }
+  if (object.mode === "subscription" && object.subscription) {
+    statements.push(env.DB.prepare("INSERT INTO shipsite_subscriptions (id, user_id, plan, status, current_period_end, livemode, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET status = excluded.status, current_period_end = excluded.current_period_end, user_id = COALESCE(shipsite_subscriptions.user_id, excluded.user_id), updated_at = excluded.updated_at")
+      .bind(String(object.subscription), userId, tierId, "active", null, event.livemode ? 1 : 0, now));
+  }
+  await env.DB.batch(statements);
+  return { granted: tierId, order_id: local.id };
+}
+
+async function fulfillStripeSubscription(env, event, object) {
+  const tierId = String(object?.metadata?.shipsite_tier_id ?? "");
+  if (!object?.id || !tierId) return { ignored: "not_this_site" };
+  const status = String(object.status ?? "");
+  const known = await env.DB.prepare("SELECT * FROM shipsite_subscriptions WHERE id = ?").bind(String(object.id)).first();
+  // A subscription this site never sold (no checkout fulfilled here) is not granted or changed.
+  if (!known && status !== "active") return { ignored: "unknown_subscription" };
+  if (!known) return { ignored: "no_local_order" };
+  if (known.plan !== tierId) {
+    await stripeRecordMismatch(env, String(object.id), "plan_mismatch");
+    return { ignored: "plan_mismatch" };
+  }
+  const now = new Date().toISOString();
+  const periodEnd = object.current_period_end ? new Date(Number(object.current_period_end) * 1000).toISOString() : known.current_period_end;
+  await env.DB.batch([
+    env.DB.prepare("INSERT INTO webhook_events (id, processed_at) VALUES (?, ?) ON CONFLICT(id) DO NOTHING").bind(`stripe_sub_${event.id}`, now),
+    env.DB.prepare("UPDATE shipsite_subscriptions SET status = ?, current_period_end = ?, updated_at = ? WHERE id = ?").bind(status, periodEnd, now, String(object.id)),
+  ]);
+  return { subscription: status };
+}
+
+async function fulfillStripeInvoice(env, event, object) {
+  const subscriptionId = String(object?.subscription ?? "");
+  if (!subscriptionId) return { ignored: "not_this_site" };
+  const known = await env.DB.prepare("SELECT * FROM shipsite_subscriptions WHERE id = ?").bind(subscriptionId).first();
+  if (!known) return { ignored: "unknown_subscription" };
+  // subscription_cycle proves a renewal; the first period is granted by the checkout itself.
+  if (object.billing_reason && object.billing_reason !== "subscription_cycle") return { ignored: object.billing_reason };
+  if (object.status !== "paid") return { pending: true };
+  const plan = PLANS[known.plan];
+  if (!plan || String(object.currency ?? "").toLowerCase() !== "usd" || Number(object.amount_paid) !== chargeFor(plan, object.metadata?.shipsite_offer)) {
+    await stripeRecordMismatch(env, subscriptionId, `invoice_${object.id}_mismatch`);
+    return { ignored: "invoice_mismatch" };
+  }
+  if (await stripeSeen(env, [`stripe_evt_${event.id}`, `stripe_invoice_${object.id}`])) return { duplicate: true };
+  const now = new Date().toISOString();
+  const statements = [
+    env.DB.prepare("INSERT INTO webhook_events (id, processed_at) VALUES (?, ?)").bind(`stripe_evt_${event.id}`, now),
+    env.DB.prepare("INSERT INTO webhook_events (id, processed_at) VALUES (?, ?)").bind(`stripe_invoice_${object.id}`, now),
+    env.DB.prepare("INSERT INTO orders (id, user_id, plan, amount_usd, status, created_at) VALUES (?, ?, ?, ?, 'paid', ?)").bind(`stripe_inv_${object.id}`, known.user_id, known.plan, Number(object.amount_paid) / 100, now),
+    env.DB.prepare("UPDATE shipsite_subscriptions SET status = 'active', updated_at = ? WHERE id = ?").bind(now, subscriptionId),
+  ];
+  await env.DB.batch(statements);
+  return { renewed: known.plan };
+}
+
+async function fulfillStripeRefund(env, event, object) {
+  // charge.refunded carries the charge (with its refunds); refund.created/updated the refund itself.
+  const isCharge = event.type === "charge.refunded";
+  const refund = isCharge ? (object.refunds?.data ?? []).find((entry) => entry.status === "succeeded") : object;
+  const refundId = String(refund?.id ?? "");
+  const metadata = object.metadata ?? refund?.metadata ?? {};
+  const orderId = stripeOrderId({ metadata });
+  if (!refundId || (refund && refund.status && refund.status !== "succeeded")) return { ignored: "not_settled" };
+  const key = `stripe_refund_${refundId}`;
+  if (await stripeSeen(env, [key])) return { duplicate: true };
+  let order = null;
+  if (orderId) order = await env.DB.prepare("SELECT * FROM orders WHERE id = ?").bind(orderId).first();
+  // Without an order id the charge is joined to its checkout by the session id fulfilment stored.
+  if (!order && isCharge && object.metadata?.session_id) {
+    order = await env.DB.prepare("SELECT * FROM orders WHERE stripe_session_id = ?").bind(String(object.metadata.session_id)).first();
+  }
+  if (!order) return { ignored: "not_this_site" };
+  if (order.status === "refunded") return { duplicate: true };
+  const now = new Date().toISOString();
+  await env.DB.batch([
+    env.DB.prepare("INSERT INTO webhook_events (id, processed_at) VALUES (?, ?)").bind(key, now),
+    env.DB.prepare("UPDATE orders SET status = 'refunded' WHERE id = ?").bind(order.id),
+    env.DB.prepare("UPDATE report_credits SET used = total WHERE order_id = ?").bind(order.id),
+    env.DB.prepare("UPDATE shipsite_subscriptions SET status = 'canceled', updated_at = ? WHERE user_id = ? AND plan = ?").bind(now, order.user_id ?? "", order.plan ?? ""),
+  ]);
+  return { refunded: order.id };
 }
