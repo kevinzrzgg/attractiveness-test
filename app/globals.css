@@ -310,14 +310,28 @@ a:hover { color: var(--moss-hover); }
 
 /* ---- pricing ---- */
 
-.at-plans-wrap { display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
+/* Toggle is the first grid item, spanning the card tracks, so its right edge is the cards' right edge. */
+.at-plans-wrap { width: 100%; min-width: 0; }
 .at-plans-switch {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  align-self: stretch;
+  grid-column: 1 / -1;
+  grid-row: auto;
+  justify-self: end;
   min-width: 0;
   max-width: 100%;
+}
+/* The shared card grid treats every child as a card and may span it by child
+   count. This control is a full-width row above the cards, not a card. */
+.at-plans > .at-plans-switch {
+  display: flex;
+  grid-column: 1 / -1;
+  grid-row: auto;
+  grid-template-columns: none;
+  grid-template-rows: none;
+  align-content: center;
+  row-gap: 0;
 }
 .at-plan-notes { max-width: 68ch; }
 .at-cycle {
@@ -447,8 +461,14 @@ a:hover { color: var(--moss-hover); }
 
 @media (max-width: 700px) {
   html { font-size: 16px; }
-  .at-plans-switch { justify-content: center; }
-  .at-cycle { max-width: 100%; flex-wrap: nowrap; }
+  /* Phone: stay fully on screen. Right-align when it fits; otherwise centre. */
+  .at-plans-switch {
+    grid-column: 1 / -1;
+    justify-self: center;
+    justify-content: center;
+    width: 100%;
+  }
+  .at-cycle { max-width: 100%; flex-wrap: wrap; justify-content: center; }
   .at-cycle button { padding: 0 12px; }
   .at-tier { padding: 20px; }
   .at-price { font-size: 2rem; }

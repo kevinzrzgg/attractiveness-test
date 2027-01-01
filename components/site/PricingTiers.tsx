@@ -152,10 +152,10 @@ export function PricingTiers() {
   const [cycle, setCycle] = useState<BillingCycle>("monthly");
   return (
     <div className="at-plans-wrap">
-      <div className="at-plans-switch">
-        <CycleSwitch cycle={cycle} setCycle={setCycle} />
-      </div>
       <div className="at-plans ss-cards">
+        <div className="at-plans-switch">
+          <CycleSwitch cycle={cycle} setCycle={setCycle} />
+        </div>
         {TIERS.map((tier) => {
           const cycles: BillingCycle[] = tier.monthly && tier.annual ? ["monthly", "annual"] : ["monthly"];
           return (
