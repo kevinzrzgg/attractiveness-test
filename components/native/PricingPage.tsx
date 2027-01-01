@@ -4,7 +4,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import { PageShell } from "@/components/site/SiteChrome";
 import { Faq, BackToTool, paragraphs } from "@/components/site/PageBits";
 import { Section, Closing } from "@/components/Layout";
-import { PricingTiers } from "@/components/site/PricingTiers";
+import { PricingTiers, RecoveryConsent } from "@/components/site/PricingTiers";
 import { WeekResults } from "@/components/site/WeekResults";
 
 const ui = uiStringsFor("en");
@@ -17,16 +17,20 @@ export default function Page({ content, config }: { content: PageContent; config
   const billing = content.sections.find((s) => s.id === "faq");
   return (
     <PageShell config={config}>
-      <Section id="plans" title={content.h1} level={1} lead={content.heroText}>
-        <p className="at-fine">Page last updated <time dateTime="2026-12-30">30 December 2026</time></p>
-        {plans ? paragraphs(plans.body) : null}
-        <p className="at-fine" data-shipsite-offer-terms>{ui.pricing.paidNote}</p>
-        <p className="at-fine" data-shipsite-refund-cancel>
-          Pro and Studio renew until you cancel — cancel any time. A full refund is given within 7 days when the report never arrives, will not open, or you were charged twice.{" "}
-          <a href="/refund/">Read the refund policy</a>.
-        </p>
-        <WeekResults />
+      <Section id="plans" title={content.h1} level={1}>
         <PricingTiers />
+        <div className="at-plan-notes">
+          <p>{content.heroText}</p>
+          <p className="at-fine">Page last updated <time dateTime="2026-12-30">30 December 2026</time></p>
+          {plans ? paragraphs(plans.body) : null}
+          <p className="at-fine" data-shipsite-offer-terms>{ui.pricing.paidNote}</p>
+          <p className="at-fine" data-shipsite-refund-cancel>
+            Pro and Studio renew until you cancel — cancel any time. A full refund is given within 7 days when the report never arrives, will not open, or you were charged twice.{" "}
+            <a href="/refund/">Read the refund policy</a>.
+          </p>
+          <WeekResults />
+        </div>
+        <RecoveryConsent />
       </Section>
       {table ? (
         <Section id="comparison" title={comparison.title} band>

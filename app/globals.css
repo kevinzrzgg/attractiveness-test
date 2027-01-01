@@ -310,16 +310,28 @@ a:hover { color: var(--moss-hover); }
 
 /* ---- pricing ---- */
 
+.at-plans-wrap { display: flex; flex-direction: column; gap: 14px; align-items: stretch; }
+.at-plans-switch {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  align-self: stretch;
+  min-width: 0;
+  max-width: 100%;
+}
+.at-plan-notes { max-width: 68ch; }
 .at-cycle {
-  display: inline-flex; align-items: center; gap: 4px;
+  display: inline-flex; align-items: center; gap: 4px; flex-wrap: nowrap;
   background: var(--surface-alt); border-radius: 12px; padding: 4px;
+  max-width: 100%;
 }
 .at-cycle button {
-  font: inherit; font-weight: 600; cursor: pointer;
+  font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap;
   background: transparent; color: var(--ink);
   border: 0; border-radius: 9px; min-height: 44px; padding: 0 18px;
 }
 .at-cycle button[aria-pressed="true"] { background: var(--coral); color: #fff; }
+.at-cycle button[aria-pressed="true"] .at-cycle-save { background: #fff; color: var(--coral); }
 .at-cycle button:not([aria-pressed="true"]):hover { color: var(--coral); }
 .at-cycle-save {
   background: var(--coral); color: #fff;
@@ -327,7 +339,18 @@ a:hover { color: var(--moss-hover); }
   font-size: 0.8rem; font-weight: 700; margin-left: 6px;
 }
 
-.at-plans { display: grid; }
+.at-plans {
+  display: grid;
+  gap: var(--ss-group, 14px);
+  grid-template-columns: minmax(0, 1fr);
+}
+.at-plans > * { min-inline-size: 0; }
+@media (min-width: 36rem) {
+  .at-plans { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 56rem) {
+  .at-plans { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 .at-recovery-consent {
   display: flex; align-items: flex-start; gap: 10px;
@@ -424,7 +447,9 @@ a:hover { color: var(--moss-hover); }
 
 @media (max-width: 700px) {
   html { font-size: 16px; }
-  .at-plans.ss-cards { grid-template-columns: 1fr; }
+  .at-plans-switch { justify-content: center; }
+  .at-cycle { max-width: 100%; flex-wrap: nowrap; }
+  .at-cycle button { padding: 0 12px; }
   .at-tier { padding: 20px; }
   .at-price { font-size: 2rem; }
   .at-sub { grid-template-columns: 7rem 1fr 2.2rem; }
