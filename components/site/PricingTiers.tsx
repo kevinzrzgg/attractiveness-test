@@ -21,8 +21,12 @@ function billingFor(tier: Tier, cycle: BillingCycle) {
   return cycle === "monthly" ? tier.monthly : tier.annual;
 }
 
+function planHref(planId: string, intro?: { offer: string }) {
+  return `/api/pay/checkout?plan=${planId}${intro ? `&offer=${intro.offer}` : ""}`;
+}
+
 /** Abandoned-checkout recovery reminder consent. Default OFF; nothing is sent without it. */
-function RecoveryConsent() {
+export function RecoveryConsent() {
   const [consent, setConsent] = useState(false);
   const [loaded, setLoaded] = useState(false);
   useEffect(() => {
@@ -68,46 +72,95 @@ function RecoveryConsent() {
  * and annual billing, Pro's $2 first month). Paid CTAs keep the checkout marks; the plan id in
  * the checkout href is the contract the Worker charges with.
  */
+function TierFace({
+  tier,
+  cycle,
+  selected,
+}: {
+  tier: Tier;
+  cycle: BillingCycle;
+  selected: boolean;
+}) {
+  const billing = billingFor(tier, cycle);
+  const intro = tier.monthly?.intro && cycle === "monthly" ? tier.monthly.intro : undefined;
+  const planId = tier.free ? undefined : tier.once ? tier.once.planId : billing?.planId;
+  const annual = !tier.free && !tier.once && cycle === "annual";
+  const price = tier.free
+    ? "$0"
+    : tier.once
+      ? tier.once.price
+      : intro
+        ? intro.price
+        : annual
+          ? billing?.monthlyEquivalent ?? billing?.price ?? ""
+          : billing?.price ?? "";
+  const per = tier.free ? "" : tier.once ? " once" : annual ? "/month" : billing?.per ?? "";
+  const billedNote = annual ? billing?.billedNote ?? "" : "";
+  const saving = annual ? billing?.savedMoney ?? "" : "";
+  const cta = tier.free
+    ? tier.free.cta
+    : tier.once
+      ? tier.once.cta
+      : intro
+        ? `Start ${tier.name} — $2 first month`
+        : `Start ${tier.name} — ${billing?.price ?? ""} ${billing?.per ?? ""}`;
+  const terms = tier.free ? tier.free.terms : tier.once ? tier.once.terms : billing?.terms ?? "";
+  const hidden = !selected;
+  return (
+    <div className="at-tier-face" data-cycle={cycle} hidden={hidden || undefined}>
+      <p className="at-price">
+        {price}
+        {per ? <span className="at-per">{per}</span> : null}
+      </p>
+      {billedNote ? <p className="at-fine">{billedNote}</p> : null}
+      {intro ? (
+        <p className="at-fine" data-shipsite-intro-note>
+          {intro.note}
+        </p>
+      ) : null}
+      {tier.free ? (
+        <a className="ss-primary at-secondary" href={tier.free.href} data-shipsite-cta="free">
+          {cta}
+        </a>
+      ) : (
+        <a
+          className="ss-plan-cta"
+          href={planHref(planId ?? "", intro)}
+          data-shipsite-checkout
+          data-product={planId}
+          data-shipsite-cta="paid"
+          data-shipsite-moment="page"
+          data-shipsite-offer={intro ? intro.offer : undefined}
+          data-tier={tier.id}
+          tabIndex={hidden ? -1 : undefined}
+          aria-hidden={hidden || undefined}
+        >
+          {cta}
+        </a>
+      )}
+      {saving ? <p className="at-save">Save {saving} compared to monthly.</p> : null}
+      <p className="at-fine">{terms}</p>
+    </div>
+  );
+}
+
+/**
+ * Both billing cycles stay in the HTML. The Monthly / Annual control only
+ * switches which face is visible; it never removes a checkout link.
+ */
 export function PricingTiers() {
   const [cycle, setCycle] = useState<BillingCycle>("monthly");
   return (
-    <>
-      <CycleSwitch cycle={cycle} setCycle={setCycle} />
-      <RecoveryConsent />
+    <div className="at-plans-wrap">
+      <div className="at-plans-switch">
+        <CycleSwitch cycle={cycle} setCycle={setCycle} />
+      </div>
       <div className="at-plans ss-cards">
         {TIERS.map((tier) => {
-          const billing = billingFor(tier, cycle);
-          const intro = tier.monthly?.intro && cycle === "monthly" ? tier.monthly.intro : undefined;
-          const planId = tier.free ? undefined : tier.once ? tier.once.planId : billing?.planId;
-          const href = tier.free
-            ? tier.free.href
-            : `/api/pay/checkout?plan=${planId}${intro ? `&offer=${intro.offer}` : ""}`;
-          const annual = !tier.free && !tier.once && cycle === "annual";
-          const price = tier.free ? "$0" : tier.once ? tier.once.price : intro ? intro.price : annual ? billing?.monthlyEquivalent ?? billing?.price ?? "" : billing?.price ?? "";
-          const per = tier.free ? "" : tier.once ? " once" : annual ? "/month" : billing?.per ?? "";
-          const billedNote = annual ? billing?.billedNote ?? "" : "";
-          const saving = annual ? billing?.savedMoney ?? "" : "";
-          const cta = tier.free
-            ? tier.free.cta
-            : tier.once
-              ? tier.once.cta
-              : intro
-                ? `Start ${tier.name} — $2 first month`
-                : `Start ${tier.name} — ${billing?.price ?? ""} ${billing?.per ?? ""}`;
-          const terms = tier.free ? tier.free.terms : tier.once ? tier.once.terms : billing?.terms ?? "";
+          const cycles: BillingCycle[] = tier.monthly && tier.annual ? ["monthly", "annual"] : ["monthly"];
           return (
             <article key={tier.id} className="at-tier" data-featured={tier.featured ? "" : undefined} data-shipsite-tier={tier.id}>
               <h2>{tier.name}</h2>
-              <p className="at-price">
-                {price}
-                {per ? <span className="at-per">{per}</span> : null}
-              </p>
-              {billedNote ? <p className="at-fine">{billedNote}</p> : null}
-              {intro ? (
-                <p className="at-fine" data-shipsite-intro-note>
-                  {intro.note}
-                </p>
-              ) : null}
               <p>{tier.gain}</p>
               <ul>
                 {tier.benefits.map((benefit) => (
@@ -120,30 +173,13 @@ export function PricingTiers() {
                   <li>The full written report as a page</li>
                 </ul>
               ) : null}
-              {tier.free ? (
-                <a className="ss-primary at-secondary" href={href} data-shipsite-cta="free">
-                  {cta}
-                </a>
-              ) : (
-                <a
-                  className="ss-plan-cta"
-                  href={href}
-                  data-shipsite-checkout
-                  data-product={planId}
-                  data-shipsite-cta="paid"
-                  data-shipsite-moment="page"
-                  data-shipsite-offer={intro ? intro.offer : undefined}
-                  data-tier={tier.id}
-                >
-                  {cta}
-                </a>
-              )}
-              {saving ? <p className="at-save">Save {saving} compared to monthly.</p> : null}
-              <p className="at-fine">{terms}</p>
+              {cycles.map((face) => (
+                <TierFace key={face} tier={tier} cycle={face} selected={cycle === face} />
+              ))}
             </article>
           );
         })}
       </div>
-    </>
+    </div>
   );
 }
