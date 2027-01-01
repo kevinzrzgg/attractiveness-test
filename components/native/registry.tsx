@@ -13,6 +13,7 @@ import FaceAttractivenessScorePage from "./FaceAttractivenessScorePage";
 import FaceMeasurementsPage from "./FaceMeasurementsPage";
 import FacialSymmetryTestPage from "./FacialSymmetryTestPage";
 import GoldenRatioFaceTestPage from "./GoldenRatioFaceTestPage";
+import NewPage from "./NewPage";
 import PricingPage from "./PricingPage";
 import PrivacyPage from "./PrivacyPage";
 import RefundPage from "./RefundPage";
@@ -40,6 +41,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/face-measurements/": FaceMeasurementsPage,
   "/facial-symmetry-test/": FacialSymmetryTestPage,
   "/golden-ratio-face-test/": GoldenRatioFaceTestPage,
+  "/new-page/": NewPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,

@@ -39,6 +39,10 @@ export type UiStrings = {
   symmetryNote: string;
   proportionNote: string;
   goldenNote: string;
+  thirdsBands: string;
+  thirdsEqual: string;
+  thirdsUnequal: string;
+  thirdsLengths: (upper: string, middle: string, lower: string) => string;
   tiltWarning: string;
   yawWarning: string;
   goodPosing: string;
@@ -88,6 +92,10 @@ const en: Omit<UiStrings, "language" | "t"> = {
   drawnOnPhoto: "Drawn on your photo", legendCentre: "The coral line is your face's centre.", legendPairs: "Moss-green pairs match well; coral pairs differ the most.", against: "against", leftRight: (name, l, r) => `${name}: left ${l}%, right ${r}%`,
   symmetryNote: "How closely the left and right halves of your face mirror each other.",
   proportionNote: "How the lengths of your face's three zones compare.",
+  thirdsBands: "Facial thirds",
+  thirdsEqual: "The three bands are equal in length.",
+  thirdsUnequal: "The three bands are not equal in length.",
+  thirdsLengths: (upper: string, middle: string, lower: string) => `Upper ${upper} · middle ${middle} · lower ${lower} (share of face length).`,
   goldenNote: "How close four of your face's distances sit to their classical targets: 1.618, or 1 for the space between your eyes.",
   tiltWarning: "Your head is tilted in this photo, which lowers the symmetry score. A straight-on shot reads fairer.",
   yawWarning: "Your face is turned away from the camera, which lowers the score. A front-facing shot reads fairer.",
