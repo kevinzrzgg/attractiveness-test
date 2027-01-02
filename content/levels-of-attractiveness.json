@@ -1,0 +1,164 @@
+{
+  "title": "Levels of Attractiveness: What Each Score Level Means",
+  "description": "The levels of attractiveness on a 0–100 face score, level by level: what each range describes, how to tell which level your photo lands in, and what no level means.",
+  "h1": "What the Levels of Attractiveness Mean, Level by Level",
+  "heroText": "On a 0–100 face score, the levels of attractiveness are the ranges that number falls into — a plain-language way of talking about a reading of facial geometry. This page walks through every level of attractiveness in turn: what the range describes, what the drawings underneath it usually show, and what it never claims. The levels of attractiveness here describe one photo, not a person; the same face photographed twice under different conditions can land in two different levels. The free test on this site runs in your browser, needs no sign-up, and never uploads your photo. How the number itself is built is explained on the [attractiveness scale](/attractiveness-scale/) page; this page explains what each level says — and what it stays silent about.",
+  "ctas": [
+    {
+      "label": "Take the free test",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See how the 0–100 score is built",
+      "href": "/attractiveness-scale/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-the-levels-of-attractiveness-are-drawn",
+      "title": "How the levels of attractiveness are drawn on this scale",
+      "body": "The scale runs from 0 to 100, and the levels of attractiveness divide that run into named ranges so a result can be discussed without reducing it to a bare figure. The number itself comes from three geometry checks — symmetry, proportions and the golden ratio — described in detail on the [attractiveness scale](/attractiveness-scale/) page. A level is not a separate measurement: it is the same reading, grouped. Two photos that score 62 and 64 sit in the same level of attractiveness; two that score 64 and 66 sit one apart, and the gap between those numbers is smaller than the gap a changed expression can produce. Whether those checks can be trusted, and what they actually measure, is the subject of [what an attractiveness test is](/what-is-an-attractiveness-test/).",
+      "items": [
+        {
+          "title": "Ranges, not verdicts",
+          "body": "A level of attractiveness is a convenience for talking about results, not a category a person belongs to. The tool computes a number; the levels of attractiveness are how that number is read aloud. Nothing about the underlying geometry changes at a boundary — a 64 and a 66 differ by two points of measurement, not by a line crossed."
+        },
+        {
+          "title": "Why the boundaries are set wide",
+          "body": "The ranges are set wide enough that a small change in the photo — a slightly different crop, a softer smile — usually keeps a fair reading inside its level. When a reading sits close to a boundary, treat the level as provisional and compare it with a second fair photo before describing it to yourself as anything."
+        }
+      ]
+    },
+    {
+      "id": "the-levels-of-attractiveness-at-a-glance",
+      "title": "The levels of attractiveness at a glance",
+      "body": "The table lists the levels of attractiveness this guide uses, from the top of the scale down. Each range is described in its own section below, with what the drawings typically show and what the level does not claim.",
+      "table": {
+        "caption": "The levels of attractiveness on the 0–100 scale",
+        "columns": ["Level", "Score range", "What the range describes"],
+        "rows": [
+          { "cells": ["Top of the scale", "85–100", "Geometry that agrees with the classical comparisons to a very close degree in one photo"] },
+          { "cells": ["Strong upper range", "75–84", "Close agreement across the three checks, with the photo conditions met"] },
+          { "cells": ["Above average", "65–74", "Geometry that clears the centre of the scale in this photo"] },
+          { "cells": ["Upper middle", "55–64", "The balanced centre of the scale, where many fair photos land"] },
+          { "cells": ["Lower middle", "40–54", "The wide everyday range just below the centre"] },
+          { "cells": ["Low reading", "0–39", "Rare on a fair photo — usually worth a retake under better conditions"] }
+        ]
+      }
+    },
+    {
+      "id": "lower-and-middle-levels-of-attractiveness",
+      "title": "The lower and middle levels of attractiveness, one by one",
+      "body": "Start from the bottom, because the lowest ranges are the ones most often misread. On a fair photo — level head, even light, features uncovered — scores in the lowest levels of attractiveness are uncommon, and a low number usually says more about the photo than the face. The ranges above it are everyday territory: most fair photos land in the two middle levels of attractiveness, and there is nothing remarkable either way about landing there.",
+      "items": [
+        {
+          "title": "0–39: the low reading",
+          "body": "This is the only range where the first question is not what the number says but whether the photo was read fairly. The test gives retake guidance when landmarks cannot be placed, so a returned score means the points were found — but found points can still sit where shadows, a turned chin or a filter displaced them. If your photo lands here, retake under the conditions listed on [what an attractiveness test is](/what-is-an-attractiveness-test/) before treating the level as a reading of your face. A fair photo that still scores low is a reading of geometry, not of worth, and one photo is one sample."
+        },
+        {
+          "title": "40–54: the lower middle",
+          "body": "A wide, ordinary stretch of the scale. A reading here says the geometry of the photo sits below the centre — pairs that sit slightly uneven, zones that differ somewhat in height, spacing a little off the classical gaps, or all three in small amounts. Most faces photographed honestly spend their time in this level of attractiveness or the one above it. The drawings matter more than the number here: name the marked pairs and the tall or short zones, and you have a description of the photo, which is all the level is describing."
+        },
+        {
+          "title": "55–64: the upper middle",
+          "body": "The balanced centre. A photo here shows geometry close to the classical comparisons the checks use — symmetry pairs mostly level, thirds close to equal, spacing near the golden-ratio gaps with a few deviations. If you expected this level and got the one below, the usual culprits are light, tilt and expression, all set out on the [face attractiveness score](/face-attractiveness-score/) page as the things that move a reading between photos. Nothing about the person changed between the two levels of attractiveness; the geometry in the frame did."
+        }
+      ]
+    },
+    {
+      "id": "upper-levels-of-attractiveness",
+      "title": "The upper levels of attractiveness, one by one",
+      "body": "The upper ranges are the ones searchers ask about most, and the ones most worth reading carefully. High readings are not prizes, and the gaps between the upper levels of attractiveness are small — a few points of measurement, easily produced or erased by the conditions of the photo. Read each level below for what the drawings usually show and what the range never claims.",
+      "items": [
+        {
+          "title": "65–74: above average",
+          "body": "A photo in this level of attractiveness shows geometry that clears the centre of the scale: symmetry pairs mostly unmarked, thirds close to even, spacing gaps near the classical proportion. That is a description of one frame. The same face, photographed with the chin lifted or the light from one side, can drop a level without anything about the person changing — the [face attractiveness score](/face-attractiveness-score/) page explains why two photos of the same face differ. If a result here matters to you, confirm it with a second fair photo before calling it your level."
+        },
+        {
+          "title": "75–84: the strong upper range",
+          "body": "Readings this high mean the three checks agreed with the classical comparisons closely in that frame. They are uncommon enough that photo conditions matter more, not less: near the top of the scale, a soft edge or a slightly turned head costs points that a mid-scale photo would barely notice. The honest reading is that the geometry in that photograph measured well — nothing about character, worth or health follows, and nothing about styling does either, because the checks read landmarks rather than makeup or light."
+        },
+        {
+          "title": "85–100: the top of the scale",
+          "body": "The rarest levels of attractiveness live here, and rarity is the whole claim: geometry in one photo that agrees with the classical comparisons to a very close degree. What it is not is a ranking against other people — the tool consults no database of other visitors, whose photos never reach a server in the first place, a point [what an attractiveness test is](/what-is-an-attractiveness-test/) returns to. A top reading is a fact about one photograph. Treat it the way every other level is treated: entertainment, one sample, nothing more."
+        }
+      ]
+    },
+    {
+      "id": "how-to-tell-which-level-you-are-in",
+      "title": "How to tell which level of attractiveness your photo lands in",
+      "body": "Placing yourself is the same work whether the answer lands high or low: run the free test on the [home page](/) with a fair photo, read the drawings before the number, and check the level against more than one photo. The levels of attractiveness are only as honest as the photo underneath them, so the steps below matter more than the range you hope for.",
+      "items": [
+        {
+          "title": "Take a fair photo first",
+          "body": "Face the lens, hold the camera at eye level, use soft even light, keep filters off, and show the whole face from hairline to chin. Each of these removes a known swing. A photo that fails these conditions can land a level away from the same face photographed properly, which makes the level a property of the picture rather than the face."
+        },
+        {
+          "title": "Read the drawings, then the number",
+          "body": "Name the marked symmetry pairs, the tall or short zone, and the spacing gaps the marks pick out. Then look at the number and its level. A level of attractiveness you can explain from the drawings is a reading you can trust; one you cannot explain is a number you are guessing about."
+        },
+        {
+          "title": "Confirm with a second photo",
+          "body": "One photo is one sample. Take a second under the same fair conditions and compare the levels, not just the headline figures. If both photos land in the same level of attractiveness, the reading is steadier. If they differ, the drawings on each photo are the explanation — and the second reading does not correct the first."
+        }
+      ]
+    },
+    {
+      "id": "worked-examples-at-three-levels-of-attractiveness",
+      "title": "Worked examples at three levels of attractiveness",
+      "body": "The examples below are written the way you can write your own: copy the structure and swap in the conditions, the drawings and the level your photo returns. Each names the photo conditions, what the drawings showed, and the level the number fell into, so the level is justified by what can be seen rather than felt.",
+      "items": [
+        {
+          "title": "Example: a fair photo in the upper middle",
+          "body": "Conditions: front-facing, camera at eye level, soft daylight from a window, filters off, hair tucked behind the ears. Drawings: the symmetry check marks one brow pair; the proportions check shows the middle third sitting slightly tall; the spacing marks sit close to the classical gaps. Number and level: 61, in the 55–64 range. The written reading: one uneven brow pair and a slightly tall middle zone in this photo, spacing near the classical gaps; the photo is fair, so the level is a fair reading of this frame. The editable parts are the conditions line, the three drawing notes, the number and the closing sentence."
+        },
+        {
+          "title": "Example: a retake that moved a level",
+          "body": "First attempt conditions: selfie held above eye level, warm lamp from one side. Drawings: two brow pairs marked, the upper third reading short, spacing gaps pulled wide at the top. Number and level: 52, in the 40–54 range. Retake conditions: camera at eye level, daylight from the front, same face, same day. Drawings: one brow pair marked, thirds close to even. Number and level: 58, in the 55–64 range. The written reading: the first photo was tilted and lit from the side, so the second level is the one worth keeping. The lesson the example carries is the one running through this page: the levels of attractiveness moved because the geometry moved, not because the face did."
+        },
+        {
+          "title": "Example: a surprising number explained before it is believed",
+          "body": "Conditions: a dim room, the chin turned slightly away, hair partly across one brow. Drawings: three pairs marked, the centre line landing off the nose, spacing marks scattered. Number and level: 44, in the 40–54 range. The written reading: the photo breaks the fair-conditions list in three ways, so this level describes the photo first — retake before concluding anything. The retake under fair conditions returned a higher reading, and the earlier level was dropped. Write your own example this way whenever a result surprises you: conditions, drawings, number, then the decision about whether the photo was fair enough for the level to mean anything."
+        }
+      ]
+    },
+    {
+      "id": "what-the-levels-of-attractiveness-do-not-mean",
+      "title": "What the levels of attractiveness do not mean",
+      "body": "Every limit that applies to the score applies to the levels of attractiveness, because a level is only the score read aloud. The ranges group geometry; they do not grade people. Before you take a level as anything more, read the list below — the same points the [attractiveness scale](/attractiveness-scale/) page makes about low and high scores, restated for the levels.",
+      "items": [
+        {
+          "title": "Not character, worth or health",
+          "body": "A level of attractiveness says nothing about temperament, kindness, honesty, value or health. Those are not facial measurements, and no range on a 0–100 geometry reading reaches them. The reading is for entertainment only, not a medical or psychological assessment."
+        },
+        {
+          "title": "Not a reason to change anything",
+          "body": "No level of attractiveness is an instruction. The drawings are not a defect list, and a level, high or low, is not a brief for cosmetics, surgery or any product. The result carries no advice of any kind, and no range changes that."
+        },
+        {
+          "title": "Not a ranking against other people",
+          "body": "The levels of attractiveness compare one photo's geometry with classical proportional criteria, not with other visitors. No database of other people's faces is consulted, so no level places you in a contest — a point the page on [what an attractiveness test is](/what-is-an-attractiveness-test/) explains in full."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "What are the levels of attractiveness on a 0–100 score?",
+      "answer": "They are the named ranges the score falls into — from the low reading at the bottom of the scale, through the two middle levels where most fair photos land, to the above-average, strong upper and top ranges. This page describes each one; the [attractiveness scale](/attractiveness-scale/) page explains how the number itself is built from symmetry, proportions and the golden ratio."
+    },
+    {
+      "question": "Can one photo put me in the wrong level?",
+      "answer": "Yes, easily. Light, camera angle, tilt, expression and filters all move the geometry the checks read, and moved geometry can move a level. That is why this guide insists on a fair photo and a second reading: the level of attractiveness describes the frame you supplied, not a fixed verdict on a face."
+    },
+    {
+      "question": "What score is considered average?",
+      "answer": "Most fair photos land in the two middle levels of attractiveness, roughly the 40s to the low 60s on this scale. But average here means common on the scale, not a judgment of a person — the reading describes geometry in one photo, and it is for entertainment only."
+    },
+    {
+      "question": "Where do I go from this page?",
+      "answer": "Take the free test on the [home page](/), see how the score is built on the [attractiveness scale](/attractiveness-scale/) page, read why two photos of the same face can differ on the [face attractiveness score](/face-attractiveness-score/) page, and check whether the score can be trusted on [what an attractiveness test is](/what-is-an-attractiveness-test/)."
+    }
+  ]
+}
