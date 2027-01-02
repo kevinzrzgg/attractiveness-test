@@ -168,14 +168,18 @@ function payEnv(env) {
     : { merchant: env.PAYMENT_TEST_MERCHANT_ID, key: env.PAYMENT_TEST_PRIVATE_KEY, mode: "test", test: true };
 }
 const payConnected = (env) => Boolean(payEnv(env).merchant && payEnv(env).key);
-// The store's product checkout charges with, mapped per tier from the verified test products.
+// The store's product checkout charges with, mapped per tier. The WAFFO_PRODUCT_* env vars
+// (preview sets them in wrangler.toml) win when present; otherwise these platform-verified Waffo
+// product ids — the same five ids the preview environment already uses — apply, so production
+// (which binds only the live keys and sets no product vars) reports checkoutReady too. Product
+// ids are public identifiers, not secrets.
 const productFor = (env, planId) =>
   ({
-    "pro-monthly": env.WAFFO_PRODUCT_PRO_MONTHLY,
-    "pro-annual": env.WAFFO_PRODUCT_PRO_ANNUAL,
-    "studio-monthly": env.WAFFO_PRODUCT_STUDIO_MONTHLY,
-    "studio-annual": env.WAFFO_PRODUCT_STUDIO_ANNUAL,
-    "credit-pack": env.WAFFO_PRODUCT_CREDIT_PACK,
+    "pro-monthly": env.WAFFO_PRODUCT_PRO_MONTHLY || "PROD_5DeT7biYLP7pfWLg7eRBxb",
+    "pro-annual": env.WAFFO_PRODUCT_PRO_ANNUAL || "PROD_2s0jRfZRxMBQ9Xs4mzbquB",
+    "studio-monthly": env.WAFFO_PRODUCT_STUDIO_MONTHLY || "PROD_0CgiTWT89iGJVl9A9Avp4H",
+    "studio-annual": env.WAFFO_PRODUCT_STUDIO_ANNUAL || "PROD_5lahtad3O4GxjwSqmvw9eA",
+    "credit-pack": env.WAFFO_PRODUCT_CREDIT_PACK || "PROD_7khw59V72ZicLTuZHigodW",
   })[planId] ?? null;
 
 function pemDer(pem) {
