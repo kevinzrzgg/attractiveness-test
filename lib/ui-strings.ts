@@ -54,7 +54,7 @@ export type UiStrings = {
   skipToContent: string;
   footerNote?: string;
   contact: { emailLabel: string; messageLabel: string; send: string; sending: string; sent: string; failed: string; invalid: string };
-  pricing: { comingSoon: string; salesPaused: string; paidNote: string; resultTitle: string; resultBullets: string[]; resultButton: string; resultTerms: string; resultWorkaround: string; creditPackBullets: string[] };
+  pricing: { comingSoon: string; salesPaused: string; paidNote: string; resultTitle: string; resultBullets: string[]; resultButton: string; resultTerms: string; resultWorkaround: string; creditPackBullets: string[]; checkoutRefused: string; checkoutUnreachable: string; checkoutFailed: string; checkoutRetry: string; checkoutNotify: string; checkoutNotified: string; checkoutNotifyContact: string; checkoutContactLink: string };
   report: { codeLabel: string; redeem: string; loading: string; notFound: string; alreadyUsed: string; failed: string; signIn: string; signOut: string; remaining: (n: number) => string; noReports: string; redeemed: string; enterCode: string; notYet: string; tryFree: string; writeMyReport: string; writing: string; reportFailed: string; tryAgain: string; creditReady: string; runTest: string; yourReports: string; openReport: string; writtenOn: (date: string) => string; viewError: string; loadingReport: string; needCredits: string; creditPackButton: string; creditPackTerms: string };
   chrome: { support: string; yourReport: string; pricing: string; privacy: string; terms: string; cookies: string; refunds: string; faceTests: string; copyright: string };
 };
@@ -127,6 +127,14 @@ const en: Omit<UiStrings, "language" | "t"> = {
     resultTerms: "Then $7.99/month. 7-day full refund. Cancel any time.",
     resultWorkaround: "Your score above is the complete free result — no account, nothing held back.",
     creditPackBullets: ["3 Deep Reports that never expire, each measurement explained in full", "Delivered instantly as a page on this site", "One-time purchase — no subscription"],
+    checkoutRefused: "Checkout didn't open because the payment service refused this request just now.",
+    checkoutUnreachable: "Checkout didn't open because we couldn't reach the payment service.",
+    checkoutFailed: "Checkout didn't open because the payment service returned an error instead of a payment page.",
+    checkoutRetry: "Try again",
+    checkoutNotify: "Notify me later",
+    checkoutNotified: "Noted. We logged that you want to hear when checkout is available again.",
+    checkoutNotifyContact: "We couldn't log a reminder in this browser.",
+    checkoutContactLink: "Write through the contact page",
   },
   chrome: { support: "Support", yourReport: "Your report", pricing: "Pricing", privacy: "Privacy", terms: "Terms", cookies: "Cookies", refunds: "Refunds", faceTests: "Face tests", copyright: "Attractiveness Test" },
 };
