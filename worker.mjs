@@ -23,6 +23,7 @@ import { handleApi, fulfillStripeEvent } from "./backend/api.mjs";
 // Platform kit, rewritten by the build: broker sign-in and the owner relay.
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
 import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { checkoutHandoff } from "./lib/shipsite-checkout.mjs";
 
 const cspManifestCache = new WeakMap();
 
@@ -246,7 +247,131 @@ function withApiHeaders(response, env) {
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
-export default {
+// Checkout stays on handleApi. A placeholder intro coupon is skipped so the
+// standard product still checks out; the offline harness is not an entry point.
+const PRODUCT_ENV_KEYS = {
+  "pro-monthly": "WAFFO_PRODUCT_PRO_MONTHLY",
+  "pro-annual": "WAFFO_PRODUCT_PRO_ANNUAL",
+  "studio-monthly": "WAFFO_PRODUCT_STUDIO_MONTHLY",
+  "studio-annual": "WAFFO_PRODUCT_STUDIO_ANNUAL",
+  "credit-pack": "WAFFO_PRODUCT_CREDIT_PACK",
+};
+
+function couponIsUsable(value) {
+  if (typeof value !== "string") return false;
+  const id = value.trim();
+  if (!/^[A-Za-z0-9_-]{8,128}$/.test(id)) return false;
+  if (/placeholder|changeme|example|sample|dummy|fixme/i.test(id)) return false;
+  if (/^(todo|tbd|xxx+|undefined|null|none|false|test|coupon)$/i.test(id)) return false;
+  return true;
+}
+
+function checkoutLog(event, fields) {
+  const line = JSON.stringify({ source: "checkout", event, at: new Date().toISOString(), ...fields });
+  if (event === "checkout_failed" || event === "checkout_coupon_skipped") console.error(line);
+  else console.log(line);
+}
+
+function withoutOffer(request) {
+  const url = new URL(request.url);
+  url.searchParams.delete("offer");
+  const headers = new Headers(request.headers);
+  headers.delete("X-Shipsite-Skipped-Offer");
+  return new Request(url.toString(), { method: "GET", headers });
+}
+
+function missingCheckoutConfig(env, planId) {
+  const missing = [];
+  if (env.SHIPSITE_ENVIRONMENT === "production") {
+    if (!env.PAYMENT_MERCHANT_ID) missing.push("PAYMENT_MERCHANT_ID");
+    if (!env.PAYMENT_PRIVATE_KEY) missing.push("PAYMENT_PRIVATE_KEY");
+  } else {
+    if (!env.PAYMENT_TEST_MERCHANT_ID) missing.push("PAYMENT_TEST_MERCHANT_ID");
+    if (!env.PAYMENT_TEST_PRIVATE_KEY) missing.push("PAYMENT_TEST_PRIVATE_KEY");
+  }
+  const productKey = PRODUCT_ENV_KEYS[planId];
+  if (productKey && !env[productKey]) missing.push(productKey);
+  if (!env.WAFFO_STORE_ID) missing.push("WAFFO_STORE_ID");
+  if (!env.DB) missing.push("DB");
+  if (!env.SHIPSITE_PROJECT_ID) missing.push("SHIPSITE_PROJECT_ID");
+  return missing;
+}
+
+async function checkoutFailureReason(response) {
+  if ([301, 302, 303, 307, 308].includes(response.status)) {
+    const location = response.headers.get("Location") ?? "";
+    return /[?&]checkout=unavailable\b/.test(location) ? "payment_not_connected" : "";
+  }
+  if (response.status < 400) return "";
+  const type = response.headers.get("content-type") ?? "";
+  if (type.includes("json")) {
+    const body = await response.clone().json().catch(() => null);
+    if (body && typeof body.error === "string" && body.error) return body.error;
+  }
+  return `http_${response.status}`;
+}
+
+function offerFailure(reason, status) {
+  if (!reason || reason === "payment_not_connected" || reason === "rate_limited" || reason === "invalid_plan" || reason === "database_not_configured") return false;
+  if (/coupon|offer|session_failed|checkout_session|placeholder/i.test(reason)) return true;
+  return status === 502;
+}
+
+function withCheckoutPolicy(response, request) {
+  if (request.headers.get("X-Shipsite-Checkout") !== "inline-v1") return response;
+  const headers = new Headers(response.headers);
+  headers.set("X-Shipsite-Checkout-Policy", "main");
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
+async function runCheckout(request, env) {
+  const url = new URL(request.url);
+  const plan = url.searchParams.get("plan") ?? "";
+  const offer = url.searchParams.get("offer") ?? request.headers.get("X-Shipsite-Skipped-Offer") ?? "";
+  const coupon = couponIsUsable(env.WAFFO_COUPON_PRO_FIRST_MONTH_2) ? "usable" : "missing";
+  checkoutLog("checkout_start", { plan, offer, coupon, project: env.SHIPSITE_PROJECT_ID || undefined, layer: "worker" });
+  let current = request;
+  let dropped = false;
+  if (url.searchParams.get("offer") && coupon !== "usable") {
+    current = withoutOffer(request);
+    dropped = true;
+    checkoutLog("checkout_coupon_skipped", { plan, offer, reason: "coupon_placeholder_or_missing", charged: "standard", layer: "worker" });
+  }
+  let response = await handleApi(current, env);
+  let reason = await checkoutFailureReason(response);
+  if (!dropped && url.searchParams.get("offer") && offerFailure(reason, response.status)) {
+    checkoutLog("checkout_coupon_skipped", { plan, offer, reason, charged: "standard", layer: "worker" });
+    current = withoutOffer(request);
+    dropped = true;
+    response = await handleApi(current, env);
+    reason = await checkoutFailureReason(response);
+  }
+  if (reason) {
+    const missing = missingCheckoutConfig(env, plan);
+    const required = missing.filter((name) => name.startsWith("PAYMENT_") || name.startsWith("WAFFO_PRODUCT_"));
+    checkoutLog("checkout_failed", {
+      plan,
+      offer: dropped ? "" : offer,
+      reason,
+      status: response.status,
+      missing: required.length ? required : missing.filter((name) => name !== "WAFFO_STORE_ID" && name !== "DB" && name !== "SHIPSITE_PROJECT_ID"),
+      optional_missing: missing.filter((name) => name === "WAFFO_STORE_ID" || name === "DB" || name === "SHIPSITE_PROJECT_ID"),
+      degraded: required.length === 0,
+      layer: "worker",
+    });
+  } else {
+    checkoutLog("checkout_ready", { plan, offer: dropped ? "" : offer, status: response.status, coupon: dropped ? "skipped" : offer ? "applied" : "none", layer: "worker" });
+  }
+  return withCheckoutPolicy(response, request);
+}
+
+function checkoutStoreRefused(_request, env) {
+  // Optional bindings and a missing intro coupon are not a store-wide refusal.
+  const flag = String(env?.WAFFO_CHECKOUT_REFUSED ?? "").trim().toLowerCase();
+  return flag === "1" || flag === "true";
+}
+
+const siteWorker = {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
@@ -257,7 +382,10 @@ export default {
       if (authResponse) return withApiHeaders(authResponse, env);
       const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, env, e) });
       if (relayResponse) return withApiHeaders(relayResponse, env);
-      const api = await handleApi(request, env);
+      const pathname = new URL(request.url).pathname;
+      const api = /^\/api\/pay\/checkout\/?$/.test(pathname) && request.method === "GET"
+        ? await runCheckout(request, env)
+        : await handleApi(request, env);
       return withApiHeaders(api, env);
     }
 
@@ -316,4 +444,8 @@ export default {
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
+};
+
+export default {
+  fetch: checkoutHandoff((request, env, ctx) => siteWorker.fetch(request, env, ctx), checkoutStoreRefused),
 };
